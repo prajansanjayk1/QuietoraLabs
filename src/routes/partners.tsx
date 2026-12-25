@@ -6,7 +6,7 @@ import { PARTNER_TYPES } from "@/lib/lead-schema";
 import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/partners")({
-  head: () => pageMeta("Partner with QuietoraLabs", "Partnerships for educational institutions, researchers and collaborators interested in focus, digital wellbeing and learning technology. Start a conversation."),
+  head: () => pageMeta("Partner with Quietora Labs", "Partnerships for educational institutions, researchers and collaborators interested in focus, digital wellbeing and learning technology. Start a conversation."),
   component: Partners,
 });
 

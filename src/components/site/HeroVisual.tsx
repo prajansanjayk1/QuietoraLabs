@@ -23,7 +23,7 @@ export function HeroVisual({ className }: { className?: string }) {
       <div className="relative animate-q-float">
         <img
           src="/assets/quietora-mark.png"
-          alt="QuietoraLabs"
+          alt="Quietora Labs"
           className="h-48 w-48 sm:h-64 sm:w-64 lg:h-72 lg:w-72 object-contain drop-shadow-[0_20px_35px_rgba(12,36,65,0.12)] transition-transform duration-500 hover:scale-105"
           loading="eager"
         />

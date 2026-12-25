@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/projects/")({
-  head: () => pageMeta("Projects", "Browse QuietoraLabs work by category — productivity, education and healthcare technology — with every project's real status visible."),
+  head: () => pageMeta("Projects", "Browse Quietora Labs work by category — productivity, education and healthcare technology — with every project's real status visible."),
   component: Projects,
 });
 
@@ -22,7 +22,7 @@ function Projects() {
         crumbs={[{ label: "Projects" }]}
         eyebrow="Our work"
         title="Projects, in every stage."
-        lead="From an app in active development to an early concept, here's the full picture of what QuietoraLabs is working on."
+        lead="From an app in active development to an early concept, here's the full picture of what Quietora Labs is working on."
       />
       <section className="container-q py-14">
         <div role="toolbar" aria-label="Filter by category" className="flex flex-wrap gap-2">

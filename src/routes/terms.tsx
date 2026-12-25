@@ -7,7 +7,7 @@ export const Route = createFileRoute("/terms")({
   head: () =>
     pageMeta(
       "Terms & Conditions",
-      "Terms and Conditions governing the use of QuietoraLabs website, pre-release products, waitlists, and career applications.",
+      "Terms and Conditions governing the use of Quietora Labs website, pre-release products, waitlists, and career applications.",
     ),
   component: TermsPage,
 });
@@ -21,7 +21,7 @@ function TermsPage() {
         crumbs={[{ label: "Legal" }, { label: "Terms & Conditions" }]}
         eyebrow="Legal Agreement · India"
         title="Terms & Conditions"
-        lead="Please read these terms carefully before accessing or using the QuietoraLabs website, pre-release waitlists, or candidate application portals."
+        lead="Please read these terms carefully before accessing or using the Quietora Labs website, pre-release waitlists, or candidate application portals."
       />
 
       <article className="container-q max-w-4xl py-14 leading-relaxed text-charcoal">
@@ -34,12 +34,12 @@ function TermsPage() {
             <span>Effective: {lastUpdated}</span>
             <span>•</span>
             <span className="rounded-full bg-secondary px-2.5 py-0.5 font-medium text-navy">
-              QuietoraLabs (India)
+              Quietora Labs (India)
             </span>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
             These Terms of Service (&ldquo;Terms&rdquo;) constitute a legally binding agreement between you and{" "}
-            <strong className="text-navy">{BUSINESS_NAME}</strong> (&ldquo;QuietoraLabs&rdquo;, &ldquo;Company&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;),
+            <strong className="text-navy">{BUSINESS_NAME}</strong> (&ldquo;Company&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;),
             an independent software product studio headquartered in India.
           </p>
         </div>
@@ -75,7 +75,7 @@ function TermsPage() {
                 <div className="space-y-1">
                   <p className="font-semibold text-navy">Honest Product Status Disclosure</p>
                   <p className="text-muted-foreground">
-                    QuietoraLabs builds proprietary software products. The products described on this website are at various
+                    Quietora Labs builds proprietary software products. The products described on this website are at various
                     stages of research and development:
                   </p>
                 </div>
@@ -83,8 +83,9 @@ function TermsPage() {
             </div>
             <ul className="list-disc pl-6 space-y-2 text-sm text-charcoal/90">
               <li>
-                <strong className="text-navy">Quietora Focus</strong> is a Windows-first software application currently{" "}
-                <em>in active development</em>. Information regarding features, architecture, and roadmaps is directional.
+                <strong className="text-navy">Nirata</strong> is a Windows-first software application currently{" "}
+                <em>in active development</em>. It is planned as a single plan at ₹299 per year
+                with no automatic renewal, and is not on sale yet. Information regarding features, architecture, and roadmaps is directional.
                 Early access registration grants consideration for pre-release testing builds but does not guarantee immediate access or commercial availability.
               </li>
               <li>
@@ -117,13 +118,13 @@ function TermsPage() {
               <span className="text-ocean">4.</span> Intellectual Property Rights
             </h2>
             <p>
-              All content on this website—including but not limited to text, graphics, logos, the official QuietoraLabs Q emblem,
+              All content on this website—including but not limited to text, graphics, logos, the official Quietora Labs Q emblem,
               wordmarks, user interface mockups, illustrations, code snippets, documentation, and audio-visual presentations—is the exclusive
-              property of QuietoraLabs and is protected by applicable Indian and international copyright, trademark, and intellectual property laws.
+              property of Quietora Labs and is protected by applicable Indian and international copyright, trademark, and intellectual property laws.
             </p>
             <p>
               You may not copy, reproduce, distribute, reverse-engineer, modify, create derivative works from, or publicly display any portion of our
-              content or proprietary software without prior written authorization from QuietoraLabs.
+              content or proprietary software without prior written authorization from Quietora Labs.
             </p>
           </section>
 

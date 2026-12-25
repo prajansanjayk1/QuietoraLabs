@@ -65,7 +65,7 @@ export const Route = createFileRoute("/admin")({
   head: () =>
     pageMeta(
       "Operator Admin",
-      "Restricted operator access and lead management portal for QuietoraLabs.",
+      "Restricted operator access and lead management portal for Quietora Labs.",
     ),
   component: AdminPage,
 });
@@ -663,7 +663,7 @@ function AdminPage() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-display text-sm font-bold text-navy">QuietoraLabs</span>
+                <span className="font-display text-sm font-bold text-navy">Quietora Labs</span>
                 <Badge variant="outline" className="border-ocean/30 bg-ocean/5 text-[0.65rem] text-ocean font-mono">
                   Operator Studio Portal
                 </Badge>
@@ -760,7 +760,7 @@ function AdminPage() {
                   Operator Sign-In
                 </h1>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Secure administration access for QuietoraLabs studio founders and staff.
+                  Secure administration access for Quietora Labs studio founders and staff.
                 </p>
               </div>
 
@@ -902,7 +902,7 @@ function AdminPage() {
                   Studio Operations
                 </h1>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  QuietoraLabs Product Studio • Manage inbounds, job postings & candidates
+                  Quietora Labs Product Studio • Manage inbounds, job postings & candidates
                 </p>
               </div>
 
@@ -964,7 +964,7 @@ function AdminPage() {
                 {/* Metric Cards */}
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                   <div className="rounded-2xl border border-border bg-card p-5 shadow-soft">
-                    <p className="text-xs text-muted-foreground">Focus Early Access</p>
+                    <p className="text-xs text-muted-foreground">Nirata Early Access</p>
                     <p className="mt-1 font-display text-2xl font-bold text-navy">{metrics.earlyAccess}</p>
                     <span className="mt-1 inline-flex items-center gap-1 text-[0.7rem] text-emerald-700 font-medium">
                       <CheckCircle2 className="h-3 w-3" /> Waitlist leads
@@ -1014,7 +1014,7 @@ function AdminPage() {
                       {(
                         [
                           { key: "all", label: "All" },
-                          { key: "early_access", label: "Focus" },
+                          { key: "early_access", label: "Nirata" },
                           { key: "partnership", label: "Campus" },
                           { key: "contact", label: "Contact" },
                         ] as const
@@ -1521,7 +1521,7 @@ function AdminPage() {
                           {cand.message && (
                             <div className="space-y-1">
                               <span className="text-[0.7rem] font-semibold text-navy font-mono uppercase">
-                                Why QuietoraLabs / Personal Statement:
+                                Why Quietora Labs / Personal Statement:
                               </span>
                               <p className="rounded-2xl border border-border/50 bg-secondary/20 p-3.5 text-xs text-muted-foreground leading-relaxed">
                                 {cand.message}
@@ -1606,7 +1606,7 @@ function AdminPage() {
                           className="rounded-xl text-xs bg-secondary/30"
                         />
                         <datalist id="lead-kind-presets">
-                          <option value="early_access">Focus Early Access</option>
+                          <option value="early_access">Nirata Early Access</option>
                           <option value="partnership">Campus Partnership</option>
                           <option value="contact">General Contact</option>
                           <option value="careers">Career Application</option>

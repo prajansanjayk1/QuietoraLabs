@@ -48,7 +48,7 @@ export const Route = createFileRoute("/careers/apply")({
   head: () =>
     pageMeta(
       "Apply for Role | Careers",
-      "Submit your professional application to QuietoraLabs. Build calm, focus-forward software with high autonomy.",
+      "Submit your professional application to Quietora Labs. Build calm, focus-forward software with high autonomy.",
     ),
   component: CareersApplyPage,
 });
@@ -247,7 +247,7 @@ function CareersApplyPage() {
     }
 
     if (!coverLetter.trim() || coverLetter.trim().length < 30) {
-      setFormError("Please write at least 30 characters explaining why QuietoraLabs appeals to you.");
+      setFormError("Please write at least 30 characters explaining why Quietora Labs appeals to you.");
       return;
     }
 
@@ -389,9 +389,9 @@ function CareersApplyPage() {
               </div>
 
               <div className="mt-10 flex flex-wrap justify-center gap-4">
-                <Link to="/products/quietora-focus">
+                <Link to="/products/nirata">
                   <Button className="rounded-xl bg-navy text-white hover:bg-navy-soft shadow-soft">
-                    Explore Quietora Focus
+                    Explore Nirata
                   </Button>
                 </Link>
                 <Link to="/careers">
@@ -409,7 +409,7 @@ function CareersApplyPage() {
             <div className="text-center sm:text-left mb-8">
               <div className="inline-flex items-center gap-2 rounded-full border border-ocean/20 bg-ocean/5 px-3 py-1 text-xs font-medium text-ocean mb-3">
                 <Briefcase className="h-3.5 w-3.5" />
-                <span>QuietoraLabs Candidate Portal</span>
+                <span>Quietora Labs Candidate Portal</span>
               </div>
               <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-navy">
                 Candidate Application
@@ -494,7 +494,7 @@ function CareersApplyPage() {
                       <span>Propose Your Own Custom Position</span>
                     </div>
                     <p className="text-xs text-muted-foreground leading-relaxed">
-                      Don't see your exact role listed? Tell us what you want to build and how you can add leverage to QuietoraLabs. We create roles for exceptional people.
+                      Don't see your exact role listed? Tell us what you want to build and how you can add leverage to Quietora Labs. We create roles for exceptional people.
                     </p>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -828,7 +828,7 @@ function CareersApplyPage() {
                 <div className="space-y-5">
                   <div className="space-y-1.5">
                     <Label htmlFor="cover-letter" className="text-xs font-medium text-navy">
-                      Why QuietoraLabs? What makes you care about digital wellbeing and distraction-free software?{" "}
+                      Why Quietora Labs? What makes you care about digital wellbeing and distraction-free software?{" "}
                       <span className="text-rose-500">*</span>
                     </Label>
                     <Textarea
@@ -869,7 +869,7 @@ function CareersApplyPage() {
                     className="mt-0.5 rounded-md"
                   />
                   <Label htmlFor="consent" className="text-xs leading-relaxed text-muted-foreground cursor-pointer">
-                    I consent to QuietoraLabs storing and processing my application data for hiring and recruitment
+                    I consent to Quietora Labs storing and processing my application data for hiring and recruitment
                     purposes in accordance with our{" "}
                     <Link to="/privacy" className="underline text-navy hover:text-ocean">
                       Privacy Policy

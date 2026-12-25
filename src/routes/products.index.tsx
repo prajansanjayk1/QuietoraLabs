@@ -6,7 +6,7 @@ import { PORTFOLIO } from "@/lib/portfolio";
 import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/products/")({
-  head: () => pageMeta("Products", "QuietoraLabs products and offerings with their real statuses: Quietora Focus (in development), Quietora Campus (proposed) and Medique (concept)."),
+  head: () => pageMeta("Products", "Quietora Labs products and offerings with their real statuses: Nirata (in development), Quietora Campus (proposed) and Medique (concept)."),
   component: Products,
 });
 
@@ -20,7 +20,7 @@ function Products() {
         title="Owned products, honestly labelled."
         lead="We're a product company, not an agency. Here's everything we're working on and exactly where each one stands today."
       >
-        <Button asChild size="lg"><Link to="/products/quietora-focus" hash="early-access">Join Focus early access</Link></Button>
+        <Button asChild size="lg"><Link to="/products/nirata" hash="early-access">Join early access</Link></Button>
         <Button asChild size="lg" variant="outline" className="rounded-full"><Link to="/partners">Partner with us</Link></Button>
       </PageHero>
 

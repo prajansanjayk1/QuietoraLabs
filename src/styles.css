@@ -5,13 +5,13 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * QuietoraLabs design system.
+ * Quietora Labs design system.
  * Navy foundation, ocean blue, mint highlight, warm mist surfaces.
  * All colors in oklch. Components must use these tokens only.
  */
 
 @theme inline {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
@@ -75,7 +75,7 @@
   --navy: oklch(0.255 0.06 254);          /* #0C2441 */
   --navy-soft: oklch(0.33 0.065 250);
   --navy-foreground: oklch(0.975 0.005 230);
-  --ocean: oklch(0.5 0.105 240);          /* #146C9E */
+  --ocean: oklch(0.5 0.092 222);          /* the teal of the Nirata tagline, dark enough for small text */
   --mint: oklch(0.82 0.115 176);          /* #56D8C2 */
   --mint-soft: oklch(0.95 0.04 176);
   --mist: oklch(0.977 0.005 230);         /* #F5F8FA */
@@ -129,7 +129,7 @@
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }

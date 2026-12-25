@@ -68,10 +68,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "QuietoraLabs — Technology that gives people their focus back" },
-      { name: "description", content: "QuietoraLabs is an independent software product studio in India building focus, learning and wellbeing technology." },
+      { title: "Quietora Labs — Technology that gives people their focus back" },
+      { name: "description", content: "Quietora Labs is an independent software product studio in India building focus, learning and wellbeing technology." },
       { name: "theme-color", content: "#0C2441" },
-      { property: "og:site_name", content: "QuietoraLabs" },
+      { property: "og:site_name", content: "Quietora Labs" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
       },
     ],
   }),

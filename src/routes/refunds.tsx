@@ -6,7 +6,7 @@ export const Route = createFileRoute("/refunds")({
   head: () =>
     pageMeta(
       "Refunds & Cancellations",
-      "How refunds and cancellations work for paid QuietoraLabs software plans.",
+      "How refunds and cancellations work for paid Quietora Labs software plans.",
     ),
   component: RefundsPage,
 });

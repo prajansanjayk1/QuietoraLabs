@@ -5,7 +5,7 @@ import { PageHero, Reveal, SectionHeading, StatusBadge, HonestNote } from "@/com
 import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/projects/medique")({
-  head: () => pageMeta("Medique — healthcare technology concept", "Medique is an early-stage, concept-only QuietoraLabs exploration in healthcare technology. Scope is being defined; no clinical claims. Open to collaboration."),
+  head: () => pageMeta("Medique — healthcare technology concept", "Medique is an early-stage, concept-only Quietora Labs exploration in healthcare technology. Scope is being defined; no clinical claims. Open to collaboration."),
   component: Medique,
 });
 

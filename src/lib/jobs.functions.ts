@@ -35,11 +35,11 @@ export const DEFAULT_JOB_POSTINGS: JobPosting[] = [
     experience_level: "2-5 years",
     salary_range: "₹18L - ₹28L CTC + Studio Equity",
     summary:
-      "Architect the low-level desktop engine of Quietora Focus on Windows. Build high-integrity process interception, system hooks, and privacy-first background daemons with near-zero battery and CPU impact.",
+      "Architect the low-level desktop engine of Nirata on Windows. Build high-integrity process interception, system hooks, and privacy-first background daemons with near-zero battery and CPU impact.",
     description:
-      "Quietora Focus is our flagship Windows-first desktop application designed to pause distractions at the operating system level without sending user telemetry to the cloud. As our Founding Systems Engineer, you will own the core architecture of our desktop daemon, process monitors, and local distraction barriers.",
+      "Nirata is our flagship Windows-first desktop application designed to pause distractions at the operating system level without sending user telemetry to the cloud. As our Founding Systems Engineer, you will own the core architecture of our desktop daemon, process monitors, and local distraction barriers.",
     responsibilities: [
-      "Design and maintain the Windows native background daemon for Quietora Focus using modern C++ and Win32 / Windows App SDK.",
+      "Design and maintain the Windows native background daemon for Nirata using modern C++ and Win32 / Windows App SDK.",
       "Implement low-overhead app and distraction interception mechanisms respecting user privacy and local machine isolation.",
       "Profile memory, CPU cycles, and battery consumption to ensure the focus engine is imperceptible in the background.",
       "Collaborate closely with our product designer to build instantaneous desktop notifications and tactile micro-states.",
@@ -70,9 +70,9 @@ export const DEFAULT_JOB_POSTINGS: JobPosting[] = [
     experience_level: "3+ years",
     salary_range: "₹16L - ₹24L CTC + Studio Equity",
     summary:
-      "Shape the tactile, calm aesthetic of Quietora Focus and Campus. Design desktop interfaces, design systems, and micro-interactions that respect attention and feel deeply rewarding to use.",
+      "Shape the tactile, calm aesthetic of Nirata and Campus. Design desktop interfaces, design systems, and micro-interactions that respect attention and feel deeply rewarding to use.",
     description:
-      "At QuietoraLabs, design is not an afterthought; it is our primary moat. We build software that feels quiet, unhurried, and deeply respectful of the user's focus. You will be our lead design voice shaping desktop ergonomics, interaction states, and web portals.",
+      "At Quietora Labs, design is not an afterthought; it is our primary moat. We build software that feels quiet, unhurried, and deeply respectful of the user's focus. You will be our lead design voice shaping desktop ergonomics, interaction states, and web portals.",
     responsibilities: [
       "Lead product UX and visual interface craft across Windows desktop and web portals.",
       "Establish our design token system, iconography, typography scales, and micro-animations.",
@@ -142,7 +142,7 @@ export const DEFAULT_JOB_POSTINGS: JobPosting[] = [
     description:
       "We believe that some of the greatest product insights come from energetic, inquisitive learners. This 6-month paid internship pairs you directly with our founders to build real product modules and test them with real users.",
     responsibilities: [
-      "Build prototype features and experimental widgets for Quietora Focus.",
+      "Build prototype features and experimental widgets for Nirata.",
       "Help test desktop builds across varied Windows configurations and hardware.",
       "Participate in user research and feedback synthesis from student pilot programs.",
       "Contribute to our open-source tools and documentation.",
@@ -406,7 +406,7 @@ export const saveJobPostingAdmin = createServerFn({ method: "POST" })
       } else {
         await supabaseAdmin.from("submissions").insert({
           kind: "contact",
-          name: "QuietoraLabs Studio Jobs Store",
+          name: "Quietora Labs Studio Jobs Store",
           email: "jobs@quietoralabs.com",
           enquiry_type: "Job_Postings_Store",
           consent: true,
@@ -533,7 +533,7 @@ export const submitJobApplication = createServerFn({ method: "POST" })
         expectedCtc: z.string().max(80).optional(),
         resumeUrl: z.string().min(1, "Resume file or URL is required"),
         resumeFilename: z.string().optional(),
-        coverLetter: z.string().min(30, "Please share at least 30 characters on why QuietoraLabs appeals to you").max(4000),
+        coverLetter: z.string().min(30, "Please share at least 30 characters on why Quietora Labs appeals to you").max(4000),
         projectHighlight: z.string().max(2000).optional(),
         consent: z.literal(true, {
           errorMap: () => ({ message: "You must consent to data processing for career application purposes." }),

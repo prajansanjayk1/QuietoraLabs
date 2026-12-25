@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
-/** Official QuietoraLabs Q Mark symbol */
-export function QMark({ className, title = "QuietoraLabs" }: { className?: string; title?: string }) {
+/** Official Quietora Labs Q Mark symbol */
+export function QMark({ className, title = "Quietora Labs" }: { className?: string; title?: string }) {
   return (
     <img
       src="/assets/quietora-mark.png"
@@ -12,7 +12,7 @@ export function QMark({ className, title = "QuietoraLabs" }: { className?: strin
   );
 }
 
-/** Official QuietoraLabs Brand Wordmark */
+/** Official Quietora Labs Brand Wordmark */
 export function Wordmark({ className, light }: { className?: string; light?: boolean }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
@@ -29,8 +29,8 @@ export function Wordmark({ className, light }: { className?: string; light?: boo
   );
 }
 
-/** Official Full QuietoraLabs Logo */
-export function FullLogo({ className, alt = "QuietoraLabs" }: { className?: string; alt?: string }) {
+/** Official Full Quietora Labs Logo */
+export function FullLogo({ className, alt = "Quietora Labs" }: { className?: string; alt?: string }) {
   return (
     <img
       src="/assets/quietora-logo-trans.png"

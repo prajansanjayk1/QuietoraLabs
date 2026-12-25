@@ -8,7 +8,7 @@ const cols = [
     title: "Products",
     links: [
       { to: "/products", label: "Overview" },
-      { to: "/products/quietora-focus", label: "Quietora Focus" },
+      { to: "/products/nirata", label: "Nirata" },
       { to: "/products/quietora-campus", label: "Quietora Campus" },
     ],
   },
@@ -91,7 +91,7 @@ export function SiteFooter() {
       </div>
       <div className="container-q relative flex flex-col gap-2 border-t border-navy-foreground/10 py-6 text-xs text-navy-foreground/50 md:flex-row md:justify-between">
         <p>© 2026 {BUSINESS_NAME}. Made in India.</p>
-        <p>Products shown are in development or exploration. Nothing here is a live service yet.</p>
+        <p>Nirata is in development and not on sale yet. Our other projects are proposals and concepts.</p>
       </div>
     </footer>
   );

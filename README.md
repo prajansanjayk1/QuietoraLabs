@@ -1,12 +1,12 @@
-# QuietoraLabs
+# Quietora Labs
 
-QuietoraLabs is an independent software product studio based in India. We design and engineer calm, honest software for focus, learning, and digital wellbeing.
+Quietora Labs is an independent software product studio based in India. We design and engineer calm, honest software for focus, learning, and digital wellbeing.
 
 ---
 
 ## Products & Explorations
 
-- **Quietora Focus**: A Windows-first application for distraction management, deep work blocks, and on-device activity insights. Built for individuals who want their attention back without algorithmic noise or invasive tracking. *(In Development)*
+- **Nirata**: A Windows-first application for distraction management, deep work blocks, and on-device activity insights. Built for individuals who want their attention back without algorithmic noise or invasive tracking. *(In Development)*
 - **Quietora Campus**: Privacy-forward focus infrastructure designed for educational institutions, engineering academies, and coaching centers. Focuses on aggregated, opt-in cohort metrics without individual surveillance. *(Partnership Concept)*
 - **Medique**: An early-stage exploratory healthcare design concept exploring calm clinical interfaces and patient care transparency. *(Exploration / Concept)*
 
@@ -14,7 +14,7 @@ QuietoraLabs is an independent software product studio based in India. We design
 
 ## Architecture & Technology Stack
 
-The QuietoraLabs web platform is built using modern, type-safe full-stack web standards:
+The Quietora Labs web platform is built using modern, type-safe full-stack web standards:
 
 - **Framework**: [TanStack Start](https://tanstack.com/start) with React 19
 - **Bundler & Build Tool**: Vite & Nitro

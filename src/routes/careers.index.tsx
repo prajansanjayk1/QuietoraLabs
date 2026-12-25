@@ -33,7 +33,7 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/careers/")({
   head: () =>
     pageMeta(
-      "Careers at QuietoraLabs",
+      "Careers at Quietora Labs",
       "Join our independent software studio in India. We build focus, learning, and digital wellbeing products with high autonomy and calm craft.",
     ),
   component: CareersPage,
@@ -100,9 +100,9 @@ function CareersPage() {
       {/* Hero Section */}
       <PageHero
         crumbs={[{ label: "Careers" }]}
-        eyebrow="Careers at QuietoraLabs"
+        eyebrow="Careers at Quietora Labs"
         title="Software craft for people who care about focus."
-        lead="QuietoraLabs is an independent software product studio in India. We build desktop-first tools and institutional learning environments that help people protect their cognitive autonomy."
+        lead="Quietora Labs is an independent software product studio in India. We build desktop-first tools and institutional learning environments that help people protect their cognitive autonomy."
       />
 
       <div className="mx-auto max-w-6xl px-6 space-y-24">
@@ -375,7 +375,7 @@ function CareersPage() {
               <h3 className="font-display text-xl font-bold text-navy">Don't see your exact role?</h3>
               <p className="text-xs text-muted-foreground max-w-xl mx-auto leading-relaxed">
                 We frequently create custom positions for high-craft builders, kernel hackers, systems researchers, and
-                ergonomic designers. Tell us what you want to build at QuietoraLabs.
+                ergonomic designers. Tell us what you want to build at Quietora Labs.
               </p>
               <div className="flex flex-wrap justify-center gap-3">
                 <Link to="/careers/apply" search={{ role: "other" }}>

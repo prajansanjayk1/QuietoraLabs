@@ -7,7 +7,7 @@ export const Route = createFileRoute("/privacy")({
   head: () =>
     pageMeta(
       "Privacy Policy",
-      "Official Privacy Policy of QuietoraLabs. How we collect, safeguard, and process contact details, waitlists, and job applications.",
+      "Official Privacy Policy of Quietora Labs. How we collect, safeguard, and process contact details, waitlists, and job applications.",
     ),
   component: PrivacyPage,
 });
@@ -21,7 +21,7 @@ function PrivacyPage() {
         crumbs={[{ label: "Legal" }, { label: "Privacy Policy" }]}
         eyebrow="Data Protection & Privacy · India"
         title="Privacy Policy"
-        lead="QuietoraLabs exists to give people their focus back. We treat your personal data with that exact same level of respect and restraint."
+        lead="Quietora Labs exists to give people their focus back. We treat your personal data with that exact same level of respect and restraint."
       />
 
       <article className="container-q max-w-4xl py-14 leading-relaxed text-charcoal">
@@ -34,11 +34,11 @@ function PrivacyPage() {
             <span>Effective: {lastUpdated}</span>
             <span>•</span>
             <span className="rounded-full bg-secondary px-2.5 py-0.5 font-medium text-navy">
-              QuietoraLabs (India)
+              Quietora Labs (India)
             </span>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
-            This Privacy Policy explains how <strong className="text-navy">Quietora Labs</strong> (&ldquo;QuietoraLabs&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;)
+            This Privacy Policy explains how <strong className="text-navy">Quietora Labs</strong> (&ldquo;Quietora Labs&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;)
             collects, uses, protects, and discloses personal information obtained through our website (<span className="font-mono text-xs">quietoralabs.in</span>),
             early-access waitlist forms, institutional partnership inquiries, general contact channels, and job application portals.
           </p>
@@ -62,7 +62,7 @@ function PrivacyPage() {
                 <Lock className="h-5 w-5 text-mint-contrast" />
                 <p className="mt-2 font-semibold text-navy">Restricted Access</p>
                 <p className="mt-1 text-xs text-muted-foreground leading-normal">
-                  Protected by PostgreSQL Row Level Security; accessible only by authenticated QuietoraLabs operators.
+                  Protected by PostgreSQL Row Level Security; accessible only by authenticated Quietora Labs operators.
                 </p>
               </div>
               <div className="rounded-xl border border-border bg-card p-4">
@@ -85,7 +85,7 @@ function PrivacyPage() {
             </p>
             <div className="space-y-3 text-sm">
               <div className="rounded-xl border border-border bg-card p-4">
-                <p className="font-semibold text-navy">A. Quietora Focus Early Access Waitlist</p>
+                <p className="font-semibold text-navy">A. Nirata Early Access Waitlist</p>
                 <p className="mt-1 text-muted-foreground">
                   Your name, email address, profession or role category (e.g. Student, Working Professional, Educator),
                   explicit consent record, and timestamp.
@@ -123,7 +123,7 @@ function PrivacyPage() {
             <ul className="list-disc pl-6 space-y-2 text-sm text-charcoal/90">
               <li>
                 <strong className="text-navy">Consent:</strong> When you check our explicit consent box, you authorise us to
-                store your details to communicate with you regarding your inquiry, invite you to Quietora Focus testing builds,
+                store your details to communicate with you regarding your inquiry, invite you to Nirata testing builds,
                 or evaluate your job application.
               </li>
               <li>

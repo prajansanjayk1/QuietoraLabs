@@ -14,6 +14,7 @@ describe("Routing tests", () => {
     "/careers/apply",
     "/contact",
     "/products",
+    "/products/nirata",
     "/products/quietora-focus",
     "/products/quietora-campus",
     "/projects",
@@ -41,7 +42,7 @@ describe("Form Validation & Schema (End to End)", () => {
       email: "praveen@example.com",
       roleTitle: "Working professional",
       consent: true as const,
-      sourcePath: "/products/quietora-focus",
+      sourcePath: "/products/nirata",
     };
 
     const parsed = leadSchema.safeParse(input);
@@ -148,7 +149,7 @@ describe("Form Validation & Schema (End to End)", () => {
       email: "rohit.verma@example.com",
       enquiryType: "Careers",
       roleTitle: "Windows Systems Engineer",
-      message: "I have 5 years experience building C++ desktop tools and want to contribute to Focus.",
+      message: "I have 5 years experience building C++ desktop tools and want to contribute to Nirata.",
       details: {
         phone: "+91 9876543210",
         portfolioUrl: "https://github.com/rohitverma",

@@ -5,7 +5,7 @@ export type Category = "Productivity" | "Education" | "Healthcare tech";
 export type PortfolioItem = {
   slug: string;
   name: string;
-  to: "/products/quietora-focus" | "/products/quietora-campus" | "/projects/medique";
+  to: "/products/nirata" | "/products/quietora-campus" | "/projects/medique";
   category: Category;
   kind: "Product" | "Partnership offering" | "Portfolio exploration";
   status: Status;
@@ -18,8 +18,8 @@ export type PortfolioItem = {
 export const PORTFOLIO: PortfolioItem[] = [
   {
     slug: "focus",
-    name: "Quietora Focus",
-    to: "/products/quietora-focus",
+    name: "Nirata",
+    to: "/products/nirata",
     category: "Productivity",
     kind: "Product",
     status: "In development",
@@ -39,7 +39,7 @@ export const PORTFOLIO: PortfolioItem[] = [
     tagline: "Focus support for learning institutions.",
     summary:
       "A proposed partnership offering for colleges, bootcamps and coaching centres, built on opt-in, aggregated insight — never individual surveillance.",
-    platform: "Built on Quietora Focus",
+    platform: "Built on Nirata",
     stage: "Shaping pilot model; no pilots announced",
   },
   {

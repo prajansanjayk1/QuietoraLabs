@@ -21,6 +21,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as CareersIndexRouteImport } from './routes/careers.index'
 import { Route as CareersApplyRouteImport } from './routes/careers.apply'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
+import { Route as ProductsNirataRouteImport } from './routes/products.nirata'
 import { Route as ProductsQuietoraCampusRouteImport } from './routes/products.quietora-campus'
 import { Route as ProductsQuietoraFocusRouteImport } from './routes/products.quietora-focus'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
@@ -86,6 +87,11 @@ const ProductsIndexRoute = ProductsIndexRouteImport.update({
   path: '/products/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductsNirataRoute = ProductsNirataRouteImport.update({
+  id: '/products/nirata',
+  path: '/products/nirata',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsQuietoraCampusRoute = ProductsQuietoraCampusRouteImport.update({
   id: '/products/quietora-campus',
   path: '/products/quietora-campus',
@@ -118,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/refunds': typeof RefundsRoute
   '/terms': typeof TermsRoute
   '/careers/apply': typeof CareersApplyRoute
+  '/products/nirata': typeof ProductsNirataRoute
   '/products/quietora-campus': typeof ProductsQuietoraCampusRoute
   '/products/quietora-focus': typeof ProductsQuietoraFocusRoute
   '/projects/medique': typeof ProjectsMediqueRoute
@@ -135,6 +142,7 @@ export interface FileRoutesByTo {
   '/refunds': typeof RefundsRoute
   '/terms': typeof TermsRoute
   '/careers/apply': typeof CareersApplyRoute
+  '/products/nirata': typeof ProductsNirataRoute
   '/products/quietora-campus': typeof ProductsQuietoraCampusRoute
   '/products/quietora-focus': typeof ProductsQuietoraFocusRoute
   '/projects/medique': typeof ProjectsMediqueRoute
@@ -154,6 +162,7 @@ export interface FileRoutesById {
   '/refunds': typeof RefundsRoute
   '/terms': typeof TermsRoute
   '/careers/apply': typeof CareersApplyRoute
+  '/products/nirata': typeof ProductsNirataRoute
   '/products/quietora-campus': typeof ProductsQuietoraCampusRoute
   '/products/quietora-focus': typeof ProductsQuietoraFocusRoute
   '/projects/medique': typeof ProjectsMediqueRoute
@@ -174,6 +183,7 @@ export interface FileRouteTypes {
     | '/refunds'
     | '/terms'
     | '/careers/apply'
+    | '/products/nirata'
     | '/products/quietora-campus'
     | '/products/quietora-focus'
     | '/projects/medique'
@@ -191,6 +201,7 @@ export interface FileRouteTypes {
     | '/refunds'
     | '/terms'
     | '/careers/apply'
+    | '/products/nirata'
     | '/products/quietora-campus'
     | '/products/quietora-focus'
     | '/projects/medique'
@@ -209,6 +220,7 @@ export interface FileRouteTypes {
     | '/refunds'
     | '/terms'
     | '/careers/apply'
+    | '/products/nirata'
     | '/products/quietora-campus'
     | '/products/quietora-focus'
     | '/projects/medique'
@@ -227,6 +239,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   RefundsRoute: typeof RefundsRoute
   TermsRoute: typeof TermsRoute
+  ProductsNirataRoute: typeof ProductsNirataRoute
   ProductsQuietoraCampusRoute: typeof ProductsQuietoraCampusRoute
   ProductsQuietoraFocusRoute: typeof ProductsQuietoraFocusRoute
   ProjectsMediqueRoute: typeof ProjectsMediqueRoute
@@ -320,6 +333,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/nirata': {
+      id: '/products/nirata'
+      path: '/products/nirata'
+      fullPath: '/products/nirata'
+      preLoaderRoute: typeof ProductsNirataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/quietora-campus': {
       id: '/products/quietora-campus'
       path: '/products/quietora-campus'
@@ -374,6 +394,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   RefundsRoute: RefundsRoute,
   TermsRoute: TermsRoute,
+  ProductsNirataRoute: ProductsNirataRoute,
   ProductsQuietoraCampusRoute: ProductsQuietoraCampusRoute,
   ProductsQuietoraFocusRoute: ProductsQuietoraFocusRoute,
   ProjectsMediqueRoute: ProjectsMediqueRoute,

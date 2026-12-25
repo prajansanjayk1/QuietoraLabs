@@ -5,7 +5,7 @@ import { QMark } from "@/components/site/Logo";
 import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () => pageMeta("About QuietoraLabs", "What we believe, why we started, and the principles — clarity, trust and real-world utility — behind every QuietoraLabs product."),
+  head: () => pageMeta("About Quietora Labs", "What we believe, why we started, and the principles — clarity, trust and real-world utility — behind every Quietora Labs product."),
   component: About,
 });
 
@@ -16,7 +16,7 @@ const principles = [
 ];
 
 const roadmap = [
-  { phase: "Now", t: "Build Quietora Focus for Windows", d: "Core blocking engine, timed sessions and profiles. Early access list open." },
+  { phase: "Now", t: "Build Nirata for Windows", d: "Core blocking engine, timed sessions and profiles. Early access list open." },
   { phase: "Next", t: "Early access testing", d: "Put builds in the hands of students and professionals; learn and iterate." },
   { phase: "Then", t: "Shape Campus pilots", d: "Talk with interested institutions about responsible, opt-in pilots." },
   { phase: "Exploring", t: "Adjacent problems", d: "Concept work like Medique, where careful experience design could help." },
@@ -29,7 +29,7 @@ function About() {
         crumbs={[{ label: "About" }]}
         eyebrow="About us"
         title={<>A young studio with a <span className="text-gradient-mark">quiet ambition.</span></>}
-        lead="QuietoraLabs is an India-based software product company working on productivity, digital wellbeing and learning technology — and exploring where healthcare tech could benefit from the same care."
+        lead="Quietora Labs is an India-based software product company working on productivity, digital wellbeing and learning technology — and exploring where healthcare tech could benefit from the same care."
         aside={
           <div className="relative mx-auto grid aspect-square w-full max-w-xs place-items-center">
             <div className="absolute inset-0 rounded-full border border-dashed border-ocean/30 animate-q-spin" />
@@ -43,11 +43,11 @@ function About() {
         <div><Eyebrow>A letter from the founding team</Eyebrow></div>
         <Reveal>
           <article className="max-w-2xl space-y-5 font-display text-xl leading-relaxed text-charcoal">
-            <p>We started QuietoraLabs because we kept noticing the same thing: brilliant people losing hours to tools built to keep them scrolling. Students opening a laptop to study and closing it ninety minutes later with nothing done. Professionals ending the day busy but unsatisfied.</p>
+            <p>We started Quietora Labs because we kept noticing the same thing: brilliant people losing hours to tools built to keep them scrolling. Students opening a laptop to study and closing it ninety minutes later with nothing done. Professionals ending the day busy but unsatisfied.</p>
             <p className="text-muted-foreground">Most technology optimises for engagement. We want to optimise for something harder to measure — whether you got to spend your attention on what you actually care about.</p>
             <p>We're early. We haven't launched yet, we don't have customers to name, and we won't pretend otherwise. What we do have is a clear problem, a Windows-first product in development, and a commitment to building it the right way: privately, plainly and for real Indian users first.</p>
             <p className="text-muted-foreground">If that resonates — as a future user, an institution, a collaborator or a teammate — we'd genuinely like to hear from you.</p>
-            <p className="pt-2 font-sans text-base text-navy">— The QuietoraLabs team</p>
+            <p className="pt-2 font-sans text-base text-navy">— The Quietora Labs team</p>
           </article>
         </Reveal>
       </section>

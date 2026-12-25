@@ -10,7 +10,7 @@ const search = z.object({ type: z.enum(CONTACT_TYPES).optional().catch(undefined
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (s) => search.parse(s),
-  head: () => pageMeta("Contact QuietoraLabs", "Get in touch with QuietoraLabs about partnerships, general enquiries, media, careers or collaboration. We read every message personally."),
+  head: () => pageMeta("Contact Quietora Labs", "Get in touch with Quietora Labs about partnerships, general enquiries, media, careers or collaboration. We read every message personally."),
   component: Contact,
 });
 
@@ -81,7 +81,7 @@ function Contact() {
 
           <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-xl border border-border bg-navy p-4 text-navy-foreground hover:bg-navy-soft">
             <Linkedin className="h-5 w-5 text-mint" />
-            <div><p className="font-medium">QuietoraLabs on LinkedIn</p><p className="text-sm text-navy-foreground/60">Follow our progress</p></div>
+            <div><p className="font-medium">Quietora Labs on LinkedIn</p><p className="text-sm text-navy-foreground/60">Follow our progress</p></div>
           </a>
           <p className="text-sm text-muted-foreground">
             Institution looking at a pilot? The <Link to="/products/quietora-campus" hash="pilot-interest" className="text-ocean hover:underline">Campus interest form</Link> asks the right questions.

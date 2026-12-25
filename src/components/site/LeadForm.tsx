@@ -20,8 +20,8 @@ type Field =
 const successCopy: Record<LeadKind, { title: string; body: string; dup: string }> = {
   early_access: {
     title: "You're on the early access list.",
-    body: "Your details are saved. We'll reach out when there's a Focus build worth your time — no spam in between.",
-    dup: "This email is already on the Focus early access list. Nothing more to do.",
+    body: "Your details are saved. We'll reach out when there's a Nirata build worth your time — no spam in between.",
+    dup: "This email is already on the Nirata early access list. Nothing more to do.",
   },
   partnership: {
     title: "Partnership enquiry received.",
@@ -208,7 +208,7 @@ export function LeadForm({
         <div className="flex items-start gap-3 rounded-xl border border-border bg-secondary/60 p-4">
           <Checkbox id={`${kind}-consent`} checked={consent} onCheckedChange={(v) => setConsent(v === true)} aria-invalid={!!errors["consent"]} className="mt-0.5" />
           <Label htmlFor={`${kind}-consent`} className="text-sm font-normal leading-relaxed text-charcoal">
-            I agree that QuietoraLabs may store these details to respond to me, as described in the{" "}
+            I agree that Quietora Labs may store these details to respond to me, as described in the{" "}
             <Link to="/privacy" className="text-ocean underline underline-offset-2">privacy notice</Link>. No marketing lists, no selling data.
           </Label>
         </div>

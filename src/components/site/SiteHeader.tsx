@@ -7,8 +7,8 @@ import { Wordmark } from "./Logo";
 import { cn } from "@/lib/utils";
 
 export const NAV = [
+  { to: "/products/nirata", label: "Nirata" },
   { to: "/products", label: "Products" },
-  { to: "/projects", label: "Projects" },
   { to: "/partners", label: "Partners" },
   { to: "/about", label: "About" },
   { to: "/careers", label: "Careers" },
@@ -36,14 +36,15 @@ export function SiteHeader() {
         Skip to content
       </a>
       <div className="container-q flex h-16 items-center justify-between gap-6">
-        <Link to="/" aria-label="QuietoraLabs home">
+        <Link to="/" aria-label="Quietora Labs home" className="flex items-center">
           <Wordmark />
         </Link>
-        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) => (
             <Link
               key={n.to}
               to={n.to}
+              activeOptions={{ exact: n.to === "/products" }}
               className="rounded-full px-3.5 py-2 text-sm text-charcoal/80 transition-colors hover:bg-secondary hover:text-navy"
               activeProps={{ className: "bg-secondary text-navy font-medium" }}
             >
@@ -51,20 +52,20 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <Button asChild size="sm" className="rounded-full px-4">
-            <Link to="/products/quietora-focus" hash="early-access">Join Focus early access</Link>
+            <Link to="/products/nirata" hash="early-access">Join early access</Link>
           </Button>
         </div>
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
+            <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
               <Menu />
             </Button>
           </SheetTrigger>
           <SheetContent side="right" className="w-[86vw] max-w-sm bg-background">
             <SheetTitle className="sr-only">Site menu</SheetTitle>
-            <SheetDescription className="sr-only">Navigate QuietoraLabs pages</SheetDescription>
+            <SheetDescription className="sr-only">Navigate Quietora Labs pages</SheetDescription>
             <div className="mt-2"><Wordmark /></div>
             <nav aria-label="Mobile" className="mt-8 flex flex-col">
               {[{ to: "/", label: "Home" }, ...NAV].map((n) => (
@@ -73,7 +74,7 @@ export function SiteHeader() {
                   to={n.to}
                   onClick={() => setOpen(false)}
                   className="flex items-center justify-between border-b border-border py-4 font-display text-xl text-navy"
-                  activeOptions={{ exact: n.to === "/" }}
+                  activeOptions={{ exact: n.to === "/" || n.to === "/products" }}
                   activeProps={{ className: "text-ocean" }}
                 >
                   {n.label}
@@ -82,8 +83,8 @@ export function SiteHeader() {
               ))}
             </nav>
             <Button asChild className="mt-8 w-full rounded-full" size="lg">
-              <Link to="/products/quietora-focus" hash="early-access" onClick={() => setOpen(false)}>
-                Join Focus early access
+              <Link to="/products/nirata" hash="early-access" onClick={() => setOpen(false)}>
+                Join early access
               </Link>
             </Button>
           </SheetContent>

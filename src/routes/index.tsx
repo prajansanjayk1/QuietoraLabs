@@ -1,179 +1,153 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ShieldCheck, Sparkles, Compass, Lock, Users, Eye } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { HeroVisual } from "@/components/site/HeroVisual";
-import { ProductCard } from "@/components/site/ProductCard";
-import { Reveal, SectionHeading, Eyebrow } from "@/components/site/primitives";
+import { NirataJourney } from "@/components/nirata/NirataJourney";
+import { CornerWaves, NirataWord } from "@/components/nirata/NirataMark";
+import { Reveal } from "@/components/site/primitives";
 import { PORTFOLIO } from "@/lib/portfolio";
 import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () =>
     pageMeta(
-      "QuietoraLabs — Technology that makes room for what matters",
-      "An independent software product studio in India building focus, learning and digital wellbeing products. Quietora Focus for Windows is in development.",
+      "Nirata by Quietora Labs — Immerse yourself in what matters",
+      "Nirata is a focus app for Windows, in development at Quietora Labs in India. It blocks distracting sites and apps and helps you stay with one thing.",
     ),
   component: Index,
 });
 
-const insights = [
-  { k: "01", t: "Products, not projects", d: "We build and own our software rather than selling hours." },
-  { k: "02", t: "Windows-first", d: "Focus starts where most Indian students and professionals work." },
-  { k: "03", t: "Privacy by default", d: "Insights designed to inform the person, not watch them." },
-  { k: "04", t: "Built in India", d: "For Indian realities first, with the wider world in view." },
+const does = [
+  {
+    t: "Blocks what pulls you away",
+    d: "Choose the websites and Windows apps to close off, for one session or on a schedule.",
+  },
+  {
+    t: "Holds one session at a time",
+    d: "Pick a length and begin. A short Pomodoro, fifty minutes of deep work, or a long exam sitting.",
+  },
+  {
+    t: "Shows where the time went",
+    d: "See when you focus best and what interrupts you. It is designed to stay on your own device.",
+  },
 ];
+
+const others = PORTFOLIO.filter((p) => p.slug !== "focus");
 
 function Index() {
   return (
     <>
-      {/* HERO */}
-      <section className="relative overflow-hidden bg-hero">
-        <div className="pointer-events-none absolute inset-0 dot-grid opacity-50 [mask-image:radial-gradient(ellipse_at_70%_30%,black,transparent_70%)]" />
-        <div className="container-q relative grid items-center gap-12 pb-16 pt-12 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:pb-24">
+      <NirataJourney lines={["Put the noise behind you.", "Stay with one thing."]}>
+        <h1 className="text-center text-navy md:text-left">
+          <span className="sr-only">Nirata</span>
+          <NirataWord className="mx-auto w-[min(68vw,17rem)] md:mx-0 md:w-full md:max-w-[29rem]" />
+        </h1>
+        <p className="mt-5 text-center font-display text-[1.35rem] leading-snug text-navy md:mt-7 md:text-left md:text-[1.9rem]">
+          Immerse yourself in{" "}
+          <span className="relative whitespace-nowrap font-semibold text-ocean">
+            what matters.
+            <svg
+              viewBox="0 0 306 24"
+              className="absolute -bottom-3 left-0 w-full md:-bottom-4"
+              aria-hidden
+            >
+              <path
+                d="M4 17C90 4 200 2 304 11C200 7 90 11 5 22A3 3 0 0 1 4 17Z"
+                fill="var(--mint)"
+              />
+            </svg>
+          </span>
+        </p>
+        <p className="mx-auto mt-8 max-w-md text-center text-base leading-relaxed text-muted-foreground md:mx-0 md:mt-10 md:text-left md:text-lg">
+          A focus app for Windows that closes off distracting sites and apps while you work or
+          study. In development at Quietora Labs.
+        </p>
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3 md:mt-9 md:justify-start">
+          <Button asChild size="lg">
+            <Link to="/products/nirata" hash="early-access">
+              Join early access
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="ghost">
+            <Link to="/products/nirata">
+              See how it works <ArrowRight />
+            </Link>
+          </Button>
+        </div>
+      </NirataJourney>
+
+      <section className="bg-[linear-gradient(180deg,#eefaf8_0%,var(--background)_60%)]">
+        <div className="container-q py-20 md:py-28">
+          <h2 className="max-w-xl text-3xl font-semibold leading-[1.1] text-navy md:text-[2.75rem]">
+            Three things, done quietly.
+          </h2>
+          <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-12">
+            {does.map((f, i) => (
+              <Reveal key={f.t} delay={i * 80}>
+                <h3 className="text-xl font-semibold text-navy">{f.t}</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{f.d}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border">
+        <div className="container-q grid gap-12 py-20 md:py-28 lg:grid-cols-2 lg:gap-20">
           <div>
-            <Reveal><Eyebrow>Independent software studio · India</Eyebrow></Reveal>
-            <Reveal delay={80}>
-              <h1 className="mt-5 text-[2.7rem] font-semibold leading-[1.02] text-navy sm:text-6xl lg:text-[4.4rem]">
-                Technology that makes room for{" "}
-                <span className="relative whitespace-nowrap">
-                  <span className="text-gradient-mark">what matters.</span>
-                  <svg viewBox="0 0 300 12" className="absolute -bottom-2 left-0 w-full" aria-hidden>
-                    <path d="M2 9c70-6 160-8 296-3" stroke="var(--mint)" strokeWidth="3" fill="none" strokeLinecap="round" className="animate-q-ribbon" />
-                  </svg>
-                </span>
-              </h1>
-            </Reveal>
-            <Reveal delay={160}>
-              <p className="mt-7 max-w-lg text-lg leading-relaxed text-muted-foreground">
-                QuietoraLabs builds calm, honest software for focus, learning and digital wellbeing — starting with
-                Quietora Focus, a Windows-first app for people who want their attention back.
-              </p>
-            </Reveal>
-            <Reveal delay={240} className="mt-9 flex flex-wrap items-center gap-3">
-              <Button asChild size="lg"><Link to="/projects">Explore our work <ArrowRight /></Link></Button>
-              <Button asChild size="lg" variant="outline" className="rounded-full"><Link to="/partners">Partner with us</Link></Button>
-              <Link to="/products/quietora-focus" hash="early-access" className="px-2 text-sm font-medium text-ocean underline-offset-4 hover:underline">
-                Join Focus early access →
-              </Link>
-            </Reveal>
+            <h2 className="text-3xl font-semibold leading-[1.1] text-navy md:text-[2.75rem]">
+              Made by Quietora Labs
+            </h2>
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground">
+              We are a small, independent software studio in India. Most software is built to take
+              more of your attention. We build the kind that gives it back, and we say plainly when
+              something isn&apos;t ready yet.
+            </p>
+            <Link
+              to="/about"
+              className="mt-6 inline-flex items-center gap-1.5 font-medium text-ocean underline-offset-4 hover:underline"
+            >
+              Read our story <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-          <Reveal delay={200}><HeroVisual /></Reveal>
-        </div>
-        {/* Insight strip */}
-        <div className="relative border-y border-border bg-card/70 backdrop-blur">
-          <div className="container-q grid divide-border sm:grid-cols-2 lg:grid-cols-4 lg:divide-x">
-            {insights.map((i) => (
-              <div key={i.k} className="flex gap-4 py-6 lg:px-6 lg:first:pl-0">
-                <span className="font-mono text-xs text-ocean">{i.k}</span>
-                <div>
-                  <p className="font-display font-semibold text-navy">{i.t}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">{i.d}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* MISSION */}
-      <section className="container-q grid gap-10 py-20 md:py-28 lg:grid-cols-[1fr_1.3fr]">
-        <Reveal><Eyebrow>Our mission</Eyebrow></Reveal>
-        <Reveal delay={80}>
-          <p className="font-display text-2xl leading-snug text-navy md:text-[2.1rem] md:leading-[1.25]">
-            Attention is the most contested resource of our time. Most software is designed to take more of it.
-            <span className="text-muted-foreground"> We want to build the opposite: technology that gives people their focus back — and respects them while doing it.</span>
-          </p>
-        </Reveal>
-      </section>
-
-      {/* PRODUCTS */}
-      <section className="border-t border-border bg-mist py-20 md:py-24">
-        <div className="container-q">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading eyebrow="What we're building" title="A small, deliberate portfolio." lead="Every status here is real. We'd rather show you honest progress than a polished promise." />
-            <Button asChild variant="outline" className="rounded-full"><Link to="/products">All products <ArrowRight /></Link></Button>
-          </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {PORTFOLIO.map((p, i) => (
-              <Reveal key={p.slug} delay={i * 90} className="h-full"><ProductCard item={p} /></Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CAMPUS FEATURE */}
-      <section className="relative overflow-hidden bg-navy-gradient py-20 text-navy-foreground md:py-28">
-        <div className="pointer-events-none absolute inset-0 dot-grid-light opacity-40" />
-        <div className="container-q relative grid items-center gap-14 lg:grid-cols-2">
-          <Reveal>
-            <SectionHeading
-              light
-              eyebrow="For institutions · Proposed"
-              title={<>Focus support for campuses — <span className="text-mint">without surveillance.</span></>}
-              lead="Quietora Campus is a proposed partnership offering for colleges, coding bootcamps and coaching centres. Students opt in. Institutions see aggregated, anonymised patterns — never an individual's browsing."
-            />
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild variant="mint" size="lg"><Link to="/products/quietora-campus">How Campus would work</Link></Button>
-              <Button asChild variant="outline-light" size="lg"><Link to="/partners">Discuss a pilot</Link></Button>
-            </div>
-          </Reveal>
-          <Reveal delay={120}>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {[
-                { icon: Users, t: "Opt-in only", d: "Students choose to join. Leaving is one click." },
-                { icon: Eye, t: "Aggregates, not individuals", d: "Cohort-level trends with minimum group sizes." },
-                { icon: Lock, t: "No content collected", d: "No URLs, messages, screenshots or keystrokes." },
-                { icon: ShieldCheck, t: "Pilot-first", d: "Customised pilots, discussed one institution at a time." },
-              ].map((c) => (
-                <div key={c.t} className="glass-dark rounded-2xl p-5">
-                  <c.icon className="h-5 w-5 text-mint" />
-                  <p className="mt-4 font-display font-semibold">{c.t}</p>
-                  <p className="mt-1 text-sm text-navy-foreground/65">{c.d}</p>
-                </div>
+          <div>
+            <p className="text-muted-foreground">Also on our desk</p>
+            <ul className="mt-3 border-t border-border">
+              {others.map((p) => (
+                <li key={p.slug} className="border-b border-border">
+                  <Link to={p.to} className="group flex items-start justify-between gap-6 py-6">
+                    <span>
+                      <span className="block font-display text-xl font-semibold text-navy group-hover:text-ocean">
+                        {p.name}
+                      </span>
+                      <span className="mt-1 block text-muted-foreground">
+                        {p.tagline} {p.status}.
+                      </span>
+                    </span>
+                    <ArrowRight className="mt-1.5 h-5 w-5 shrink-0 text-ocean transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </li>
               ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* STORY */}
-      <section className="container-q py-20 md:py-28">
-        <SectionHeading eyebrow="Where we are" title="Early, honest, and building in the open." />
-        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
-          {[
-            { icon: Compass, t: "Why we started", d: "We watched students and young professionals lose hours to tools designed to distract them — and saw few products built for Indian users that took focus seriously." },
-            { icon: Sparkles, t: "What we're doing now", d: "Building Quietora Focus for Windows, shaping how Campus pilots could work responsibly, and exploring adjacent problems like healthcare experience design." },
-            { icon: ShieldCheck, t: "What we won't do", d: "Invent traction, sell attention, or ship surveillance dressed as productivity. If something isn't live, we'll say so — like we're doing here." },
-          ].map((c, i) => (
-            <Reveal key={c.t} delay={i * 80} className="bg-card p-7">
-              <c.icon className="h-5 w-5 text-ocean" />
-              <h3 className="mt-5 text-xl font-semibold text-navy">{c.t}</h3>
-              <p className="mt-2 leading-relaxed text-muted-foreground">{c.d}</p>
-            </Reveal>
-          ))}
-        </div>
-        <div className="mt-8"><Link to="/about" className="text-sm font-medium text-ocean hover:underline">Read our founding letter →</Link></div>
-      </section>
-
-      {/* CTA */}
-      <section className="container-q pb-24">
-        <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-hero p-8 md:p-14">
-            <div className="pointer-events-none absolute inset-0 dot-grid opacity-40" />
-            <div className="relative grid items-center gap-8 md:grid-cols-[1.5fr_1fr]">
-              <div>
-                <h2 className="text-3xl font-semibold text-navy md:text-4xl">Want to build something quieter with us?</h2>
-                <p className="mt-3 max-w-xl text-lg text-muted-foreground">
-                  Institutions, researchers, collaborators and future teammates — we read every message ourselves.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-3 md:justify-end">
-                <Button asChild size="lg"><Link to="/contact">Get in touch</Link></Button>
-                <Button asChild size="lg" variant="outline" className="rounded-full"><Link to="/partners">Partner with us</Link></Button>
-              </div>
-            </div>
+            </ul>
           </div>
-        </Reveal>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden bg-[#f6fafe]">
+        <CornerWaves />
+        <div className="container-q relative py-24 text-center md:py-32">
+          <h2 className="mx-auto max-w-2xl text-3xl font-semibold leading-[1.1] text-navy md:text-5xl">
+            Be among the first to try Nirata.
+          </h2>
+          <p className="mx-auto mt-4 max-w-lg text-lg text-muted-foreground">
+            Leave your email and we&apos;ll write when there is a Windows test build for you. Nirata
+            will be ₹299 per year, with no automatic renewal.
+          </p>
+          <Button asChild size="lg" className="mt-8">
+            <Link to="/products/nirata" hash="early-access">
+              Join early access
+            </Link>
+          </Button>
+        </div>
       </section>
     </>
   );
