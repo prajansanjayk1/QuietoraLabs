@@ -52,7 +52,7 @@ const frameName = (i: number) => `/assets/world/day/${String(i).padStart(2, "0")
 
 /** The day as pictures, nearest one first, for browsers without a graphics chip. */
 function pictureDay(canvas: HTMLCanvasElement) {
-  const c = canvas.getContext("2d")!;
+  const c = canvas.getContext("2d", { alpha: false })!;
   const pictures: (HTMLImageElement | undefined)[] = [];
   let shown = "";
   let closed = false;
@@ -252,7 +252,7 @@ export function Session() {
       put(orb.current, 1 - up, calm ? "" : `scale(${(1 - 0.12 * up).toFixed(4)})`);
       put(purpose.current, done ? 0 : ease(clamp01((p - 0.21) / 0.04)));
 
-      if (up < 1 && glass.current && time - glassAt > 32) {
+      if (up < 1 && glass.current && time - glassAt > (day ? 60 : 32)) {
         glassAt = time;
         drawOrb(
           glass.current,
