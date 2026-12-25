@@ -2,12 +2,14 @@ import type { CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BlockingDemo } from "@/components/nirata/BlockingDemo";
 import { NirataJourney } from "@/components/nirata/NirataJourney";
-import { Evening } from "@/components/nirata/Evening";
 import { NirataWord } from "@/components/nirata/NirataMark";
-import { JoinWaitlist, Rows, WideScene } from "@/components/nirata/sections";
-import { Worlds } from "@/components/nirata/Worlds";
-import { AppImage, AppWindow } from "@/components/site/AppImage";
+import { JoinWaitlist } from "@/components/nirata/sections";
+import { LiveWorld } from "@/components/nirata/world/LiveWorld";
+import { Session } from "@/components/nirata/world/Session";
+import { WorldsExplorer } from "@/components/nirata/world/WorldsExplorer";
+import { AppWindow } from "@/components/site/AppImage";
 
 export const nirataMeta = [
   "Nirata by Quietora Labs: immerse yourself in what matters",
@@ -74,79 +76,42 @@ export function NirataHome() {
         </div>
       </NirataJourney>
 
-      <WideScene
-        name="world-mountain"
-        alt="A session in Nirata: mountains at dusk with a timer in the middle of the screen"
-        caption="A focus session in Mountain Retreat. This and every picture below is the app itself, in its development version."
-      />
+      <Session />
+      <WorldsExplorer />
 
-      <Evening />
-      <Worlds />
-
-      <section className="container-q py-24 md:py-36">
-        <div className="grid gap-12 lg:grid-cols-[5fr_8fr] lg:gap-16">
+      <section className="bg-[#07131f] text-white">
+        <div className="container-q grid gap-8 py-20 md:py-28 lg:grid-cols-[5fr_8fr] lg:gap-16">
+          <h2 className="text-3xl font-semibold leading-tight md:text-4xl">
+            Sound, if you want it.
+          </h2>
           <div>
-            <h2 className="text-4xl font-semibold leading-[1.04] text-navy md:text-5xl">
-              Close the whole site, or only the bad half of it.
-            </h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-              You need YouTube for the lecture. You don&apos;t need Shorts. Nirata can tell the two
-              apart.
+            <p className="text-2xl leading-snug text-white/90 md:text-[2rem]">
+              Rainy Library. Midnight Coding. Exam Preparation. Peaceful Reading. Morning Study.
+              Forest Retreat.
             </p>
-            <Link
-              to="/products/nirata"
-              hash="blocking"
-              className="mt-6 inline-block text-lg font-medium text-ocean underline decoration-1 underline-offset-4 hover:decoration-2"
-            >
-              How blocking works
-            </Link>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
+              Those are the mixes that come with it. Build your own from 17 sounds, play one of 23
+              calm pieces, or add your own music. All of it is made on your computer, so it works
+              without internet.
+            </p>
           </div>
-          <AppWindow
-            name="blocks"
-            alt="The blocklists page in Nirata with Discord, Steam, YouTube, Instagram and Reddit blocked during focus"
-          />
-        </div>
-        <div className="mt-20 md:mt-28">
-          <Rows
-            items={[
-              {
-                t: "Whole websites",
-                d: "During a session, always, or once a daily limit runs out.",
-              },
-              {
-                t: "Parts of a website",
-                d: "Shorts and Reels, YouTube suggestions and comments, and the feeds on Instagram, X, Reddit and LinkedIn. This part needs our browser extension.",
-              },
-              {
-                t: "Games and other programs",
-                d: "Nirata lists what is installed on your computer. You tick the ones to keep shut.",
-              },
-              {
-                t: "Everything except a few",
-                d: "Name the sites you need for the exam, and nothing else opens.",
-              },
-            ]}
-          />
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-[#0a1f1a] text-white">
-        <AppImage
-          name="scene-forest"
-          alt=""
-          sizes="100vw"
-          className="absolute inset-0 h-full object-cover opacity-45"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#07150f]/90 to-[#07150f]/20" />
-        <div className="container-q relative py-28 md:py-48">
-          <h2 className="max-w-3xl text-4xl font-semibold leading-[1.02] md:text-7xl">
+      <BlockingDemo />
+
+      <section className="relative flex min-h-[max(100svh,40rem)] items-end overflow-hidden bg-[#03101f] text-white">
+        <LiveWorld id="ocean" />
+        <div className="absolute inset-x-0 bottom-0 h-4/5 bg-gradient-to-t from-[#020a14] to-transparent" />
+        <div className="container-q relative pb-16 pt-60 md:pb-24">
+          <h2 className="max-w-5xl text-[2.6rem] font-semibold leading-[1] md:text-[clamp(4rem,7vw,7rem)]">
             Hard to give in. Never impossible to get out.
           </h2>
-          <div className="mt-10 grid max-w-4xl gap-8 text-lg leading-relaxed text-white/80 md:grid-cols-2 md:gap-14">
+          <div className="mt-8 grid max-w-4xl gap-6 text-lg leading-relaxed text-white/85 md:mt-12 md:grid-cols-2 md:gap-14">
             <p>
               Turn on Strict and you can add blocks but not remove them until the session ends. Or
-              commit to a single rule, from thirty minutes to thirty days. No Shorts until the exams
-              are over, for example.
+              commit to a single rule, from thirty minutes to thirty days. No short clips until the
+              exams are over, for example.
             </p>
             <p>
               There is always an emergency exit. It makes you wait one minute, and then everything
@@ -156,47 +121,68 @@ export function NirataHome() {
         </div>
       </section>
 
-      <section className="container-q py-24 md:py-36">
-        <h2 className="max-w-3xl text-4xl font-semibold leading-[1.04] text-navy md:text-6xl">
-          An app that watches your screen should tell you what it writes down.
+      <section className="container-q py-28 md:py-40">
+        <h2 className="max-w-4xl text-4xl font-semibold leading-[1.02] text-navy md:text-7xl">
+          You can see your week. We can&apos;t.
         </h2>
-        <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-3">
-          <div>
-            <h3 className="text-xl font-semibold text-navy">Kept on your computer</h3>
-            <ul className="mt-5 space-y-3 text-lg text-muted-foreground">
-              <li>Which app or site was in front, and for how long</li>
-              <li>Your sessions and what you wrote for them</li>
-              <li>How often something was blocked</li>
-              <li>Your tasks</li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-xl font-semibold text-navy">Never recorded</h3>
-            <ul className="mt-5 space-y-3 text-lg text-muted-foreground">
-              <li>What you type, or your clipboard</li>
-              <li>Pictures of your screen</li>
-              <li>Messages, searches and page contents</li>
-              <li>Passwords</li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-xl font-semibold text-navy">Sent to us</h3>
-            <ul className="mt-5 space-y-3 text-lg text-muted-foreground">
-              <li>Your email address and the times you sign in</li>
-              <li>The version of the app you use</li>
-              <li>Your settings and blocklists, only if you turn sync on</li>
-            </ul>
-          </div>
+        <div className="mt-12 grid gap-12 md:mt-20 lg:grid-cols-[8fr_5fr] lg:items-center lg:gap-16">
+          <AppWindow
+            name="stats"
+            alt="The analytics page in Nirata with seven days of screen time and focused time"
+          />
+          <p className="text-lg leading-relaxed text-muted-foreground md:text-xl">
+            Screen time and focused time, day by day. An app that watches your screen should tell
+            you what it writes down, so here is the whole list. You can switch recording off, leave
+            out single sites, or delete all of it.
+          </p>
         </div>
-        <p className="mt-12 text-lg text-muted-foreground">
-          You can switch recording off, leave out single sites, or delete all of it.
-        </p>
+        <div className="mt-16 grid gap-12 md:mt-24 md:grid-cols-3">
+          {[
+            {
+              t: "Kept on your computer",
+              l: [
+                "Which app or site was in front, and for how long",
+                "Your sessions and what you wrote for them",
+                "How often something was blocked",
+                "Your tasks",
+              ],
+            },
+            {
+              t: "Never recorded",
+              l: [
+                "What you type, or your clipboard",
+                "Pictures of your screen",
+                "Messages, searches and page contents",
+                "Passwords",
+              ],
+            },
+            {
+              t: "Sent to us",
+              l: [
+                "Your email address and the times you sign in",
+                "The version of the app you use",
+                "Your settings and blocklists, only if you turn sync on",
+              ],
+            },
+          ].map((c) => (
+            <div key={c.t}>
+              <h3 className="text-2xl font-semibold text-navy">{c.t}</h3>
+              <ul className="mt-4 text-lg text-muted-foreground">
+                {c.l.map((i) => (
+                  <li key={i} className="border-t border-navy/15 py-3">
+                    {i}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </section>
 
-      <section className="border-y border-navy/15 bg-mist">
+      <section className="bg-[#dff1f1]">
         <div className="container-q grid gap-14 py-24 md:py-32 lg:grid-cols-2 lg:gap-20">
           <div>
-            <p className="font-display text-7xl font-semibold tracking-[-0.05em] text-navy md:text-[8.5rem] md:leading-none">
+            <p className="font-display text-[6.5rem] font-semibold leading-none tracking-[-0.05em] text-navy md:text-[clamp(9rem,15vw,15rem)]">
               ₹299
             </p>
             <p className="mt-4 text-2xl text-navy">for a year. About 82 paise a day.</p>

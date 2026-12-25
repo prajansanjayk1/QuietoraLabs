@@ -1,3 +1,4 @@
+import type { WorldId } from "@/components/nirata/world/worlds";
 import { z } from "zod";
 
 /**
@@ -29,7 +30,7 @@ export const AGES = [
 export const WAITLIST_PARTS: readonly {
   title: string;
   lead: string;
-  scene: string;
+  scene: WorldId;
   questions: readonly Question[];
 }[] = [
   {

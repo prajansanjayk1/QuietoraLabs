@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -118,15 +119,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   const { site } = Route.useRouteContext();
+  const nirata = useRouterState({
+    select: (s) => /^\/(nirata|products\/nirata|waitlist)\/?$/.test(s.location.pathname),
+  });
   return (
-    <html lang="en-IN" suppressHydrationWarning>
+    <html
+      lang="en-IN"
+      data-site={site === "nirata" || nirata ? "nirata" : undefined}
+      suppressHydrationWarning
+    >
       <head>
         <HeadContent />
       </head>
       <body suppressHydrationWarning>
         <SiteHeader />
         <main id="main">{children}</main>
-        {site === "nirata" ? <NirataFooter /> : <SiteFooter />}
+        {site === "nirata" || nirata ? <NirataFooter /> : <SiteFooter />}
         <Scripts />
       </body>
     </html>

@@ -450,7 +450,7 @@ function CareersApplyPage() {
                         if (matched) setSelectedJob(matched);
                       }
                     }}
-                    className="max-w-full rounded-xl border border-border bg-secondary/40 px-3 py-1.5 text-xs font-medium text-navy focus:border-ocean focus:outline-none"
+                    className="w-full rounded-xl border border-border bg-secondary/40 sm:w-auto px-3 py-1.5 text-xs font-medium text-navy focus:border-ocean focus:outline-none"
                   >
                     {jobs.map((j) => (
                       <option key={j.id} value={j.id}>

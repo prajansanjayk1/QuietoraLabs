@@ -1,8 +1,6 @@
 import { cn } from "@/lib/utils";
 
 /** Pictures of the real app, taken from the development version with made-up use. */
-const WIDE = /^(world|scene)-/;
-
 export function AppImage({
   name,
   alt,
@@ -16,14 +14,14 @@ export function AppImage({
   sizes?: string;
   eager?: boolean | undefined;
 }) {
-  const [small, large] = name.startsWith("scene-") ? [960, 1920] : [800, 1600];
+  const [small, large] = [800, 1600];
   return (
     <img
       src={`/assets/app/${name}.webp`}
       srcSet={`/assets/app/${name}-s.webp ${small}w, /assets/app/${name}.webp ${large}w`}
       sizes={sizes}
       width={large}
-      height={WIDE.test(name) ? (large * 9) / 16 : (large * 5) / 8}
+      height={(large * 5) / 8}
       alt={alt}
       loading={eager ? "eager" : "lazy"}
       decoding="async"

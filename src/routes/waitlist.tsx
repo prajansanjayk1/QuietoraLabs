@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Loader2 } from "lucide-react";
-import { AppImage } from "@/components/site/AppImage";
+import { WORLDS, pictureOf } from "@/components/nirata/world/worlds";
 import { Button } from "@/components/ui/button";
 import { pageMeta } from "@/lib/seo";
 import { submitLead } from "@/lib/submissions.functions";
@@ -208,14 +208,17 @@ function Waitlist() {
       <div className="relative h-40 overflow-clip bg-navy sm:h-56 lg:order-2 lg:h-auto">
         <div className="lg:sticky lg:top-0 lg:h-screen">
           {PARTS.map((p, i) => (
-            <AppImage
+            <img
               key={p.scene}
-              name={`${["zen"].includes(p.scene) ? "world" : "scene"}-${p.scene}`}
+              src={`${pictureOf(p.scene)}.webp`}
+              srcSet={`${pictureOf(p.scene)}-s.webp 1280w, ${pictureOf(p.scene)}.webp 2560w`}
+              sizes="(min-width: 1024px) 178vh, 100vw"
               alt=""
-              sizes="(min-width: 1024px) 70vw, 100vw"
-              eager={i === 0}
+              loading={i === 0 ? "eager" : "lazy"}
+              decoding="async"
+              style={{ objectPosition: `${WORLDS[p.scene].side} 50%` }}
               className={cn(
-                "absolute inset-0 h-full object-cover transition-opacity duration-1000",
+                "absolute inset-0 h-full w-full object-cover transition-opacity duration-1000",
                 (done ? PARTS.length - 1 : step) === i ? "opacity-100" : "opacity-0",
               )}
             />
