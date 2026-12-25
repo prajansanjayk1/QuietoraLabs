@@ -1,17 +1,13 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ProductList } from "@/components/site/ProductList";
-import { PageHero } from "@/components/site/primitives";
+import { PageHero, Reveal } from "@/components/site/primitives";
+import { ProductCard } from "@/components/site/ProductCard";
 import { PORTFOLIO, type Category } from "@/lib/portfolio";
 import { pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/projects/")({
-  head: () =>
-    pageMeta(
-      "Projects",
-      "Everything Quietora Labs is working on, by field, with where each one stands.",
-    ),
+  head: () => pageMeta("Projects", "Browse Quietora Labs work by category — productivity, education and healthcare technology — with every project's real status visible."),
   component: Projects,
 });
 
@@ -23,32 +19,36 @@ function Projects() {
   return (
     <>
       <PageHero
-        title="Projects"
-        lead="Everything on our desk, from the app that runs to the idea that might not."
+        crumbs={[{ label: "Projects" }]}
+        eyebrow="Our work"
+        title="Projects, in every stage."
+        lead="From an app in active development to an early concept, here's the full picture of what Quietora Labs is working on."
       />
-      <section className="container-q pb-28">
-        <div role="group" aria-label="Filter by field" className="mb-8 flex flex-wrap gap-x-7">
-          {FILTERS.map((c) => (
-            <button
-              key={c}
-              type="button"
-              aria-pressed={f === c}
-              onClick={() => setF(c)}
-              className={cn(
-                "cursor-pointer border-b-2 py-2 text-lg transition-colors",
-                f === c
-                  ? "border-navy text-navy"
-                  : "border-transparent text-muted-foreground hover:text-navy",
-              )}
-            >
-              {c}
-            </button>
+      <section className="container-q py-14">
+        <div role="toolbar" aria-label="Filter by category" className="flex flex-wrap gap-2">
+          {FILTERS.map((c) => {
+            const n = c === "All" ? PORTFOLIO.length : PORTFOLIO.filter((p) => p.category === c).length;
+            return (
+              <button
+                key={c}
+                aria-pressed={f === c}
+                onClick={() => setF(c)}
+                className={cn(
+                  "rounded-full border px-4 py-2 text-sm transition-colors",
+                  f === c ? "border-navy bg-navy text-navy-foreground" : "border-border bg-card text-charcoal hover:border-ocean/50",
+                )}
+              >
+                {c} <span className="ml-1 font-mono text-xs opacity-60">{n}</span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="sr-only" aria-live="polite">{items.length} projects shown</p>
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((p, i) => (
+            <Reveal key={p.slug} delay={i * 60} className="h-full"><ProductCard item={p} /></Reveal>
           ))}
         </div>
-        <p className="sr-only" aria-live="polite">
-          {items.length} projects shown
-        </p>
-        <ProductList items={items} />
       </section>
     </>
   );

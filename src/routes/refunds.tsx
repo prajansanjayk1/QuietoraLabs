@@ -23,6 +23,8 @@ function RefundsPage() {
   return (
     <>
       <PageHero
+        crumbs={[{ label: "Legal" }, { label: "Refunds & Cancellations" }]}
+        eyebrow="Legal · India"
         title="Refunds & Cancellations"
         lead={`This policy covers payments made to ${BUSINESS_NAME} for its software plans.`}
       />

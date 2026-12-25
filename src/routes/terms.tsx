@@ -33,6 +33,8 @@ function TermsPage() {
   return (
     <>
       <PageHero
+        crumbs={[{ label: "Legal" }, { label: "Terms & Conditions" }]}
+        eyebrow="Legal Agreement · India"
         title="Terms & Conditions"
         lead="Please read these terms carefully before accessing or using the Quietora Labs website, pre-release waitlists, or candidate application portals."
       />

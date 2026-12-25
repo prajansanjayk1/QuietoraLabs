@@ -16,8 +16,8 @@ import { cn } from "@/lib/utils";
 
 export const NAV = [
   { to: "/nirata", label: "Nirata" },
-  { to: "/products/quietora-campus", label: "Campus" },
-  { to: "/partners", label: "Work with us" },
+  { to: "/products", label: "Products" },
+  { to: "/partners", label: "Partners" },
   { to: "/about", label: "About" },
   { to: "/careers", label: "Careers" },
   { to: "/contact", label: "Contact" },
@@ -93,8 +93,14 @@ export function SiteHeader() {
               to={n.to}
               {...("hash" in n ? { hash: n.hash } : {})}
               activeOptions={{ exact: true, includeHash: onNirata }}
-              className="px-3.5 py-2 text-[0.95rem] text-charcoal/80 underline-offset-8 transition-colors hover:text-navy hover:underline"
-              activeProps={{ className: "text-navy underline" }}
+              className={
+                onNirata
+                  ? "px-3.5 py-2 text-[0.95rem] text-charcoal/80 underline-offset-8 transition-colors hover:text-navy hover:underline"
+                  : "rounded-full px-3.5 py-2 text-sm text-charcoal/80 transition-colors hover:bg-secondary hover:text-navy"
+              }
+              activeProps={{
+                className: onNirata ? "text-navy underline" : "bg-secondary text-navy font-medium",
+              }}
             >
               {n.label}
             </Link>

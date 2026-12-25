@@ -27,6 +27,8 @@ function PrivacyPage() {
   return (
     <>
       <PageHero
+        crumbs={[{ label: "Legal" }, { label: "Privacy Policy" }]}
+        eyebrow="Data Protection & Privacy · India"
         title="Privacy Policy"
         lead="Quietora Labs exists to give people their focus back. We treat your personal data with that exact same level of respect and restraint."
       />

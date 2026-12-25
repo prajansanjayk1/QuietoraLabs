@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { JoinWaitlist } from "@/components/nirata/sections";
 import { AppWindow } from "@/components/site/AppImage";
-import { FAQ } from "@/components/site/FAQ";
-import { PageHero } from "@/components/site/primitives";
+import { FAQ } from "@/components/nirata/FAQ";
+import { PageHero } from "@/components/nirata/primitives";
 import { Button } from "@/components/ui/button";
 import { pageMeta } from "@/lib/seo";
 
