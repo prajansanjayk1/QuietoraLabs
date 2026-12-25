@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as NirataRouteImport } from './routes/nirata'
 import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundsRouteImport } from './routes/refunds'
@@ -50,6 +51,11 @@ const CareersRoute = CareersRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NirataRoute = NirataRouteImport.update({
+  id: '/nirata',
+  path: '/nirata',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PartnersRoute = PartnersRouteImport.update({
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/careers': typeof CareersRouteWithChildren
   '/contact': typeof ContactRoute
+  '/nirata': typeof NirataRoute
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
@@ -137,6 +144,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
+  '/nirata': typeof NirataRoute
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
@@ -157,6 +165,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/careers': typeof CareersRouteWithChildren
   '/contact': typeof ContactRoute
+  '/nirata': typeof NirataRoute
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
@@ -178,6 +187,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/careers'
     | '/contact'
+    | '/nirata'
     | '/partners'
     | '/privacy'
     | '/refunds'
@@ -196,6 +206,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/contact'
+    | '/nirata'
     | '/partners'
     | '/privacy'
     | '/refunds'
@@ -215,6 +226,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/careers'
     | '/contact'
+    | '/nirata'
     | '/partners'
     | '/privacy'
     | '/refunds'
@@ -235,6 +247,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   CareersRoute: typeof CareersRouteWithChildren
   ContactRoute: typeof ContactRoute
+  NirataRoute: typeof NirataRoute
   PartnersRoute: typeof PartnersRoute
   PrivacyRoute: typeof PrivacyRoute
   RefundsRoute: typeof RefundsRoute
@@ -282,6 +295,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nirata': {
+      id: '/nirata'
+      path: '/nirata'
+      fullPath: '/nirata'
+      preLoaderRoute: typeof NirataRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/partners': {
@@ -390,6 +410,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   CareersRoute: CareersRouteWithChildren,
   ContactRoute: ContactRoute,
+  NirataRoute: NirataRoute,
   PartnersRoute: PartnersRoute,
   PrivacyRoute: PrivacyRoute,
   RefundsRoute: RefundsRoute,

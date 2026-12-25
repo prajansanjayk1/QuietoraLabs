@@ -9,6 +9,7 @@ describe("Routing tests", () => {
 
   const routes = [
     "/",
+    "/nirata",
     "/about",
     "/careers",
     "/careers/apply",

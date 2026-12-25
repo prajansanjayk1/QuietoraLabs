@@ -7,7 +7,7 @@ import { Wordmark } from "./Logo";
 import { cn } from "@/lib/utils";
 
 export const NAV = [
-  { to: "/products/nirata", label: "Nirata" },
+  { to: "/nirata", label: "Nirata" },
   { to: "/products", label: "Products" },
   { to: "/partners", label: "Partners" },
   { to: "/about", label: "About" },
