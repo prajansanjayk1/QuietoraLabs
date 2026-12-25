@@ -138,7 +138,7 @@ export function LiveWorld({
       {mode === "film" && !variant && (
         <video
           ref={film}
-          src={`/assets/world/${id}.mp4`}
+          src={`/assets/world/film/${id}.mp4`}
           muted
           loop
           playsInline
