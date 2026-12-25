@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
-import { Linkedin, MessageSquare, Newspaper, Briefcase, Users, Phone, MessageCircle } from "lucide-react";
+import { Linkedin, MessageSquare, Newspaper, Briefcase, Users, Mail, Phone, MessageCircle } from "lucide-react";
 import { PageHero } from "@/components/site/primitives";
 import { LeadForm } from "@/components/site/LeadForm";
 import { CONTACT_TYPES } from "@/lib/lead-schema";
-import { LINKEDIN_URL, CONTACT_PHONE, CONTACT_PHONE_TEL, WHATSAPP_URL, pageMeta } from "@/lib/seo";
+import { LINKEDIN_URL, CONTACT_EMAIL, SUPPORT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, WHATSAPP_URL, pageMeta } from "@/lib/seo";
 
 const search = z.object({ type: z.enum(CONTACT_TYPES).optional().catch(undefined) });
 
@@ -39,6 +39,15 @@ function Contact() {
               <div><p className="font-medium text-navy">{r.t}</p><p className="text-sm text-muted-foreground">{r.d}</p></div>
             </div>
           ))}
+
+          <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-4">
+            <Mail className="h-5 w-5 shrink-0 text-ocean" />
+            <div className="min-w-0 text-sm">
+              <p className="font-medium text-navy">Email</p>
+              <p><a href={`mailto:${CONTACT_EMAIL}`} className="text-ocean hover:underline">{CONTACT_EMAIL}</a> <span className="text-muted-foreground">for general questions</span></p>
+              <p><a href={`mailto:${SUPPORT_EMAIL}`} className="text-ocean hover:underline">{SUPPORT_EMAIL}</a> <span className="text-muted-foreground">for product help</span></p>
+            </div>
+          </div>
 
           {/* Direct phone call & WhatsApp */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

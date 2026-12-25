@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /admin
 Allow: /
 
-Sitemap: https://quietoralabs.com/sitemap.xml
+Sitemap: https://quietoralabs.in/sitemap.xml

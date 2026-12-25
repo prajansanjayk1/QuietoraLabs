@@ -16,6 +16,7 @@ import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RefundsRouteImport } from './routes/refunds'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as CareersIndexRouteImport } from './routes/careers.index'
 import { Route as CareersApplyRouteImport } from './routes/careers.apply'
@@ -58,6 +59,11 @@ const PartnersRoute = PartnersRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefundsRoute = RefundsRouteImport.update({
+  id: '/refunds',
+  path: '/refunds',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -109,6 +115,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
+  '/refunds': typeof RefundsRoute
   '/terms': typeof TermsRoute
   '/careers/apply': typeof CareersApplyRoute
   '/products/quietora-campus': typeof ProductsQuietoraCampusRoute
@@ -125,6 +132,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
+  '/refunds': typeof RefundsRoute
   '/terms': typeof TermsRoute
   '/careers/apply': typeof CareersApplyRoute
   '/products/quietora-campus': typeof ProductsQuietoraCampusRoute
@@ -143,6 +151,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
+  '/refunds': typeof RefundsRoute
   '/terms': typeof TermsRoute
   '/careers/apply': typeof CareersApplyRoute
   '/products/quietora-campus': typeof ProductsQuietoraCampusRoute
@@ -162,6 +171,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/partners'
     | '/privacy'
+    | '/refunds'
     | '/terms'
     | '/careers/apply'
     | '/products/quietora-campus'
@@ -178,6 +188,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/partners'
     | '/privacy'
+    | '/refunds'
     | '/terms'
     | '/careers/apply'
     | '/products/quietora-campus'
@@ -195,6 +206,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/partners'
     | '/privacy'
+    | '/refunds'
     | '/terms'
     | '/careers/apply'
     | '/products/quietora-campus'
@@ -213,6 +225,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   PartnersRoute: typeof PartnersRoute
   PrivacyRoute: typeof PrivacyRoute
+  RefundsRoute: typeof RefundsRoute
   TermsRoute: typeof TermsRoute
   ProductsQuietoraCampusRoute: typeof ProductsQuietoraCampusRoute
   ProductsQuietoraFocusRoute: typeof ProductsQuietoraFocusRoute
@@ -270,6 +283,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refunds': {
+      id: '/refunds'
+      path: '/refunds'
+      fullPath: '/refunds'
+      preLoaderRoute: typeof RefundsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -352,6 +372,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   PartnersRoute: PartnersRoute,
   PrivacyRoute: PrivacyRoute,
+  RefundsRoute: RefundsRoute,
   TermsRoute: TermsRoute,
   ProductsQuietoraCampusRoute: ProductsQuietoraCampusRoute,
   ProductsQuietoraFocusRoute: ProductsQuietoraFocusRoute,

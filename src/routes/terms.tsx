@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/primitives";
-import { pageMeta, CONTACT_PHONE, CONTACT_PHONE_TEL, WHATSAPP_URL } from "@/lib/seo";
+import { pageMeta, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, WHATSAPP_URL } from "@/lib/seo";
 import { ShieldCheck, FileText, Scale, AlertTriangle, Phone, Mail, MessageCircle } from "lucide-react";
 
 export const Route = createFileRoute("/terms")({
@@ -51,7 +51,7 @@ function TermsPage() {
               <span className="text-ocean">1.</span> Acceptance of Terms
             </h2>
             <p>
-              By accessing, browsing, or using this website (<span className="font-mono text-xs">quietoralabs.com</span>),
+              By accessing, browsing, or using this website (<span className="font-mono text-xs">quietoralabs.in</span>),
               submitting forms (including early access waitlists, institutional partnership inquiries, general contact,
               or career applications), you acknowledge that you have read, understood, and agree to be bound by these Terms and our{" "}
               <Link to="/privacy" className="text-ocean underline underline-offset-2 hover:text-navy">
@@ -196,9 +196,9 @@ function TermsPage() {
                 <Mail className="h-5 w-5 text-ocean shrink-0" />
                 <div className="min-w-0">
                   <p className="text-xs text-muted-foreground">General & Legal</p>
-                  <Link to="/contact" className="text-xs font-medium text-navy hover:underline">
-                    Contact Form
-                  </Link>
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="break-all text-xs font-medium text-navy hover:underline">
+                    {CONTACT_EMAIL}
+                  </a>
                 </div>
               </div>
               <a

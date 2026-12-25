@@ -39,7 +39,7 @@ function PrivacyPage() {
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
             This Privacy Policy explains how <strong className="text-navy">QuietoraLabs</strong> (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;)
-            collects, uses, protects, and discloses personal information obtained through our website (<span className="font-mono text-xs">quietoralabs.com</span>),
+            collects, uses, protects, and discloses personal information obtained through our website (<span className="font-mono text-xs">quietoralabs.in</span>),
             early-access waitlist forms, institutional partnership inquiries, general contact channels, and job application portals.
           </p>
         </div>

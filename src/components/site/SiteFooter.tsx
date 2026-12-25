@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { Linkedin, Phone, MessageCircle } from "lucide-react";
+import { Linkedin, Mail, Phone, MessageCircle } from "lucide-react";
 import { Wordmark } from "./Logo";
-import { LINKEDIN_URL, CONTACT_PHONE, CONTACT_PHONE_TEL, WHATSAPP_URL } from "@/lib/seo";
+import { LINKEDIN_URL, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, WHATSAPP_URL } from "@/lib/seo";
 
 const cols = [
   {
@@ -28,6 +28,7 @@ const cols = [
       { to: "/contact", label: "Contact" },
       { to: "/privacy", label: "Privacy" },
       { to: "/terms", label: "Terms" },
+      { to: "/refunds", label: "Refunds & cancellations" },
     ],
   },
 ] as const;
@@ -50,6 +51,12 @@ export function SiteFooter() {
               className="inline-flex items-center gap-2 rounded-full border border-navy-foreground/20 px-3.5 py-1.5 text-xs text-navy-foreground/80 hover:border-mint hover:text-mint transition-colors"
             >
               <Linkedin className="h-3.5 w-3.5" /> LinkedIn
+            </a>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-navy-foreground/20 px-3.5 py-1.5 text-xs text-navy-foreground/80 hover:border-mint hover:text-mint transition-colors"
+            >
+              <Mail className="h-3.5 w-3.5" /> {CONTACT_EMAIL}
             </a>
             <a
               href={CONTACT_PHONE_TEL}
