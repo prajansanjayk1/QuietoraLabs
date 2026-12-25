@@ -1,4 +1,5 @@
 export const SITE_NAME = "QuietoraLabs";
+export const BUSINESS_NAME = "Quietora Labs";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/quietoralabs/";
 export const CONTACT_EMAIL = "hello@quietoralabs.in";
 export const SUPPORT_EMAIL = "support@quietoralabs.in";

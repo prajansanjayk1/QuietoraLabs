@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/primitives";
-import { pageMeta, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, WHATSAPP_URL } from "@/lib/seo";
+import { pageMeta, BUSINESS_NAME, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, WHATSAPP_URL } from "@/lib/seo";
 import { ShieldCheck, FileText, Scale, AlertTriangle, Phone, Mail, MessageCircle } from "lucide-react";
 
 export const Route = createFileRoute("/terms")({
@@ -39,7 +39,7 @@ function TermsPage() {
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
             These Terms of Service (&ldquo;Terms&rdquo;) constitute a legally binding agreement between you and{" "}
-            <strong className="text-navy">QuietoraLabs</strong> (&ldquo;Company&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;),
+            <strong className="text-navy">{BUSINESS_NAME}</strong> (&ldquo;QuietoraLabs&rdquo;, &ldquo;Company&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;),
             an independent software product studio headquartered in India.
           </p>
         </div>

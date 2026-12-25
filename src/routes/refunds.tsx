@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/primitives";
-import { pageMeta, BILLING_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/seo";
+import { pageMeta, BUSINESS_NAME, BILLING_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/lib/seo";
 
 export const Route = createFileRoute("/refunds")({
   head: () =>
@@ -20,7 +20,7 @@ function RefundsPage() {
         crumbs={[{ label: "Legal" }, { label: "Refunds & Cancellations" }]}
         eyebrow="Legal · India"
         title="Refunds & Cancellations"
-        lead="This policy covers payments made to QuietoraLabs for its software plans."
+        lead={`This policy covers payments made to ${BUSINESS_NAME} for its software plans.`}
       />
       <article className="container-q max-w-4xl space-y-10 py-14 leading-relaxed text-charcoal">
         <section className="space-y-4">
