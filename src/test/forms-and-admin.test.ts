@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { leadSchema, pathwayErrors } from "@/lib/lead-schema";
+import { cleanAnswers, JOIN, WAITLIST_QUESTIONS } from "@/lib/waitlist";
+import { waitlistMail } from "@/lib/waitlist-mail";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { routeTree } from "@/routeTree.gen";
 import { QueryClient } from "@tanstack/react-query";
@@ -10,6 +12,7 @@ describe("Routing tests", () => {
   const routes = [
     "/",
     "/nirata",
+    "/waitlist",
     "/about",
     "/careers",
     "/careers/apply",
@@ -41,9 +44,9 @@ describe("Form Validation & Schema (End to End)", () => {
       kind: "early_access" as const,
       name: "Praveen Raja",
       email: "praveen@example.com",
-      roleTitle: "Working professional",
+      details: { age: "I'm 18 or older", role: "A job", pulls: "Games; Shopping" },
       consent: true as const,
-      sourcePath: "/products/nirata",
+      sourcePath: "/waitlist",
     };
 
     const parsed = leadSchema.safeParse(input);
@@ -150,7 +153,8 @@ describe("Form Validation & Schema (End to End)", () => {
       email: "rohit.verma@example.com",
       enquiryType: "Careers",
       roleTitle: "Windows Systems Engineer",
-      message: "I have 5 years experience building C++ desktop tools and want to contribute to Nirata.",
+      message:
+        "I have 5 years experience building C++ desktop tools and want to contribute to Nirata.",
       details: {
         phone: "+91 9876543210",
         portfolioUrl: "https://github.com/rohitverma",
@@ -201,5 +205,65 @@ describe("Form Validation & Schema (End to End)", () => {
       expect(job.requirements.length).toBeGreaterThan(0);
       expect(["published", "draft", "closed"]).toContain(job.status);
     }
+  });
+});
+
+describe("Waiting list", () => {
+  it("asks who is joining before anything is kept", () => {
+    const parsed = leadSchema.parse({
+      kind: "early_access",
+      name: "Asha",
+      email: "asha@example.com",
+      consent: true,
+    });
+    expect(pathwayErrors(parsed)["age"]).toBeDefined();
+  });
+
+  it("keeps only answers it offered", () => {
+    expect(
+      cleanAnswers({
+        windows: "Windows 11",
+        pulls: "Games; <b>Mine</b>; Shopping",
+        strict: "Whatever",
+        goal: "  A thesis ",
+        extra: "no",
+        mailed: "yes",
+      }),
+    ).toEqual({ windows: "Windows 11", pulls: "Games; Shopping", goal: "A thesis" });
+  });
+
+  it("has no option that would break a list of choices, and no question twice", () => {
+    const ids = WAITLIST_QUESTIONS.map((q) => q.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const q of WAITLIST_QUESTIONS)
+      if (q.kind !== "text") {
+        expect(q.options.some((o) => o.includes(";"))).toBe(false);
+        expect(q.options.join(JOIN).length).toBeLessThanOrEqual(300);
+      }
+  });
+
+  it("writes a different mail for different answers", () => {
+    const a = waitlistMail("Asha Rao", {
+      windows: "Windows 11",
+      pulls: "Games",
+      help: "Send me an early build",
+    });
+    const b = waitlistMail("Ravi", { windows: "Mac", pulls: "Instagram", when: "Morning" });
+    expect(a.text).toContain("Hi Asha,");
+    expect(a.text).toContain("Windows 11");
+    expect(a.subject).not.toBe(b.subject);
+    expect(b.text).toContain("only for Windows");
+    expect(b.text).toContain("Reels");
+  });
+
+  it("never repeats typed words in a mail", () => {
+    const m = waitlistMail("https://spam.example", {
+      goal: "BUY NOW",
+      note: "BUY NOW",
+      stopped: "BUY NOW",
+    });
+    expect(m.text).toMatch(/^Hi,/);
+    expect(m.html + m.text + m.subject).not.toMatch(/BUY|spam/);
+    expect(waitlistMail("<b>x</b>", {}).html).not.toContain("<b>");
   });
 });

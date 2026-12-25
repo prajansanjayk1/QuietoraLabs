@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { AGES } from "./waitlist";
 
 export const LEAD_KINDS = ["early_access", "partnership", "contact"] as const;
 export type LeadKind = (typeof LEAD_KINDS)[number];
@@ -19,8 +20,6 @@ export const PARTNER_TYPES = [
   "Product collaborator",
   "Other",
 ] as const;
-
-export const FOCUS_ROLES = ["Student", "Working professional", "Educator", "Other"] as const;
 
 const optionalText = (max: number) =>
   z
@@ -64,8 +63,8 @@ export function pathwayErrors(input: z.output<typeof leadSchema>): Record<string
       errors["message"] = "Tell us a little about what you have in mind";
   }
   if (input.kind === "early_access") {
-    if (input.roleTitle && !(FOCUS_ROLES as readonly string[]).includes(input.roleTitle))
-      errors["roleTitle"] = "Choose an option";
+    if (!(AGES as readonly string[]).includes(input.details?.["age"] ?? ""))
+      errors["age"] = "Please choose one";
   }
   return errors;
 }

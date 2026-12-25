@@ -145,53 +145,9 @@
   @media (min-width: 768px) { padding-inline: 2rem; }
 }
 
-@utility dot-grid {
-  background-image: radial-gradient(color-mix(in oklab, var(--navy) 14%, transparent) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-@utility dot-grid-light {
-  background-image: radial-gradient(color-mix(in oklab, var(--navy-foreground) 12%, transparent) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-@utility bg-hero {
-  background: var(--gradient-hero);
-}
-
-@utility bg-navy-gradient {
-  background: var(--gradient-navy);
-}
-
-@utility text-gradient-mark {
-  background: var(--gradient-mark);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@utility glass {
-  background: color-mix(in oklab, var(--card) 72%, transparent);
-  backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
-}
-
-@utility glass-dark {
-  background: color-mix(in oklab, var(--navy-foreground) 6%, transparent);
-  backdrop-filter: blur(14px);
-  border: 1px solid color-mix(in oklab, var(--navy-foreground) 14%, transparent);
-}
-
 @utility shadow-soft { box-shadow: var(--shadow-soft); }
 @utility shadow-lift { box-shadow: var(--shadow-lift); }
 @utility shadow-glow { box-shadow: var(--shadow-glow); }
-
-@utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
 
 @utility reveal {
   opacity: 0;
@@ -200,15 +156,15 @@
   &[data-visible="true"] { opacity: 1; transform: none; }
 }
 
-@keyframes q-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-@keyframes q-spin-slow { to { transform: rotate(360deg); } }
-@keyframes q-pulse-ring { 0% { transform: scale(0.9); opacity: 0.6; } 100% { transform: scale(1.5); opacity: 0; } }
-@keyframes q-ribbon { 0% { stroke-dashoffset: 400; } 100% { stroke-dashoffset: 0; } }
 
-@utility animate-q-float { animation: q-float 7s ease-in-out infinite; }
-@utility animate-q-spin { animation: q-spin-slow 40s linear infinite; }
-@utility animate-q-pulse { animation: q-pulse-ring 2.4s ease-out infinite; }
-@utility animate-q-ribbon { stroke-dasharray: 400; animation: q-ribbon 2.4s ease-out forwards; }
+
+/* A picture that opens to full width while it is scrolled into view. Browsers without it show it open. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .open-wide { animation: open-wide linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+  }
+}
+@keyframes open-wide { from { transform: scale(0.82); border-radius: 18px; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

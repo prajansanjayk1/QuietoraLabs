@@ -1,66 +1,81 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { School, FlaskConical, Handshake, Check } from "lucide-react";
-import { PageHero, Reveal, SectionHeading, HonestNote } from "@/components/site/primitives";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Rows } from "@/components/nirata/sections";
 import { LeadForm } from "@/components/site/LeadForm";
+import { PageHero } from "@/components/site/primitives";
 import { PARTNER_TYPES } from "@/lib/lead-schema";
 import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/partners")({
-  head: () => pageMeta("Partner with Quietora Labs", "Partnerships for educational institutions, researchers and collaborators interested in focus, digital wellbeing and learning technology. Start a conversation."),
+  head: () =>
+    pageMeta(
+      "Work with Quietora Labs",
+      "For colleges, coaching centres, researchers and people who want to build calmer software with us.",
+    ),
   component: Partners,
 });
-
-const tracks = [
-  { icon: School, t: "Educational institutions", d: "Colleges, coding bootcamps and coaching centres interested in shaping responsible Quietora Campus pilots.", points: ["Customised pilot scope", "Opt-in student participation", "Aggregated, anonymised insight"] },
-  { icon: FlaskConical, t: "Researchers", d: "Academics studying attention, digital wellbeing or learning who want to explore ethical collaboration.", points: ["Study design conversations", "Privacy-first methods", "Shared learning"] },
-  { icon: Handshake, t: "Collaborators", d: "Designers, engineers, domain experts and organisations aligned with building calmer software.", points: ["Product feedback", "Domain expertise", "Co-exploration (e.g. Medique)"] },
-];
 
 function Partners() {
   return (
     <>
       <PageHero
-        crumbs={[{ label: "Partners" }]}
-        eyebrow="Partnerships"
-        title={<>Build calmer technology <span className="text-gradient-mark">with us.</span></>}
-        lead="We're early, which means partners genuinely shape what we build. If you care about focus, learning or wellbeing, let's talk."
+        title="Work with us"
+        lead="We're early enough that the first few partners will change what we build. We haven't announced any yet."
       />
-      <section className="container-q py-20">
-        <div className="grid gap-5 md:grid-cols-3">
-          {tracks.map((t, i) => (
-            <Reveal key={t.t} delay={i * 80} className="flex flex-col rounded-2xl border border-border bg-card p-7 shadow-soft">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-mint-soft text-navy"><t.icon className="h-5 w-5" /></span>
-              <h2 className="mt-5 text-xl font-semibold text-navy">{t.t}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.d}</p>
-              <ul className="mt-5 space-y-2 border-t border-border pt-5">
-                {t.points.map((p) => <li key={p} className="flex gap-2 text-sm text-charcoal"><Check className="h-4 w-4 text-success" />{p}</li>)}
-              </ul>
-            </Reveal>
-          ))}
-        </div>
+      <section className="container-q pb-24 md:pb-32">
+        <Rows
+          items={[
+            {
+              t: "Colleges and coaching centres",
+              d: (
+                <>
+                  Help us shape{" "}
+                  <Link
+                    to="/products/quietora-campus"
+                    className="text-ocean underline underline-offset-4"
+                  >
+                    Quietora Campus
+                  </Link>
+                  . Students choose to join, and you see how a group is doing, never one person.
+                </>
+              ),
+            },
+            {
+              t: "Researchers",
+              d: "If you study attention, learning or wellbeing, we'd like to talk about how to measure it without spying on anyone.",
+            },
+            {
+              t: "Designers, engineers and people who know a field",
+              d: "Try what we have, tell us where it's wrong, or build a piece of it with us.",
+            },
+          ]}
+        />
       </section>
-      <section className="border-t border-border bg-hero py-20">
-        <div className="container-q grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+      <section className="border-t border-navy/15 bg-mist">
+        <div className="container-q grid gap-12 py-24 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
           <div>
-            <SectionHeading eyebrow="Start a conversation" title="Tell us what you have in mind." lead="We reply personally. Expect a thoughtful response rather than an automated sequence." />
-            <ul className="mt-8 space-y-4 text-sm text-charcoal">
-              <li><strong className="text-navy">What happens next:</strong> we review your note and reply if we can offer a useful conversation.</li>
-              <li><strong className="text-navy">What we won't do:</strong> add you to marketing lists or share your details.</li>
-            </ul>
-            <HonestNote className="mt-8">We haven't announced any partnerships yet. Submitting this form doesn't create an agreement of any kind.</HonestNote>
+            <h2 className="text-4xl font-semibold leading-[1.04] text-navy md:text-5xl">
+              What do you have in mind?
+            </h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
+              A person reads this and writes back. We won&apos;t add you to a mailing list or pass
+              on your details, and sending it commits you to nothing.
+            </p>
           </div>
-          <div className="rounded-2xl border border-border bg-card p-6 shadow-lift md:p-8">
-            <LeadForm
-              kind="partnership"
-              submitLabel="Send partnership enquiry"
-              fields={[
-                { name: "organization", label: "Organisation", required: true },
-                { name: "enquiryType", label: "I'm reaching out as", required: true, options: PARTNER_TYPES },
-                { name: "roleTitle", label: "Your role" },
-                { name: "message", label: "What would you like to explore?", required: true },
-              ]}
-            />
-          </div>
+          <LeadForm
+            kind="partnership"
+            submitLabel="Send"
+            fields={[
+              { name: "organization", label: "Organisation", required: true },
+              {
+                name: "enquiryType",
+                label: "I'm writing as",
+                required: true,
+                options: PARTNER_TYPES,
+              },
+              { name: "roleTitle", label: "Your role" },
+              { name: "message", label: "What would you like to do together?", required: true },
+            ]}
+          />
         </div>
       </section>
     </>

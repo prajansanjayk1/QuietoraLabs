@@ -1,16 +1,20 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-
 export function FAQ({ items }: { items: { q: string; a: string }[] }) {
   return (
-    <Accordion type="single" collapsible className="divide-y divide-border rounded-2xl border border-border bg-card px-6">
-      {items.map((it, i) => (
-        <AccordionItem key={it.q} value={`q${i}`} className="border-0">
-          <AccordionTrigger className="py-5 text-left font-display text-base font-medium text-navy hover:no-underline">
+    <div className="border-t border-navy/20">
+      {items.map((it) => (
+        <details key={it.q} name="faq" className="group border-b border-navy/20">
+          <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 py-6 font-display text-xl font-medium tracking-tight text-navy [&::-webkit-details-marker]:hidden">
             {it.q}
-          </AccordionTrigger>
-          <AccordionContent className="pb-5 text-[0.95rem] leading-relaxed text-muted-foreground">{it.a}</AccordionContent>
-        </AccordionItem>
+            <span
+              aria-hidden
+              className="text-2xl font-normal leading-none text-ocean transition-transform duration-300 group-open:rotate-45"
+            >
+              +
+            </span>
+          </summary>
+          <p className="max-w-2xl pb-7 text-lg leading-relaxed text-muted-foreground">{it.a}</p>
+        </details>
       ))}
-    </Accordion>
+    </div>
   );
 }

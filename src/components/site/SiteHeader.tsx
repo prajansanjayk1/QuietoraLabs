@@ -16,8 +16,8 @@ import { cn } from "@/lib/utils";
 
 export const NAV = [
   { to: "/nirata", label: "Nirata" },
-  { to: "/products", label: "Products" },
-  { to: "/partners", label: "Partners" },
+  { to: "/products/quietora-campus", label: "Campus" },
+  { to: "/partners", label: "Work with us" },
   { to: "/about", label: "About" },
   { to: "/careers", label: "Careers" },
   { to: "/contact", label: "Contact" },
@@ -93,8 +93,8 @@ export function SiteHeader() {
               to={n.to}
               {...("hash" in n ? { hash: n.hash } : {})}
               activeOptions={{ exact: true, includeHash: onNirata }}
-              className="rounded-full px-3.5 py-2 text-sm text-charcoal/80 transition-colors hover:bg-secondary hover:text-navy"
-              activeProps={{ className: "bg-secondary text-navy font-medium" }}
+              className="px-3.5 py-2 text-[0.95rem] text-charcoal/80 underline-offset-8 transition-colors hover:text-navy hover:underline"
+              activeProps={{ className: "text-navy underline" }}
             >
               {n.label}
             </Link>
@@ -102,7 +102,7 @@ export function SiteHeader() {
           {onNirata && (
             <a
               href={COMPANY_URL}
-              className="rounded-full px-3.5 py-2 text-sm text-charcoal/80 transition-colors hover:bg-secondary hover:text-navy"
+              className="px-3.5 py-2 text-[0.95rem] text-charcoal/80 underline-offset-8 transition-colors hover:text-navy hover:underline"
             >
               Quietora Labs
             </a>
@@ -110,9 +110,7 @@ export function SiteHeader() {
         </nav>
         <div className="hidden lg:block">
           <Button asChild size="sm" className="rounded-full px-4">
-            <Link to="/products/nirata" hash="early-access">
-              Join early access
-            </Link>
+            <Link to="/waitlist">Join the waiting list</Link>
           </Button>
         </div>
         <Sheet open={open} onOpenChange={setOpen}>
@@ -163,8 +161,8 @@ export function SiteHeader() {
               )}
             </nav>
             <Button asChild className="mt-8 w-full rounded-full" size="lg">
-              <Link to="/products/nirata" hash="early-access" onClick={follow}>
-                Join early access
+              <Link to="/waitlist" onClick={follow}>
+                Join the waiting list
               </Link>
             </Button>
           </SheetContent>

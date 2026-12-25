@@ -13,38 +13,21 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
-import { QMark } from "@/components/site/Logo";
 import { Button } from "@/components/ui/button";
 import { canonicalUrl, currentSite } from "@/lib/site-host";
 
 function NotFoundComponent() {
   return (
-    <section className="relative overflow-hidden bg-hero">
-      <div className="pointer-events-none absolute inset-0 dot-grid opacity-40" />
-      <div className="container-q relative grid min-h-[70vh] items-center gap-10 py-20 md:grid-cols-2">
-        <div>
-          <p className="eyebrow text-ocean">Error 404</p>
-          <h1 className="mt-4 text-5xl font-semibold leading-tight text-navy md:text-6xl">
-            This page went quiet.
-          </h1>
-          <p className="mt-4 max-w-md text-lg text-muted-foreground">
-            The link may be outdated, or the page never existed. Everything we're building is still
-            a click away.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg">
-              <Link to="/">Back to home</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link to="/products">See our products</Link>
-            </Button>
-          </div>
-        </div>
-        <div className="relative mx-auto grid h-72 w-72 place-items-center">
-          <div className="absolute inset-0 rounded-full border border-dashed border-ocean/30 animate-q-spin" />
-          <QMark className="h-40 w-40 opacity-90" />
-        </div>
-      </div>
+    <section className="container-q flex min-h-[60vh] flex-col items-start justify-center py-24">
+      <h1 className="text-5xl font-semibold leading-[1.02] text-navy md:text-7xl">
+        There&apos;s nothing here.
+      </h1>
+      <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
+        The address may be old, or have a typing mistake in it.
+      </p>
+      <Button asChild size="lg" className="mt-8">
+        <Link to="/">Go to the first page</Link>
+      </Button>
     </section>
   );
 }
@@ -84,7 +67,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Quietora Labs — Technology that gives people their focus back" },
+      { title: "Quietora Labs" },
       {
         name: "description",
         content:

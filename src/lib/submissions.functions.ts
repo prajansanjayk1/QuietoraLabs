@@ -2,10 +2,12 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { leadSchema, pathwayErrors } from "./lead-schema";
+import { cleanAnswers } from "./waitlist";
+import { waitlistMail } from "./waitlist-mail";
 import type { Database, Json } from "@/integrations/supabase/types";
 
 export type SubmitResult =
-  | { ok: true; duplicate?: boolean }
+  | { ok: true; duplicate?: boolean; mailed?: boolean }
   | { ok: false; error: string; fieldErrors?: Record<string, string> };
 
 /**
@@ -39,17 +41,23 @@ export const submitLead = createServerFn({ method: "POST" })
       .eq("email", input.email)
       .gte("created_at", since);
     if ((count ?? 0) >= 2)
-      return { ok: false, error: "You've just sent something. Please wait a minute and try again." };
+      return {
+        ok: false,
+        error: "You've just sent something. Please wait a minute and try again.",
+      };
+
+    const joining = input.kind === "early_access";
+    const details = joining ? cleanAnswers(input.details ?? {}) : (input.details ?? {});
 
     const { error } = await supabaseAdmin.from("submissions").insert({
       kind: input.kind,
       name: input.name,
       email: input.email,
       organization: input.organization ?? null,
-      role_title: input.roleTitle ?? null,
+      role_title: (joining ? details["role"] : input.roleTitle) ?? null,
       enquiry_type: input.enquiryType ?? null,
       message: input.message ?? null,
-      details: input.details ?? {},
+      details,
       consent: true,
       source_path: input.sourcePath ?? null,
     });
@@ -58,7 +66,18 @@ export const submitLead = createServerFn({ method: "POST" })
       console.error("submitLead insert failed", error.message);
       return { ok: false, error: "We couldn't save that right now. Please try again shortly." };
     }
-    return { ok: true };
+    if (!joining) return { ok: true };
+
+    // One mail per address: a second try with the same address stops at the unique index above.
+    const { sendMail } = await import("./mail.server");
+    const mailed = await sendMail(input.email, waitlistMail(input.name, details));
+    if (mailed)
+      await supabaseAdmin
+        .from("submissions")
+        .update({ details: { ...details, mailed: new Date().toISOString() } })
+        .eq("kind", "early_access")
+        .eq("email", input.email);
+    return { ok: true, mailed };
   });
 
 async function assertAdmin(supabase: any, userId: string) {
@@ -188,16 +207,11 @@ export const createSubmissionAdmin = createServerFn({ method: "POST" })
 
 export const deleteSubmissionAdmin = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
-    z.object({ id: z.string().uuid() }).parse(input),
-  )
+  .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin
-      .from("submissions")
-      .delete()
-      .eq("id", data.id);
+    const { error } = await supabaseAdmin.from("submissions").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -232,10 +246,7 @@ export const updateSubmissionDetailsAdmin = createServerFn({ method: "POST" })
     if (data.status !== undefined) updates.status = data.status;
     if (data.details !== undefined) updates.details = data.details as Json;
 
-    const { error } = await supabaseAdmin
-      .from("submissions")
-      .update(updates)
-      .eq("id", data.id);
+    const { error } = await supabaseAdmin.from("submissions").update(updates).eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });

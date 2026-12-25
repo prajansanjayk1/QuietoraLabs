@@ -53,6 +53,8 @@ import {
   DEFAULT_JOB_POSTINGS,
 } from "@/lib/jobs.functions";
 import type { Database } from "@/integrations/supabase/types";
+import { WAITLIST_QUESTIONS } from "@/lib/waitlist";
+import { waitlistMail } from "@/lib/waitlist-mail";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -60,6 +62,38 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+
+/** What someone on the waiting list answered, and a mail to them that is ready to send by hand. */
+function WaitlistAnswers({ lead }: { lead: SubmissionRow }) {
+  const a = (lead.details ?? {}) as Record<string, string>;
+  const answered = WAITLIST_QUESTIONS.filter((q) => a[q.id]);
+  const mail = waitlistMail(lead.name, a);
+  return (
+    <div className="space-y-3">
+      {answered.length > 0 && (
+        <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+          {answered.map((q) => (
+            <div key={q.id}>
+              <dt className="text-muted-foreground">{q.ask}</dt>
+              <dd className="mt-0.5 whitespace-pre-wrap text-sm text-navy">{a[q.id]}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <p className="text-muted-foreground">
+        {a["mailed"]
+          ? `Welcome mail sent ${new Date(a["mailed"]).toLocaleString("en-IN")}. `
+          : "No welcome mail was sent. "}
+        <a
+          href={`mailto:${lead.email}?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(mail.text)}`}
+          className="font-medium text-ocean underline underline-offset-2"
+        >
+          Open their mail in my mail app
+        </a>
+      </p>
+    </div>
+  );
+}
 
 export const Route = createFileRoute("/admin")({
   head: () =>
@@ -1157,6 +1191,8 @@ function AdminPage() {
                                   </p>
                                 </div>
                               )}
+
+                              {s.kind === "early_access" && <WaitlistAnswers lead={s} />}
 
                               {/* Operator Notes Box */}
                               <div className="rounded-xl border border-border bg-secondary/20 p-3 space-y-2">

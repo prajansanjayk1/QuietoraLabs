@@ -19,6 +19,7 @@ import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundsRouteImport } from './routes/refunds'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as WaitlistRouteImport } from './routes/waitlist'
 import { Route as CareersIndexRouteImport } from './routes/careers.index'
 import { Route as CareersApplyRouteImport } from './routes/careers.apply'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
@@ -78,6 +79,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WaitlistRoute = WaitlistRouteImport.update({
+  id: '/waitlist',
+  path: '/waitlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CareersIndexRoute = CareersIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -130,6 +136,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
   '/terms': typeof TermsRoute
+  '/waitlist': typeof WaitlistRoute
   '/careers/apply': typeof CareersApplyRoute
   '/products/nirata': typeof ProductsNirataRoute
   '/products/quietora-campus': typeof ProductsQuietoraCampusRoute
@@ -149,6 +156,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
   '/terms': typeof TermsRoute
+  '/waitlist': typeof WaitlistRoute
   '/careers/apply': typeof CareersApplyRoute
   '/products/nirata': typeof ProductsNirataRoute
   '/products/quietora-campus': typeof ProductsQuietoraCampusRoute
@@ -170,6 +178,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
   '/terms': typeof TermsRoute
+  '/waitlist': typeof WaitlistRoute
   '/careers/apply': typeof CareersApplyRoute
   '/products/nirata': typeof ProductsNirataRoute
   '/products/quietora-campus': typeof ProductsQuietoraCampusRoute
@@ -192,6 +201,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/refunds'
     | '/terms'
+    | '/waitlist'
     | '/careers/apply'
     | '/products/nirata'
     | '/products/quietora-campus'
@@ -211,6 +221,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/refunds'
     | '/terms'
+    | '/waitlist'
     | '/careers/apply'
     | '/products/nirata'
     | '/products/quietora-campus'
@@ -231,6 +242,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/refunds'
     | '/terms'
+    | '/waitlist'
     | '/careers/apply'
     | '/products/nirata'
     | '/products/quietora-campus'
@@ -252,6 +264,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   RefundsRoute: typeof RefundsRoute
   TermsRoute: typeof TermsRoute
+  WaitlistRoute: typeof WaitlistRoute
   ProductsNirataRoute: typeof ProductsNirataRoute
   ProductsQuietoraCampusRoute: typeof ProductsQuietoraCampusRoute
   ProductsQuietoraFocusRoute: typeof ProductsQuietoraFocusRoute
@@ -330,6 +343,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/waitlist': {
+      id: '/waitlist'
+      path: '/waitlist'
+      fullPath: '/waitlist'
+      preLoaderRoute: typeof WaitlistRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/careers/': {
@@ -415,6 +435,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   RefundsRoute: RefundsRoute,
   TermsRoute: TermsRoute,
+  WaitlistRoute: WaitlistRoute,
   ProductsNirataRoute: ProductsNirataRoute,
   ProductsQuietoraCampusRoute: ProductsQuietoraCampusRoute,
   ProductsQuietoraFocusRoute: ProductsQuietoraFocusRoute,

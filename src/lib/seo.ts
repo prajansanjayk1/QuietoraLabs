@@ -9,7 +9,7 @@ export const CONTACT_PHONE_TEL = "tel:+917603933715";
 export const WHATSAPP_URL = "https://wa.me/917603933715";
 
 export function pageMeta(title: string, description: string) {
-  const full = title.includes("Quietora Labs") ? title : `${title} — Quietora Labs`;
+  const full = title.includes("Quietora Labs") ? title : `${title} | Quietora Labs`;
   return {
     meta: [
       { title: full },

@@ -7,11 +7,8 @@ export type PortfolioItem = {
   name: string;
   to: "/products/nirata" | "/products/quietora-campus" | "/projects/medique";
   category: Category;
-  kind: "Product" | "Partnership offering" | "Portfolio exploration";
   status: Status;
   tagline: string;
-  summary: string;
-  platform: string;
   stage: string;
 };
 
@@ -21,38 +18,27 @@ export const PORTFOLIO: PortfolioItem[] = [
     name: "Nirata",
     to: "/products/nirata",
     category: "Productivity",
-    kind: "Product",
     status: "In development",
-    tagline: "Distraction management for deep work.",
-    summary:
-      "A Windows-first focus app with planned website and app blocking, timed deep-work sessions, custom profiles and privacy-forward insights.",
-    platform: "Windows (first)",
-    stage: "Building core blocking engine; early access list open",
+    tagline: "A Windows app that closes distracting sites and apps while you work or study.",
+    stage:
+      "Version 0.10 runs. Next comes testing on ordinary laptops, with people from the waiting list.",
   },
   {
     slug: "campus",
     name: "Quietora Campus",
     to: "/products/quietora-campus",
     category: "Education",
-    kind: "Partnership offering",
     status: "Proposed",
-    tagline: "Focus support for learning institutions.",
-    summary:
-      "A proposed partnership offering for colleges, bootcamps and coaching centres, built on opt-in, aggregated insight — never individual surveillance.",
-    platform: "Built on Nirata",
-    stage: "Shaping pilot model; no pilots announced",
+    tagline: "Nirata for colleges and coaching centres, without watching individual students.",
+    stage: "An idea we're discussing with institutions. No pilot has started.",
   },
   {
     slug: "medique",
     name: "Medique",
     to: "/projects/medique",
     category: "Healthcare tech",
-    kind: "Portfolio exploration",
     status: "Concept",
-    tagline: "An early exploration in healthcare technology.",
-    summary:
-      "A concept-stage portfolio project. We're doing problem framing and experience design; scope is still being defined.",
-    platform: "To be defined",
-    stage: "Discovery and problem framing",
+    tagline: "Early thinking about calmer software for health.",
+    stage: "Questions and sketches. We may decide not to build it.",
   },
 ];
