@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -5,7 +6,6 @@ import { NirataJourney } from "@/components/nirata/NirataJourney";
 import { CornerWaves, NirataWord } from "@/components/nirata/NirataMark";
 import { Reveal } from "@/components/site/primitives";
 import { PORTFOLIO } from "@/lib/portfolio";
-
 
 export const nirataMeta = [
   "Nirata by Quietora Labs — Immerse yourself in what matters",
@@ -27,6 +27,8 @@ const does = [
   },
 ];
 
+const after = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+
 const others = PORTFOLIO.filter((p) => p.slug !== "focus");
 
 export function NirataHome() {
@@ -35,9 +37,15 @@ export function NirataHome() {
       <NirataJourney lines={["Put the noise behind you.", "Stay with one thing."]}>
         <h1 className="text-center text-navy md:text-left">
           <span className="sr-only">Nirata</span>
-          <NirataWord className="mx-auto w-[min(68vw,17rem)] md:mx-0 md:w-full md:max-w-[29rem]" />
+          <NirataWord
+            arriving
+            className="mx-auto w-[min(68vw,17rem)] md:mx-0 md:w-full md:max-w-[29rem]"
+          />
         </h1>
-        <p className="mt-5 text-center font-display text-[1.35rem] leading-snug text-navy md:mt-7 md:text-left md:text-[1.9rem]">
+        <p
+          className="enter mt-5 text-center font-display text-[1.35rem] leading-snug text-navy md:mt-7 md:text-left md:text-[1.9rem]"
+          style={after(420)}
+        >
           Immerse yourself in{" "}
           <span className="relative whitespace-nowrap font-semibold text-ocean">
             what matters.
@@ -47,17 +55,29 @@ export function NirataHome() {
               aria-hidden
             >
               <path
-                d="M4 17C90 4 200 2 304 11C200 7 90 11 5 22A3 3 0 0 1 4 17Z"
-                fill="var(--mint)"
+                d="M4 18C90 5 200 3 303 11"
+                pathLength={1}
+                fill="none"
+                stroke="var(--mint)"
+                strokeWidth="5"
+                strokeLinecap="round"
+                className="enter-line"
+                style={after(900)}
               />
             </svg>
           </span>
         </p>
-        <p className="mx-auto mt-8 max-w-md text-center text-base leading-relaxed text-muted-foreground md:mx-0 md:mt-10 md:text-left md:text-lg">
+        <p
+          className="enter mx-auto mt-8 max-w-md text-center text-base leading-relaxed text-muted-foreground md:mx-0 md:mt-10 md:text-left md:text-lg"
+          style={after(560)}
+        >
           A focus app for Windows that closes off distracting sites and apps while you work or
           study. In development at Quietora Labs.
         </p>
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3 md:mt-9 md:justify-start">
+        <div
+          className="enter mt-7 flex flex-wrap items-center justify-center gap-3 md:mt-9 md:justify-start"
+          style={after(700)}
+        >
           <Button asChild size="lg">
             <Link to="/products/nirata" hash="early-access">
               Join early access

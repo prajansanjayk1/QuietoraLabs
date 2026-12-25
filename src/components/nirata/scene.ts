@@ -5,6 +5,8 @@ import {
   ExtrudeGeometry,
   Group,
   Mesh,
+  NoBlending,
+  NormalBlending,
   PerspectiveCamera,
   Scene,
   ShaderMaterial,
@@ -55,6 +57,7 @@ const fragmentShader = /* glsl */ `
   uniform float uMid; uniform vec2 uFrom; uniform vec2 uTo;
   uniform float uOpacity; uniform float uAlphaB; uniform float uAlphaC;
   uniform vec3 uHaze; uniform float uHazeAmount;
+  uniform float uPath; uniform vec2 uPathTop;
   varying vec2 vArt; varying vec3 vNormalV;
   void main() {
     vec2 dir = uTo - uFrom;
@@ -67,6 +70,14 @@ const fragmentShader = /* glsl */ `
     float lit = dot(vNormalV, normalize(vec3(0.35, 0.85, 0.4)));
     vec3 edge = lit > 0.0 ? mix(col, vec3(0.72, 0.96, 0.93), lit * 0.75) : col * (1.0 + lit * 0.45);
     col = mix(col, edge, side);
+    if (uPath > 0.0) {
+      // The logo's path carries on over each hill: narrow at the crest, wider towards the viewer.
+      float down = max(uPathTop.y - vArt.y, 0.0);
+      float centre = (sin(down * 1.5 + uPathTop.x) - sin(uPathTop.x) * 0.3) * down * 0.3;
+      float wide = 0.03 + down * 0.08;
+      float line = 1.0 - smoothstep(wide * 0.82, wide, abs(vArt.x - centre));
+      col = mix(col, vec3(0.975, 0.996, 0.992), line * uPath * exp(-down * 0.22));
+    }
     col = mix(col, uHaze, uHazeAmount);
     gl_FragColor = vec4(col, alpha * uOpacity);
   }
@@ -79,6 +90,8 @@ type Paint = {
   to: Vector2;
   alphaB?: number;
   alphaC?: number;
+  /** Draws the winding path from this height down. `x` varies its bends. */
+  path?: Vector2;
 };
 
 /** Raw sRGB numbers, because the shader writes them to the screen unchanged. */
@@ -102,6 +115,8 @@ function paint(p: Paint) {
       uAlphaC: { value: p.alphaC ?? 1 },
       uHaze: { value: raw("#eefaf8") },
       uHazeAmount: { value: 0 },
+      uPath: { value: p.path ? 0.85 : 0 },
+      uPathTop: { value: p.path ?? new Vector2() },
     },
   });
 }
@@ -135,6 +150,14 @@ const solid = (path: string, depth: number) =>
   );
 const flat = (path: string) => place(new ShapeGeometry(shapesOf(path), 28));
 
+const hillLine = (x: number, seed: number, height: number) =>
+  (Math.sin(x * 0.31 + seed) * 0.62 +
+    Math.sin(x * 0.67 + seed * 2.3) * 0.27 +
+    Math.sin(x * 1.21 + seed * 4.1) * 0.09 +
+    // Lower in the middle, so the hills open towards the sun like the logo does.
+    Math.min(1.8, Math.sqrt(x * x + 6) * 0.16)) *
+  height;
+
 /** A long, soft hill line for the country beyond the logo. */
 function hill(seed: number, height: number) {
   const s = new Shape();
@@ -142,12 +165,7 @@ function hill(seed: number, height: number) {
   s.moveTo(-W, -14);
   for (let i = 0; i <= 160; i++) {
     const x = -W + (i / 160) * 2 * W;
-    const y =
-      Math.sin(x * 0.31 + seed) * 0.62 +
-      Math.sin(x * 0.67 + seed * 2.3) * 0.27 +
-      Math.sin(x * 1.21 + seed * 4.1) * 0.09;
-    // Lower in the middle, so the hills open towards the sun like the logo does.
-    s.lineTo(x, y * height + Math.min(1.8, Math.sqrt(x * x + 6) * 0.16) * height);
+    s.lineTo(x, hillLine(x, seed, height));
   }
   s.lineTo(W, -14);
   return new ShapeGeometry(s);
@@ -157,23 +175,38 @@ export type NirataSceneHandle = {
   /** Where the page wants the logo at rest, in CSS pixels relative to the canvas. */
   setRest: (rect: { x: number; y: number; width: number; height: number }) => void;
   resize: (width: number, height: number) => void;
+  /** Canvas pixels per CSS pixel. Call it before `render`, never after. */
+  setRatio: (ratio: number) => void;
   setPointer: (x: number, y: number) => void;
   /** Draws one frame. */
   render: (progress: number, dt: number, time: number) => void;
   dispose: () => void;
 };
 
-export function createNirataScene(canvas: HTMLCanvasElement): NirataSceneHandle {
-  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
+/** True when the browser draws WebGL on the processor instead of a graphics chip. */
+export function drawsInSoftware() {
+  const gl = document.createElement("canvas").getContext("webgl2");
+  if (!gl) return false;
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return /swiftshader|basic render|llvmpipe|softpipe|software/i.test(name);
+}
+
+export function createNirataScene(
+  canvas: HTMLCanvasElement,
+  { antialias, ratio: firstRatio }: { antialias: boolean; ratio: number },
+): NirataSceneHandle {
+  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias });
+  let ratio = firstRatio;
   renderer.setClearColor(0x000000, 0);
   const scene = new Scene();
   const camera = new PerspectiveCamera(FOV, 1, 0.05, 80);
   const world = new Group();
   scene.add(world);
 
-  const add = (geometry: BufferGeometry, material: ShaderMaterial, order: number) => {
+  const add = (geometry: BufferGeometry, material: ShaderMaterial) => {
     const mesh = new Mesh(geometry, material);
-    mesh.renderOrder = order;
     world.add(mesh);
     return {
       mesh,
@@ -191,7 +224,6 @@ export function createNirataScene(canvas: HTMLCanvasElement): NirataSceneHandle 
       from: new Vector2(0, 0.56),
       to: new Vector2(0, -0.34),
     }),
-    0,
   );
   const sunAt = toWorld(481.5, 373.5);
 
@@ -199,7 +231,7 @@ export function createNirataScene(canvas: HTMLCanvasElement): NirataSceneHandle 
     { z: -30, y: -2.6, h: 1.5, seed: 0.4, stops: ["#a9dfe0", "#c9eeec", "#eefaf8"] },
     { z: -23, y: -2.7, h: 1.25, seed: 2.1, stops: ["#6cc3c9", "#a6dfe0", "#eefaf8"] },
     { z: -17, y: -2.75, h: 0.95, seed: 4.6, stops: ["#2f9cac", "#7fcdd2", "#eefaf8"] },
-  ].map((o, i) => {
+  ].map((o) => {
     const item = add(
       hill(o.seed, o.h),
       paint({
@@ -207,8 +239,8 @@ export function createNirataScene(canvas: HTMLCanvasElement): NirataSceneHandle 
         mid: 0.5,
         from: new Vector2(0, o.h * 1.2),
         to: new Vector2(0, -o.h * 2.4),
+        path: new Vector2(o.seed, hillLine(0, o.seed, o.h)),
       }),
-      1 + i,
     );
     item.mesh.position.set(0, o.y, o.z);
     return item;
@@ -222,7 +254,6 @@ export function createNirataScene(canvas: HTMLCanvasElement): NirataSceneHandle 
       from: toWorld(250, 300),
       to: toWorld(579, 300),
     }),
-    4,
   );
   const back = add(
     solid(NIRATA_PATHS.back, 8),
@@ -232,7 +263,6 @@ export function createNirataScene(canvas: HTMLCanvasElement): NirataSceneHandle 
       from: toWorld(0, 384),
       to: toWorld(0, 432),
     }),
-    5,
   );
   const wedge = add(
     flat(NIRATA_PATHS.wedge),
@@ -244,7 +274,6 @@ export function createNirataScene(canvas: HTMLCanvasElement): NirataSceneHandle 
       from: toWorld(418, 500),
       to: toWorld(362, 580),
     }),
-    6,
   );
   const left = add(
     solid(NIRATA_PATHS.left, 22),
@@ -254,7 +283,6 @@ export function createNirataScene(canvas: HTMLCanvasElement): NirataSceneHandle 
       from: toWorld(395, 410),
       to: toWorld(235, 608),
     }),
-    7,
   );
   const right = add(
     solid(NIRATA_PATHS.right, 22),
@@ -264,8 +292,10 @@ export function createNirataScene(canvas: HTMLCanvasElement): NirataSceneHandle 
       from: toWorld(500, 545),
       to: toWorld(620, 372),
     }),
-    8,
   );
+
+  /** Nearest first. */
+  const layers = [right, left, wedge, back, arc, ...[...hills].reverse(), sun];
 
   let W = 1;
   let H = 1;
@@ -286,9 +316,13 @@ export function createNirataScene(canvas: HTMLCanvasElement): NirataSceneHandle 
     resize(width, height) {
       W = width;
       H = height;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(ratio);
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
+    },
+    setRatio(next) {
+      ratio = next;
+      renderer.setPixelRatio(next);
     },
     setPointer(x, y) {
       pointer.x = x;
@@ -316,8 +350,8 @@ export function createNirataScene(canvas: HTMLCanvasElement): NirataSceneHandle 
       camera.position.set(0, 0, mix(distance, -7, go));
 
       settle(sun.mesh, mix(-0.5, -40, part), distance, sunAt);
-      const grown = mix(1, 0.62, smooth(0.35, 1, p));
-      sun.mesh.scale.multiplyScalar(grown);
+      const sunScale = mix(sun.mesh.scale.x, 2.43, smooth(0.35, 0.9, p));
+      sun.mesh.scale.set(sunScale, sunScale, 1);
       sun.mesh.position.x *= mix(1, 0, part);
       sun.mesh.position.y = mix(sun.mesh.position.y, 1.6, part);
 
@@ -338,11 +372,16 @@ export function createNirataScene(canvas: HTMLCanvasElement): NirataSceneHandle 
       hills.forEach((h, i) => {
         h.opacity.value = smooth(0.1 + i * 0.04, 0.4 + i * 0.05, p);
       });
-      for (const o of [arc, back, wedge, left, right, ...hills]) {
+      // Solid parts go first, nearest first, so whatever they cover is never drawn.
+      // See-through parts follow, farthest first.
+      layers.forEach((o, i) => {
         const opacity = o.opacity.value;
-        o.mesh.visible = opacity > 0.002;
-        o.material.depthWrite = opacity > 0.99 && o !== wedge;
-      }
+        const opaque = opacity > 0.995 && o !== wedge && o !== sun;
+        o.mesh.visible = opacity > 0.004;
+        o.mesh.renderOrder = opaque ? i : 100 - i;
+        o.material.depthWrite = opaque;
+        o.material.blending = opaque ? NoBlending : NormalBlending;
+      });
 
       // A slow breath, plus a little parallax from the pointer. Both fade as the walk begins.
       const calm = 1 - smooth(0, 0.4, p);

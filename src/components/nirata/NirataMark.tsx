@@ -1,6 +1,6 @@
-import { useId } from "react";
+import { useId, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
-import { NIRATA_MARK_VIEWBOX, NIRATA_PATHS, NIRATA_WORD_PATH, NIRATA_WORD_VIEWBOX } from "./shapes";
+import { NIRATA_LETTERS, NIRATA_MARK_VIEWBOX, NIRATA_PATHS, NIRATA_WORD_VIEWBOX } from "./shapes";
 
 /** The Nirata symbol: two ridges, a path between them, and the sun it leads to. */
 export function NirataMark({ className, title }: { className?: string; title?: string }) {
@@ -98,10 +98,19 @@ export function NirataMark({ className, title }: { className?: string; title?: s
 }
 
 /** The Nirata name, in the logo's own lettering. Inherits the text colour. */
-export function NirataWord({ className }: { className?: string }) {
+export function NirataWord({ className, arriving }: { className?: string; arriving?: boolean }) {
   return (
     <svg viewBox={NIRATA_WORD_VIEWBOX} className={cn("block h-auto", className)} aria-hidden>
-      <path d={NIRATA_WORD_PATH} fill="currentColor" fillRule="evenodd" />
+      {NIRATA_LETTERS.map((d, i) => (
+        <path
+          key={i}
+          d={d}
+          fill="currentColor"
+          fillRule="evenodd"
+          className={arriving ? "enter-letter" : undefined}
+          style={arriving ? ({ "--d": `${i * 60}ms` } as CSSProperties) : undefined}
+        />
+      ))}
     </svg>
   );
 }

@@ -17,9 +17,19 @@ export const NAV = [
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
+  const [tucked, setTucked] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8);
+    let before = window.scrollY;
+    const on = () => {
+      const now = window.scrollY;
+      setScrolled(now > 8);
+      // Steps aside on the way down and returns on the way up.
+      if (Math.abs(now - before) > 6 || now < 96) {
+        setTucked(now > before && now > 96);
+        before = now;
+      }
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
@@ -28,8 +38,9 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 transition-all",
-        scrolled ? "glass shadow-soft" : "border-b border-transparent bg-transparent",
+        "sticky top-0 z-50 border-b transition-[translate,background-color,border-color] duration-300 ease-out focus-within:translate-y-0",
+        scrolled ? "border-border/70 bg-background/95" : "border-transparent bg-transparent",
+        tucked && !open && "-translate-y-full",
       )}
     >
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-md focus:bg-card focus:px-3 focus:py-2">

@@ -219,3 +219,39 @@
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/*
+ * The opening. Until <html> has `entered`, only the sky and a rising sun show.
+ * Each part then arrives in turn, `--d` after the first.
+ */
+.enter, .enter-letter {
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms), transform 1.1s cubic-bezier(0.16, 0.9, 0.2, 1) var(--d, 0ms);
+}
+html:not(.entered) .enter { opacity: 0; transform: translate3d(0, 20px, 0); }
+html:not(.entered) .enter-fade { transform: none; }
+html:not(.entered) .enter-letter { opacity: 0; transform: translate3d(0, 46px, 0); }
+.enter-line { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s cubic-bezier(0.5, 0, 0.2, 1) var(--d, 0ms); }
+html:not(.entered) .enter-line { stroke-dashoffset: 1; }
+.enter-sun {
+  position: absolute;
+  left: 50%;
+  top: 43svh;
+  width: 15.4svh;
+  height: 15.4svh;
+  margin: -7.7svh 0 0 -7.7svh;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #55e0cc 0%, #7be5d5 34%, #edfaf8 81%);
+  opacity: 0;
+}
+html:not(.entered) .enter-sun { opacity: 1; animation: sunrise 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+[data-live] .enter-sun { display: none; }
+@keyframes sunrise { from { opacity: 0; transform: translate3d(0, 9svh, 0); } }
+
+/* Moving between pages: the old one lifts away as the new one settles. */
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translate3d(0, 10px, 0); } }
+::view-transition-old(root) { animation: page-out 0.16s ease-in both; }
+::view-transition-new(root) { animation: page-in 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
