@@ -195,9 +195,9 @@ export function drawsInSoftware() {
 
 export function createNirataScene(
   canvas: HTMLCanvasElement,
-  { antialias, ratio: firstRatio }: { antialias: boolean; ratio: number },
+  { ratio: firstRatio }: { ratio: number },
 ): NirataSceneHandle {
-  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias });
+  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
   let ratio = firstRatio;
   renderer.setClearColor(0x000000, 0);
   const scene = new Scene();

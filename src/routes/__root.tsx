@@ -15,6 +15,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { QMark } from "@/components/site/Logo";
 import { Button } from "@/components/ui/button";
+import { canonicalUrl, currentSite } from "@/lib/site-host";
 
 function NotFoundComponent() {
   return (
@@ -27,11 +28,16 @@ function NotFoundComponent() {
             This page went quiet.
           </h1>
           <p className="mt-4 max-w-md text-lg text-muted-foreground">
-            The link may be outdated, or the page never existed. Everything we're building is still a click away.
+            The link may be outdated, or the page never existed. Everything we're building is still
+            a click away.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg"><Link to="/">Back to home</Link></Button>
-            <Button asChild size="lg" variant="outline"><Link to="/products">See our products</Link></Button>
+            <Button asChild size="lg">
+              <Link to="/">Back to home</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link to="/products">See our products</Link>
+            </Button>
           </div>
         </div>
         <div className="relative mx-auto grid h-72 w-72 place-items-center">
@@ -55,8 +61,17 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           Something went wrong on our end. You can try again or head back home.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <Button onClick={() => { router.invalidate(); reset(); }}>Try again</Button>
-          <Button asChild variant="outline"><a href="/">Go home</a></Button>
+          <Button
+            onClick={() => {
+              router.invalidate();
+              reset();
+            }}
+          >
+            Try again
+          </Button>
+          <Button asChild variant="outline">
+            <a href="/">Go home</a>
+          </Button>
         </div>
       </div>
     </div>
@@ -64,18 +79,24 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  beforeLoad: () => ({ site: currentSite() }),
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Quietora Labs — Technology that gives people their focus back" },
-      { name: "description", content: "Quietora Labs is an independent software product studio in India building focus, learning and wellbeing technology." },
+      {
+        name: "description",
+        content:
+          "Quietora Labs is an independent software product studio in India building focus, learning and wellbeing technology.",
+      },
       { name: "theme-color", content: "#0C2441" },
       { property: "og:site_name", content: "Quietora Labs" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      { rel: "canonical", href: canonicalUrl(matches.at(-1)?.pathname ?? "/", currentSite()) },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },

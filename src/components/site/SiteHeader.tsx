@@ -1,8 +1,16 @@
-import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { useRef, useEffect, useState } from "react";
+import { Link, useRouteContext } from "@tanstack/react-router";
 import { Menu, ArrowUpRight } from "lucide-react";
-import { Sheet, SheetContent, SheetTitle, SheetTrigger, SheetDescription } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+  SheetDescription,
+} from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
+import { NirataMark, NirataWord } from "@/components/nirata/NirataMark";
+import { COMPANY_URL } from "@/lib/site-host";
 import { Wordmark } from "./Logo";
 import { cn } from "@/lib/utils";
 
@@ -15,10 +23,31 @@ export const NAV = [
   { to: "/contact", label: "Contact" },
 ] as const;
 
+const NIRATA_NAV = [
+  { to: "/products/nirata", label: "How it works" },
+  { to: "/products/nirata", hash: "pricing", label: "Pricing" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
+function NirataBrand() {
+  return (
+    <span className="inline-flex items-center gap-2.5 text-navy">
+      <NirataMark className="w-9" />
+      <NirataWord className="w-[4.6rem]" />
+    </span>
+  );
+}
+
 export function SiteHeader() {
+  const onNirata = useRouteContext({ from: "__root__", select: (c) => c.site === "nirata" });
   const [scrolled, setScrolled] = useState(false);
   const [tucked, setTucked] = useState(false);
   const [open, setOpen] = useState(false);
+  const followed = useRef(false);
+  const follow = () => {
+    followed.current = true;
+    setOpen(false);
+  };
   useEffect(() => {
     let before = window.scrollY;
     const on = () => {
@@ -43,29 +72,47 @@ export function SiteHeader() {
         tucked && !open && "-translate-y-full",
       )}
     >
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-md focus:bg-card focus:px-3 focus:py-2">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-md focus:bg-card focus:px-3 focus:py-2"
+      >
         Skip to content
       </a>
       <div className="container-q flex h-16 items-center justify-between gap-6">
-        <Link to="/" aria-label="Quietora Labs home" className="flex items-center">
-          <Wordmark />
+        <Link
+          to="/"
+          aria-label={onNirata ? "Nirata home" : "Quietora Labs home"}
+          className="flex items-center"
+        >
+          {onNirata ? <NirataBrand /> : <Wordmark />}
         </Link>
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
-          {NAV.map((n) => (
+          {(onNirata ? NIRATA_NAV : NAV).map((n) => (
             <Link
-              key={n.to}
+              key={n.label}
               to={n.to}
-              activeOptions={{ exact: n.to === "/products" }}
+              {...("hash" in n ? { hash: n.hash } : {})}
+              activeOptions={{ exact: true, includeHash: onNirata }}
               className="rounded-full px-3.5 py-2 text-sm text-charcoal/80 transition-colors hover:bg-secondary hover:text-navy"
               activeProps={{ className: "bg-secondary text-navy font-medium" }}
             >
               {n.label}
             </Link>
           ))}
+          {onNirata && (
+            <a
+              href={COMPANY_URL}
+              className="rounded-full px-3.5 py-2 text-sm text-charcoal/80 transition-colors hover:bg-secondary hover:text-navy"
+            >
+              Quietora Labs
+            </a>
+          )}
         </nav>
         <div className="hidden lg:block">
           <Button asChild size="sm" className="rounded-full px-4">
-            <Link to="/products/nirata" hash="early-access">Join early access</Link>
+            <Link to="/products/nirata" hash="early-access">
+              Join early access
+            </Link>
           </Button>
         </div>
         <Sheet open={open} onOpenChange={setOpen}>
@@ -74,27 +121,49 @@ export function SiteHeader() {
               <Menu />
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-[86vw] max-w-sm bg-background">
+          <SheetContent
+            side="right"
+            className="w-[86vw] max-w-sm bg-background"
+            onCloseAutoFocus={(e) => {
+              if (!followed.current) return;
+              followed.current = false;
+              const target = document.getElementById(window.location.hash.slice(1));
+              if (!target) return;
+              // Closing the menu cancels the router's scroll to the section, so do it again.
+              e.preventDefault();
+              requestAnimationFrame(() => target.scrollIntoView());
+            }}
+          >
             <SheetTitle className="sr-only">Site menu</SheetTitle>
             <SheetDescription className="sr-only">Navigate Quietora Labs pages</SheetDescription>
-            <div className="mt-2"><Wordmark /></div>
+            <div className="mt-2">{onNirata ? <NirataBrand /> : <Wordmark />}</div>
             <nav aria-label="Mobile" className="mt-8 flex flex-col">
-              {[{ to: "/", label: "Home" }, ...NAV].map((n) => (
+              {[{ to: "/", label: "Home" } as const, ...(onNirata ? NIRATA_NAV : NAV)].map((n) => (
                 <Link
-                  key={n.to}
+                  key={n.label}
                   to={n.to}
-                  onClick={() => setOpen(false)}
+                  {...("hash" in n ? { hash: n.hash } : {})}
+                  onClick={follow}
                   className="flex items-center justify-between border-b border-border py-4 font-display text-xl text-navy"
-                  activeOptions={{ exact: n.to === "/" || n.to === "/products" }}
+                  activeOptions={{ exact: true, includeHash: onNirata }}
                   activeProps={{ className: "text-ocean" }}
                 >
                   {n.label}
                   <ArrowUpRight className="h-4 w-4 opacity-40" />
                 </Link>
               ))}
+              {onNirata && (
+                <a
+                  href={COMPANY_URL}
+                  className="flex items-center justify-between border-b border-border py-4 font-display text-xl text-navy"
+                >
+                  Quietora Labs
+                  <ArrowUpRight className="h-4 w-4 opacity-40" />
+                </a>
+              )}
             </nav>
             <Button asChild className="mt-8 w-full rounded-full" size="lg">
-              <Link to="/products/nirata" hash="early-access" onClick={() => setOpen(false)}>
+              <Link to="/products/nirata" hash="early-access" onClick={follow}>
                 Join early access
               </Link>
             </Button>

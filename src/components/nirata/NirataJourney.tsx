@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { CornerWaves, NirataMark } from "./NirataMark";
 import type { NirataSceneHandle } from "./scene";
 
@@ -211,9 +211,9 @@ export function NirataJourney({
         lean = software;
         const touch = window.matchMedia("(pointer: coarse)").matches;
         const dpr = window.devicePixelRatio || 1;
-        ratio = software ? Math.min(dpr, 0.8) : Math.min(dpr, touch ? 1.75 : 2);
-        floor = software ? 0.45 : Math.min(ratio, touch ? 1 : 0.75);
-        scene = createNirataScene(surface, { antialias: !software, ratio });
+        ratio = software ? Math.min(dpr, 1) : Math.min(dpr, touch ? 1.75 : 2);
+        floor = software ? 0.5 : Math.min(ratio, touch ? 1 : 0.75);
+        scene = createNirataScene(surface, { ratio });
       } catch {
         enter(); // No WebGL: the plain logo is already on the page.
         return;
@@ -293,6 +293,12 @@ export function NirataJourney({
       >
         <div ref={waves} className="absolute inset-0">
           <CornerWaves className="enter enter-fade" />
+          <p
+            className="enter absolute inset-x-0 bottom-7 hidden text-center text-sm text-muted-foreground group-data-live/journey:[@media(min-height:760px)]:block"
+            style={{ "--d": "1300ms" } as CSSProperties}
+          >
+            Scroll to walk in
+          </p>
         </div>
         <div className="enter-sun" aria-hidden />
         <canvas
