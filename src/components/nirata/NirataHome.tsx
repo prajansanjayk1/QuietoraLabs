@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BlockingDemo } from "@/components/nirata/BlockingDemo";
+import { BuyPlaceholder } from "@/components/nirata/BuyPlaceholder";
 import { NirataJourney } from "@/components/nirata/NirataJourney";
 import { NirataWord } from "@/components/nirata/NirataMark";
 import { JoinWaitlist } from "@/components/nirata/sections";
@@ -190,6 +191,7 @@ export function NirataHome() {
               One plan with everything in it. It doesn&apos;t renew by itself, and you get all of it
               back if you ask within 7 days. It isn&apos;t on sale yet.
             </p>
+            <BuyPlaceholder />
           </div>
           <div className="lg:pt-6">
             <h2 className="text-3xl font-semibold text-navy md:text-4xl">Where it is today</h2>

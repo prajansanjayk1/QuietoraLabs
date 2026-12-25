@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { BuyPlaceholder } from "@/components/nirata/BuyPlaceholder";
 import { JoinWaitlist } from "@/components/nirata/sections";
 import { AppWindow } from "@/components/site/AppImage";
 import { FAQ } from "@/components/nirata/FAQ";
@@ -254,6 +255,7 @@ function Nirata() {
               </Link>
               . Nirata is still in development, so it isn&apos;t on sale yet.
             </p>
+            <BuyPlaceholder />
           </section>
 
           <section id="questions" className="scroll-mt-24">
