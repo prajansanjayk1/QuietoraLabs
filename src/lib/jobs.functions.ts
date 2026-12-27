@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { assertAdmin } from "./admin.server";
 import type { Json } from "@/integrations/supabase/types";
 
 export interface JobPosting {
@@ -164,23 +165,6 @@ export const DEFAULT_JOB_POSTINGS: JobPosting[] = [
   },
 ];
 
-async function assertAdminRole(supabase: any, userId: string) {
-  try {
-    const { data } = await supabase.rpc("has_role", { _user_id: userId, _role: "admin" });
-    if (data) return;
-  } catch {
-    // continue
-  }
-  const { data: roleRow } = await supabaseAdmin
-    .from("user_roles")
-    .select("role")
-    .eq("user_id", userId)
-    .eq("role", "admin")
-    .maybeSingle();
-
-  if (!roleRow) throw new Error("FORBIDDEN: Admin permissions required");
-}
-
 /**
  * Fetch all published job postings for public viewing
  */
@@ -230,7 +214,7 @@ export const listJobPostings = createServerFn({ method: "GET" }).handler(
 export const listAllJobPostingsAdmin = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<JobPosting[]> => {
-    await assertAdminRole(context.supabase, context.userId);
+    await assertAdmin(context.supabase, context.userId);
 
     let allJobs: JobPosting[] = [];
 
@@ -322,7 +306,7 @@ export const saveJobPostingAdmin = createServerFn({ method: "POST" })
       .parse(input),
   )
   .handler(async ({ data, context }) => {
-    await assertAdminRole(context.supabase, context.userId);
+    await assertAdmin(context.supabase, context.userId);
 
     const slug = data.title
       .toLowerCase()
@@ -428,7 +412,7 @@ export const deleteJobPostingAdmin = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => z.object({ id: z.string() }).parse(input))
   .handler(async ({ data, context }) => {
-    await assertAdminRole(context.supabase, context.userId);
+    await assertAdmin(context.supabase, context.userId);
 
     try {
       const adminAny = supabaseAdmin as any;

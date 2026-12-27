@@ -14,6 +14,59 @@ export type Database = {
   }
   public: {
     Tables: {
+      offer_letters: {
+        Row: {
+          created_at: string
+          decided_at: string | null
+          id: string
+          letter: Json
+          log: Json
+          ref: string
+          reminder_at: string | null
+          reminder_id: string | null
+          sent_at: string | null
+          status: string
+          submission_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          decided_at?: string | null
+          id?: string
+          letter: Json
+          log?: Json
+          ref?: string
+          reminder_at?: string | null
+          reminder_id?: string | null
+          sent_at?: string | null
+          status?: string
+          submission_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          decided_at?: string | null
+          id?: string
+          letter?: Json
+          log?: Json
+          ref?: string
+          reminder_at?: string | null
+          reminder_id?: string | null
+          sent_at?: string | null
+          status?: string
+          submission_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "offer_letters_submission_id_fkey"
+            columns: ["submission_id"]
+            isOneToOne: false
+            referencedRelation: "submissions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       submissions: {
         Row: {
           consent: boolean

@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { assertAdmin } from "./admin.server";
 import { leadSchema, pathwayErrors } from "./lead-schema";
 import { cleanAnswers } from "./waitlist";
 import { waitlistMail } from "./waitlist-mail";
@@ -79,29 +80,6 @@ export const submitLead = createServerFn({ method: "POST" })
         .eq("email", input.email);
     return { ok: true, mailed };
   });
-
-async function assertAdmin(supabase: any, userId: string) {
-  // 1. First attempt: call has_role RPC
-  try {
-    const { data, error } = await supabase.rpc("has_role", { _user_id: userId, _role: "admin" });
-    if (!error && data) return;
-  } catch {
-    // Continue to fallback
-  }
-
-  // 2. Direct table check with service role client as fallback
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data: roleRow } = await supabaseAdmin
-    .from("user_roles")
-    .select("role")
-    .eq("user_id", userId)
-    .eq("role", "admin")
-    .maybeSingle();
-
-  if (roleRow) return;
-
-  throw new Error("FORBIDDEN: Operator admin role required");
-}
 
 export const getAdminStatus = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])

@@ -122,6 +122,8 @@ function RootShell({ children }: { children: ReactNode }) {
   const nirata = useRouterState({
     select: (s) => /^\/(nirata|products\/nirata|waitlist)\/?$/.test(s.location.pathname),
   });
+  // The admin pages have their own frame.
+  const admin = useRouterState({ select: (s) => /^\/admin\/?$/.test(s.location.pathname) });
   return (
     <html
       lang="en-IN"
@@ -132,9 +134,9 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body suppressHydrationWarning>
-        <SiteHeader />
+        {!admin && <SiteHeader />}
         <main id="main">{children}</main>
-        {site === "nirata" || nirata ? <NirataFooter /> : <SiteFooter />}
+        {admin ? null : site === "nirata" || nirata ? <NirataFooter /> : <SiteFooter />}
         <Scripts />
       </body>
     </html>

@@ -4,6 +4,7 @@ export const LINKEDIN_URL = "https://www.linkedin.com/company/quietoralabs/";
 export const CONTACT_EMAIL = "hello@quietoralabs.in";
 export const SUPPORT_EMAIL = "support@quietoralabs.in";
 export const BILLING_EMAIL = "billing@quietoralabs.in";
+export const CAREERS_EMAIL = "careers@quietoralabs.in";
 export const CONTACT_PHONE = "+91 7603933715";
 export const CONTACT_PHONE_TEL = "tel:+917603933715";
 export const WHATSAPP_URL = "https://wa.me/917603933715";
