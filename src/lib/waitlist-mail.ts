@@ -41,7 +41,7 @@ export function waitlistMail(name: string, a: Answers) {
   p.push(
     a["windows"] === "Windows, not sure which"
       ? "Could you tell me which Windows you have? Press the Windows key and R, type winver, press Enter, and reply with what it says."
-      : "One question: what have you already tried to stay focused, and why didn't it last? Just reply, it comes straight to me.",
+      : "One question: what would you use Nirata for in the first week? Just reply, it comes straight to me.",
   );
   p.push("If you'd rather not be on the list, reply with the word remove and I'll delete your answers.");
   p.push("Prajan\nQuietora Labs\nhttps://nirata.quietoralabs.in");
