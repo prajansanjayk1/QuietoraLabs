@@ -5,11 +5,13 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { text } from "@/lib/offer-fill";
+import { mailsOf } from "@/lib/people-mail";
 import { WAITLIST_QUESTIONS } from "@/lib/waitlist";
 import { waitlistMail } from "@/lib/waitlist-mail";
 import { cn } from "@/lib/utils";
 import type { AdminData } from "./data";
 import { download, toCsv } from "./csv";
+import { MailDialog } from "./MailDialog";
 import {
   area,
   Ask,
@@ -84,6 +86,7 @@ export function PersonRow({
   children: React.ReactNode;
 }) {
   const [asking, setAsking] = useState(false);
+  const [writing, setWriting] = useState(false);
   return (
     <li className="py-4">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
@@ -106,19 +109,18 @@ export function PersonRow({
         </button>
         <div className="flex flex-wrap items-center gap-2 pl-8 sm:pl-0">
           {aside}
+          <Button variant="outline" onClick={() => setWriting(true)}>
+            <Mail /> Write a mail
+          </Button>
           <StatusSelect row={row} data={data} />
         </div>
       </div>
       {open && (
         <div className="space-y-5 pt-4 sm:pl-8">
           {children}
+          <SentMails row={row} />
           <Notes key={row.id} row={row} save={(n) => data.saveNotes(row, n)} />
           <div className="flex flex-wrap gap-2">
-            <Button asChild variant="outline">
-              <a href={`mailto:${row.email}`}>
-                <Mail /> Write a mail
-              </a>
-            </Button>
             <WhatsApp phone={text(row.details, "phone")} />
             <Button variant="outline" className="text-destructive" onClick={() => setAsking(true)}>
               <Trash2 /> Delete
@@ -126,6 +128,7 @@ export function PersonRow({
           </div>
         </div>
       )}
+      {writing && <MailDialog row={row} data={data} onClose={() => setWriting(false)} />}
       {asking && (
         <Ask
           title={`Delete ${row.name}?`}
@@ -227,7 +230,7 @@ export function Inbox({ data }: { data: AdminData }) {
                     : []),
                 ]}
               />
-              {s.kind === "early_access" && <WelcomeMail row={s} />}
+              {s.kind === "early_access" && <WelcomeMail row={s} data={data} />}
             </PersonRow>
           ))}
         </ul>
@@ -237,20 +240,42 @@ export function Inbox({ data }: { data: AdminData }) {
   );
 }
 
-function WelcomeMail({ row }: { row: SubmissionRow }) {
+function SentMails({ row }: { row: SubmissionRow }) {
+  const mails = mailsOf(row.details);
+  if (!mails.length) return null;
+  return (
+    <div>
+      <h2 className="pb-1.5 text-sm font-semibold text-navy">Mails you sent</h2>
+      <ul className="divide-y divide-border border-y border-border">
+        {mails.map((m) => (
+          <li key={m.at} className="py-2">
+            <details>
+              <summary className="cursor-pointer text-navy">
+                <span className="font-semibold">{m.subject}</span>, {when(m.at)}
+              </summary>
+              <p className="py-2 text-muted-foreground">From {m.from}</p>
+              <p className="whitespace-pre-wrap break-words">{m.text}</p>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function WelcomeMail({ row, data }: { row: SubmissionRow; data: AdminData }) {
+  const [open, setOpen] = useState(false);
   const sent = text(row.details, "mailed");
   const mail = waitlistMail(row.name, (row.details ?? {}) as Record<string, string>);
   if (sent) return <p>They got the welcome mail on {when(sent)}.</p>;
   return (
-    <p>
-      They did not get the welcome mail.{" "}
-      <a
-        className="font-semibold text-ocean underline underline-offset-2"
-        href={`mailto:${row.email}?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(mail.text)}`}
-      >
-        Send it from my mail app
-      </a>
-    </p>
+    <div className="flex flex-wrap items-center gap-3">
+      <p>They did not get the welcome mail.</p>
+      <Button variant="outline" onClick={() => setOpen(true)}>
+        <Mail /> Send it now
+      </Button>
+      {open && <MailDialog row={row} data={data} ready={mail} onClose={() => setOpen(false)} />}
+    </div>
   );
 }
 

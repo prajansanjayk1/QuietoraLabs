@@ -11,9 +11,10 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { isCandidate, type SubmissionRow } from "@/lib/people";
 import { cn } from "@/lib/utils";
 
-export type SubmissionRow = Database["public"]["Tables"]["submissions"]["Row"];
+export { isCandidate, type SubmissionRow };
 export type SubmissionStatus = Database["public"]["Enums"]["submission_status"];
 
 export const field = "h-10 bg-card text-base md:text-[0.95rem]";
@@ -41,18 +42,6 @@ export function webLink(typed: string) {
       ? `https://${typed}`
       : "";
   return URL.canParse(url) ? url : null;
-}
-
-/** The people who applied for a job, apart from everybody else who wrote. */
-export function isCandidate(s: SubmissionRow) {
-  if (s.kind !== "contact") return false;
-  if (s.enquiry_type === "Careers" || s.source_path?.startsWith("/careers")) return true;
-  const d = s.details;
-  return (
-    !!d &&
-    typeof d === "object" &&
-    ["appliedRole", "resumeUrl", "portfolioUrl", "referenceId"].some((k) => k in d)
-  );
 }
 
 export function finds(s: SubmissionRow, typed: string) {

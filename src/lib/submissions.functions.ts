@@ -2,6 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertAdmin } from "./admin.server";
+import { FROM } from "./people-mail";
+import { isCandidate, type SubmissionRow } from "./people";
 import { leadSchema, pathwayErrors } from "./lead-schema";
 import { cleanAnswers } from "./waitlist";
 import { waitlistMail } from "./waitlist-mail";
@@ -222,9 +224,84 @@ export const updateSubmissionDetailsAdmin = createServerFn({ method: "POST" })
     if (data.role_title !== undefined) updates.role_title = data.role_title;
     if (data.message !== undefined) updates.message = data.message;
     if (data.status !== undefined) updates.status = data.status;
-    if (data.details !== undefined) updates.details = data.details as Json;
+    if (data.details !== undefined) {
+      // Added to what is there: a page that is open since yesterday must not wipe newer details.
+      const { data: row } = await supabaseAdmin
+        .from("submissions")
+        .select("details")
+        .eq("id", data.id)
+        .maybeSingle();
+      updates.details = { ...(row?.details as Record<string, Json> | null), ...data.details } as Json;
+    }
 
     const { error } = await supabaseAdmin.from("submissions").update(updates).eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
+
+/** Sends a mail that an administrator wrote to someone in the list, and keeps it with them. */
+export const mailPerson = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) =>
+    z
+      .object({
+        id: z.string().uuid(),
+        from: z.enum(FROM),
+        subject: z.string().trim().min(1).max(200),
+        text: z.string().trim().min(1).max(8000),
+        key: z.string().uuid(),
+        /** This is the welcome mail of the waiting list. */
+        welcome: z.boolean(),
+      })
+      .parse(input),
+  )
+  .handler(
+    async ({
+      data,
+      context,
+    }): Promise<{ ok: true; row: SubmissionRow } | { ok: false; error: string }> => {
+      await assertAdmin(context.supabase, context.userId);
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { deliver } = await import("./mail.server");
+      const find = () =>
+        supabaseAdmin.from("submissions").select("*").eq("id", data.id).maybeSingle();
+      const { data: person } = await find();
+      if (!person) return { ok: false, error: "This person is no longer in the list." };
+
+      const sent = await deliver({
+        from: `Prajan from Quietora Labs <${data.from}>`,
+        replyTo: data.from,
+        to: person.email,
+        subject: data.subject,
+        text: data.text,
+        key: `person-${data.key}`,
+      });
+      if (!sent.ok) return { ok: false, error: `${sent.error} The mail was not sent.` };
+
+      // Read again, because sending took a moment and somebody may have saved a note.
+      const row = (await find()).data ?? person;
+      const { data: user } = await supabaseAdmin.auth.admin.getUserById(context.userId);
+      const at = new Date().toISOString();
+      const before = (row.details ?? {}) as Record<string, Json>;
+      const mails = Array.isArray(before["mails"]) ? before["mails"] : [];
+      const mail = { at, by: user.user?.email ?? "", from: data.from, subject: data.subject, text: data.text };
+      // For a candidate "responded" means shortlisted, and a mail alone doesn't decide that.
+      const next = isCandidate(row) ? "in_review" : "responded";
+      const { data: after, error } = await supabaseAdmin
+        .from("submissions")
+        .update({
+          details: { ...before, mails: [...mails, mail], ...(data.welcome ? { mailed: at } : {}) },
+          status: row.status === "new" || (row.status === "in_review" && next === "responded") ? next : row.status,
+          updated_at: at,
+        })
+        .eq("id", row.id)
+        .select("*")
+        .single();
+      if (error)
+        return {
+          ok: false,
+          error: `The mail was sent to ${person.email}, but it could not be kept here. Don't send it again.`,
+        };
+      return { ok: true, row: after };
+    },
+  );

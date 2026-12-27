@@ -67,6 +67,7 @@ export function useAdminData(email: string) {
     offersFailed: offers.error,
     reload: () => cache.invalidateQueries({ queryKey: ["admin"] }),
     reloadJobs: () => cache.invalidateQueries({ queryKey: JOBS }),
+    putPerson: put,
     putOffer: (o: Offer) => {
       cache.setQueryData<Offer[]>(OFFERS, (all = []) =>
         all.some((x) => x.id === o.id) ? all.map((x) => (x.id === o.id ? o : x)) : [o, ...all],
@@ -80,14 +81,14 @@ export function useAdminData(email: string) {
     setStatus: (row: SubmissionRow, to: SubmissionStatus) =>
       edit(row, { ...row, status: to }, () => status({ data: { id: row.id, status: to } })),
     async saveNotes(row: SubmissionRow, notes: string) {
-      const next = {
-        ...(row.details as Record<string, unknown> | null),
+      const change = {
         notes,
         notesUpdatedBy: email,
         notesUpdatedAt: new Date().toISOString(),
       };
+      const next = { ...(row.details as Record<string, unknown> | null), ...change };
       const after = { ...row, details: next as unknown as SubmissionRow["details"] };
-      if (await edit(row, after, () => details({ data: { id: row.id, details: next } })))
+      if (await edit(row, after, () => details({ data: { id: row.id, details: change } })))
         toast.success("Notes saved.");
     },
     async remove(row: SubmissionRow) {

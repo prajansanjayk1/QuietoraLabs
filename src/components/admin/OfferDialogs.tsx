@@ -26,7 +26,7 @@ import { CAREERS_EMAIL } from "@/lib/seo";
 import type { AdminData } from "./data";
 import { area, Field, field, Problem, says, when } from "./shared";
 
-function MailFields({ mail, set }: { mail: Mail; set: (m: Mail) => void }) {
+export function MailFields({ mail, set }: { mail: Mail; set: (m: Mail) => void }) {
   return (
     <>
       <Field label="Subject">
@@ -72,7 +72,7 @@ function Tick({
   );
 }
 
-const full = (m: Mail) => m.subject.trim() !== "" && m.text.trim() !== "";
+export const full = (m: Mail) => m.subject.trim() !== "" && m.text.trim() !== "";
 
 /** Runs one of the two calls below and shows how it went. */
 function useAction(data: AdminData, onClose: () => void) {
