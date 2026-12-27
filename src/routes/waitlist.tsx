@@ -238,7 +238,7 @@ function Waitlist() {
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
               {done === "mailed" &&
-                `We've written to ${who.email.trim()} with a few things based on your answers. If it isn't there in a minute, look in spam.`}
+                `We've sent a short note to ${who.email.trim()}. If it isn't in your inbox in a minute, look in Promotions and Spam. Move it to Primary or press Not spam, so you don't miss the first build.`}
               {done === "saved" &&
                 "Your answers are saved. We'll write to you when there is a build that suits your computer."}
               {done === "already" &&

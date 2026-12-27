@@ -250,9 +250,10 @@ describe("Waiting list", () => {
     });
     const b = waitlistMail("Ravi", { windows: "Mac", pulls: "Instagram", when: "Morning" });
     expect(a.text).toContain("Hi Asha,");
-    expect(a.text).toContain("Windows 11");
-    expect(a.subject).not.toBe(b.subject);
-    expect(b.text).toContain("only for Windows");
+    expect(a.text).toContain("You offered to test it");
+    expect(a.text).not.toBe(b.text);
+    expect(a.text.match(/https?:/g)).toHaveLength(1);
+    expect(b.text).toContain("only runs on Windows");
     expect(b.text).toContain("Reels");
   });
 
@@ -263,7 +264,7 @@ describe("Waiting list", () => {
       stopped: "BUY NOW",
     });
     expect(m.text).toMatch(/^Hi,/);
-    expect(m.html + m.text + m.subject).not.toMatch(/BUY|spam/);
-    expect(waitlistMail("<b>x</b>", {}).html).not.toContain("<b>");
+    expect(m.text + m.subject).not.toMatch(/BUY|spam/);
+    expect(waitlistMail("<b>x</b>", {}).text).not.toContain("<b>");
   });
 });

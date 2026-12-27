@@ -1,7 +1,7 @@
 import { CONTACT_EMAIL } from "./seo";
 
 /** Sends through Resend. Without a key nothing is sent, and the page doesn't promise a mail. */
-export async function sendMail(to: string, mail: { subject: string; text: string; html: string }) {
+export async function sendMail(to: string, mail: { subject: string; text: string }) {
   const key = process.env["RESEND_API_KEY"];
   if (!key) return false;
   try {
@@ -9,7 +9,7 @@ export async function sendMail(to: string, mail: { subject: string; text: string
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: `Quietora Labs <${CONTACT_EMAIL}>`,
+        from: `Prajan from Quietora Labs <${CONTACT_EMAIL}>`,
         to: [to],
         reply_to: CONTACT_EMAIL,
         ...mail,
