@@ -1,11 +1,9 @@
-import type { CSSProperties, ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import { FAQ } from "@/components/nirata/FAQ";
-import { CornerWaves, NirataMark, NirataWord } from "@/components/nirata/NirataMark";
+import { AppWindow } from "@/components/site/AppImage";
 import { Button } from "@/components/ui/button";
 import { LINUX_TARGETS, WINDOWS } from "@/lib/nirata-offer";
-import { pageMeta } from "@/lib/seo";
+import { SUPPORT_EMAIL, pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/download")({
   head: () =>
@@ -16,119 +14,16 @@ export const Route = createFileRoute("/download")({
   component: Download,
 });
 
-/** Rises into place as the page opens, `ms` after the first part. */
-const rise = (ms: number): { className: string; style: CSSProperties } => ({
-  className: "animate-in fade-in slide-in-from-bottom-6 duration-1000",
-  style: { animationDelay: `${ms}ms`, animationFillMode: "both" },
-});
-
-function WindowsLogo({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden fill="currentColor">
-      <path d="M3 5.1 10.4 4v7.1H3V5.1Zm0 13.8 7.4 1.1v-7H3v5.9Zm8.3 1.2L21 21.5V13H11.3v7.1Zm0-16.2V11H21V2.5l-9.7 1.4Z" />
-    </svg>
-  );
-}
-
-function PenguinLogo({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden fill="currentColor">
-      <path d="M12 2c-2.3 0-3.8 1.9-3.8 4.6 0 1.3.3 2.2-.4 3.6-.8 1.6-2.8 3.8-2.8 6.6 0 .6.1 1.2.4 1.7-.7.4-1.4 1-1.4 1.8 0 1 1.3 1.4 3 1.6 1.1.1 2-.4 2.6-.9h4.8c.6.5 1.5 1 2.6.9 1.7-.2 3-.6 3-1.6 0-.8-.7-1.4-1.4-1.8.3-.5.4-1.1.4-1.7 0-2.8-2-5-2.8-6.6-.7-1.4-.4-2.3-.4-3.6C15.8 3.9 14.3 2 12 2Zm-1.6 4.2c.5 0 .8.5.8 1.1s-.3 1.1-.8 1.1-.8-.5-.8-1.1.3-1.1.8-1.1Zm3.2 0c.5 0 .8.5.8 1.1s-.3 1.1-.8 1.1-.8-.5-.8-1.1.3-1.1.8-1.1ZM12 9.4c.9 0 2 .5 2 .9s-1.1 1.2-2 1.2-2-.8-2-1.2.9-.9 2-.9Zm-2.6 3.3c.8.6 1.7.9 2.6.9s1.8-.3 2.6-.9c.9 1.2 1.6 2.6 1.6 4 0 1.9-1.9 2.8-4.2 2.8s-4.2-.9-4.2-2.8c0-1.4.7-2.8 1.6-4Z" />
-    </svg>
-  );
-}
-
-/** A laptop with Nirata open, drawn from the logo. */
-function Laptop() {
-  return (
-    <div className="relative mx-auto w-full max-w-[34rem]" aria-hidden>
-      <div className="rounded-t-[1.6rem] bg-navy p-[3.2%] shadow-lift">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-[0.9rem] bg-[linear-gradient(180deg,#f6fafe_0%,#dff1f1_70%,#bfe6e6_100%)]">
-          <div className="absolute inset-x-0 bottom-0 h-2/5 bg-[linear-gradient(180deg,transparent,#86cbd2)] opacity-60" />
-          <div className="absolute inset-0 grid place-items-center">
-            <div className="flex flex-col items-center gap-[6%] w-full">
-              <NirataMark className="w-[30%] animate-q-float" />
-              <NirataWord className="w-[34%] text-navy" />
-            </div>
-          </div>
-          <div className="absolute inset-x-[6%] top-[6%] flex items-center justify-between text-[0.6rem] text-navy/60 md:text-xs">
-            <span>Focus, round 1 of 3</span>
-            <span className="font-[Unbounded]">50:00</span>
-          </div>
-        </div>
-      </div>
-      <div className="relative -mx-[7%] h-4 rounded-b-[1.2rem] bg-[linear-gradient(180deg,#1b3a5c,#0c2441)] md:h-5">
-        <div className="absolute left-1/2 top-0 h-1.5 w-1/5 -translate-x-1/2 rounded-b-lg bg-black/25" />
-      </div>
-      <div className="mx-auto mt-3 h-6 w-4/5 rounded-full bg-navy/15 blur-xl" />
-    </div>
-  );
-}
-
-const STEPS: ReactNode[] = [
-  <>
-    Open <span className="font-medium text-navy">{WINDOWS.file}</span>. This development build
-    isn&apos;t signed yet, so Windows says the publisher is unknown. Choose More info, then Run
-    anyway.
-  </>,
-  "Allow administrator permission. Setup needs it once. After that the app runs with ordinary rights, and a small Windows service writes the blocking rules.",
-  "Choose whether Nirata starts with Windows and whether you want a desktop shortcut. Both stay off unless you tick them.",
-  "Sign in with Google or an email address, and pick Student or Parent.",
-  "Add the browser extension from Settings, Browsers, so you can block parts of sites too.",
-];
-
-const CHANGES = [
-  {
-    what: "A marked section of the Windows hosts file",
-    why: "Blocks sites in every browser and app",
-  },
-  {
-    what: "Blocking rules for Chrome, Edge, Brave and Vivaldi",
-    why: "Blocks sites in private windows too",
-  },
-  {
-    what: "A small Windows service, Nirata Helper",
-    why: "Writes the rules, and runs only while the app is open",
-  },
-  {
-    what: "A startup entry, only if you tick it",
-    why: "Opens Nirata when Windows starts",
-  },
-];
-
 const NEW = [
-  "A notification centre for new versions and messages from us. Its count hides while you focus.",
-  "You can change your password while signed in, with a code if two-step sign-in is on.",
-  "Blocklists show what is blocked at this moment, not only what is set.",
-  "One name per website, so twitter.com and x.com are one entry.",
-];
-
-const FAQS = [
-  {
-    q: "How do I know the file is the real one?",
-    a: "Every build comes with a list of SHA-256 checksums. In PowerShell, run Get-FileHash on the file and compare the result with the list.",
-  },
-  {
-    q: "How do I update?",
-    a: "Run the newer setup. It closes Nirata first, and your blocks, history and sign-in stay as they are. The app also tells you when a new version is out.",
-  },
-  {
-    q: "How do I remove it?",
-    a: "Windows Settings, Apps, Nirata. Your blocks and history stay unless you tick the box to delete them. On a laptop in parent mode, or with tamper protection on, removing it needs the code from the authenticator app that holds the lock.",
-  },
-  {
-    q: "Is it one download for students and parents?",
-    a: "Yes. The same setup installs both. You choose Student or Parent the first time Nirata opens, and the parent app goes on the parent's phone.",
-  },
-  {
-    q: "When is the Linux version coming?",
-    a: "It is being built now. Join the waiting list and choose Linux, and we will write to you when the first build is ready.",
-  },
+  "A bell at the top right for new versions and notes from us. It keeps quiet while you focus.",
+  "You can change your password without signing out.",
+  "Blocklists now say what is blocked right now, not only what you set.",
+  "twitter.com and x.com are one site at last.",
 ];
 
 export function Download() {
   const ready = WINDOWS.url !== "";
-  const windowsButton = ready ? (
+  const getIt = ready ? (
     <a href={WINDOWS.url} download>
       <ArrowDown /> Download for Windows
     </a>
@@ -138,209 +33,180 @@ export function Download() {
 
   return (
     <>
-      <section className="relative -mt-16 overflow-hidden bg-[#f6fafe] pt-16">
-        <CornerWaves />
-        <div className="container-q relative grid items-center gap-14 pb-24 pt-14 md:pb-32 md:pt-20 lg:grid-cols-[6fr_6fr] lg:gap-10">
-          <div>
-            <h1
-              style={rise(0).style}
-              className={`${rise(0).className} text-[3rem] font-semibold leading-[0.98] text-navy md:text-[clamp(4.5rem,7.4vw,7.2rem)]`}
-            >
-              Nirata, on{" "}
-              <span className="relative whitespace-nowrap text-ocean">
-                your laptop.
-                <svg
-                  viewBox="0 0 306 24"
-                  className="absolute -bottom-2 left-0 w-full md:-bottom-4"
-                  aria-hidden
-                >
-                  <path
-                    d="M4 18C90 5 200 3 303 11"
-                    fill="none"
-                    stroke="var(--mint)"
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
+      {/* The opening: words on the left, the real app spilling off the right edge. */}
+      <section className="relative overflow-hidden">
+        <div className="container-q grid gap-12 pb-10 pt-16 md:pt-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-0">
+          <div className="lg:pr-10 lg:pt-10">
+            <p className="text-lg text-muted-foreground">Nirata {WINDOWS.version}</p>
+            <h1 className="mt-3 text-[3.4rem] font-semibold leading-[0.92] tracking-[-0.045em] text-navy md:text-[clamp(5rem,8.5vw,8.5rem)]">
+              Get&nbsp;it.
             </h1>
-            <p
-              style={rise(160).style}
-              className={`${rise(160).className} mt-10 max-w-md text-lg leading-relaxed text-muted-foreground md:text-xl`}
-            >
-              One download for students and parents. You choose which the first time it opens.
+            <p className="mt-8 max-w-sm text-xl leading-relaxed text-navy/85">
+              This is the build we&apos;re testing now. It does everything on the home page, and it
+              still has rough edges.
             </p>
-            <div
-              style={rise(300).style}
-              className={`${rise(300).className} mt-9 flex flex-wrap items-center gap-3`}
-            >
+            <p className="mt-4 max-w-sm text-lg leading-relaxed text-muted-foreground">
+              If something breaks, write to{" "}
+              <a
+                href={`mailto:${SUPPORT_EMAIL}`}
+                className="text-ocean underline underline-offset-4"
+              >
+                {SUPPORT_EMAIL}
+              </a>{" "}
+              and tell us what happened.
+            </p>
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Button asChild size="lg">
-                {windowsButton}
+                {getIt}
               </Button>
-              <Button asChild size="lg" variant="ghost">
-                <a href="#linux">
-                  Linux is on the way <ArrowRight />
-                </a>
-              </Button>
+              <a href="#linux" className="text-navy underline-offset-8 hover:underline">
+                On Linux?
+              </a>
             </div>
-            <p
-              style={rise(420).style}
-              className={`${rise(420).className} mt-6 text-sm text-muted-foreground`}
-            >
-              Version {WINDOWS.version} for 64-bit Windows 10 and 11.{" "}
-              {ready ? "A development build." : "The first builds go to the waiting list."}
+            <p className="mt-5 text-sm text-muted-foreground">
+              64-bit Windows 10 or 11.{" "}
+              {ready ? WINDOWS.file : "The first builds go to people on the waiting list."}
             </p>
           </div>
-          <div {...rise(200)}>
-            <Laptop />
+          <div className="relative lg:-mr-[12vw] lg:mt-0">
+            <AppWindow
+              name="exam"
+              eager
+              sizes="(min-width: 1024px) 70vw, 100vw"
+              alt="The focus page in Nirata with the Exam profile, a goal typed in and Strict on"
+            />
+            <p className="mt-4 max-w-sm text-sm text-muted-foreground">
+              The focus page, as it looks in this build. Picture taken with made-up use.
+            </p>
           </div>
         </div>
       </section>
 
+      {/* Setup, told as five short paragraphs down an off-centre column. */}
+      <section className="container-q grid gap-12 pb-24 pt-24 md:pt-36 lg:grid-cols-12">
+        <h2 className="text-4xl font-semibold leading-[1.02] text-navy md:text-6xl lg:col-span-4 lg:col-start-1">
+          Putting it on.
+        </h2>
+        <ol className="space-y-9 text-lg leading-relaxed text-navy/85 lg:col-span-6 lg:col-start-6">
+          <li>
+            <span className="font-semibold text-navy">Open the setup file.</span> Windows will say
+            the publisher is unknown, because we don&apos;t have a signing certificate yet. Choose
+            More info, then Run anyway.
+          </li>
+          <li>
+            <span className="font-semibold text-navy">Say yes to administrator access, once.</span>{" "}
+            A small helper service needs it to write the blocking rules. The app itself runs as you.
+          </li>
+          <li>
+            <span className="font-semibold text-navy">Leave the two boxes or tick them.</span> Start
+            with Windows, and a desktop shortcut. Both are off unless you want them.
+          </li>
+          <li>
+            <span className="font-semibold text-navy">Sign in, and pick Student or Parent.</span>{" "}
+            Google or an email address. After the first sign-in it works without internet.
+          </li>
+          <li>
+            <span className="font-semibold text-navy">Add the browser extension.</span> It&apos;s
+            under Settings, Browsers, and it&apos;s what lets you hide Shorts but keep the lecture.
+          </li>
+        </ol>
+        <aside className="text-sm leading-relaxed text-muted-foreground lg:col-span-2 lg:col-start-11 lg:pt-2">
+          You need 64-bit Windows 10 or 11 and .NET Framework 4.8, which Windows 10 has had since
+          version 1903.
+        </aside>
+      </section>
+
+      {/* What it touches. A picture first, the honest list beside it, pushed right. */}
       <section className="bg-mist">
-        <div className="container-q py-24 md:py-32">
-          <h2 className="max-w-3xl text-4xl font-semibold leading-[1.02] text-navy md:text-6xl">
-            Pick your system.
-          </h2>
-          <div className="mt-14 grid gap-5 md:grid-cols-2">
-            <article className="flex flex-col rounded-3xl border border-navy/10 bg-white p-7 shadow-soft transition-shadow hover:shadow-lift md:p-10">
-              <div className="flex items-baseline justify-between">
-                <span className="font-mono text-sm text-ocean">01</span>
-                <span className="eyebrow text-muted-foreground">Ready to test</span>
-              </div>
-              <WindowsLogo className="mt-10 size-12 text-ocean" />
-              <h3 className="mt-6 text-4xl font-semibold text-navy md:text-5xl">Windows</h3>
-              <ul className="mb-10 mt-6 text-lg text-muted-foreground">
-                <li className="flex justify-between gap-4 border-t border-navy/10 py-3">
-                  <span>Version</span>
-                  <span className="text-navy">{WINDOWS.version}</span>
-                </li>
-                <li className="flex justify-between gap-4 border-t border-navy/10 py-3">
-                  <span>Works on</span>
-                  <span className="text-right text-navy">64-bit Windows 10 and 11</span>
-                </li>
-                <li className="flex justify-between gap-4 border-y border-navy/10 py-3">
-                  <span>Installer</span>
-                  <span className="text-right text-navy">{WINDOWS.file}</span>
-                </li>
-              </ul>
-              <Button asChild size="lg" className="mt-auto w-full">
-                {windowsButton}
-              </Button>
-            </article>
-
-            <article
-              id="linux"
-              className="relative flex scroll-mt-20 flex-col overflow-hidden rounded-3xl bg-navy p-7 text-white shadow-lift md:p-10"
-            >
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-mint/25 blur-3xl"
-              />
-              <div className="relative flex items-baseline justify-between">
-                <span className="font-mono text-sm text-mint">02</span>
-                <span className="eyebrow text-mint">Coming soon</span>
-              </div>
-              <PenguinLogo className="relative mt-10 size-12 text-mint" />
-              <h3 className="relative mt-6 text-4xl font-semibold md:text-5xl">Linux</h3>
-              <ul className="relative mb-10 mt-6 text-lg">
-                {LINUX_TARGETS.map((t, i) => (
-                  <li
-                    key={t.format}
-                    className={`flex justify-between gap-4 border-t border-white/15 py-3 ${i === LINUX_TARGETS.length - 1 ? "border-b" : ""}`}
-                  >
-                    <span className="text-white/85">{t.name}</span>
-                    <span className="text-mint">{t.format}</span>
-                  </li>
-                ))}
-              </ul>
-              <Button asChild size="lg" variant="mint" className="relative mt-auto w-full">
-                <Link to="/waitlist">Tell me when it&apos;s ready</Link>
-              </Button>
-            </article>
+        <div className="container-q grid gap-12 py-24 md:py-32 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-7">
+            <AppWindow
+              name="protect"
+              alt="The protection page in Nirata, showing that each part of the blocking works"
+            />
+          </div>
+          <div className="lg:col-span-4 lg:col-start-9 lg:pt-16">
+            <h2 className="text-3xl font-semibold leading-tight text-navy md:text-4xl">
+              What it changes on your laptop
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+              It adds a marked section to the hosts file, blocking rules to Chrome, Edge, Brave and
+              Vivaldi, the small helper service, and the pieces our browser extension needs to talk
+              to the app. Your own hosts entries and your company&apos;s rules stay as they are.
+            </p>
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+              Quit Nirata, or choose Restore access in the Start menu, and every block comes off.
+              The Protection page shows you each part working.
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="container-q grid gap-14 py-28 md:py-40 lg:grid-cols-[5fr_7fr] lg:gap-20">
-        <div>
-          <h2 className="text-4xl font-semibold leading-[1.02] text-navy md:text-6xl">
-            Set up in five steps.
+      {/* Linux gets its own dark band, short and plain. */}
+      <section id="linux" className="scroll-mt-16 bg-navy text-white">
+        <div className="container-q grid gap-10 py-24 md:py-32 lg:grid-cols-12">
+          <h2 className="text-[2.8rem] font-semibold leading-[0.95] md:text-[clamp(4rem,7vw,6.5rem)] lg:col-span-6">
+            Linux is next.
           </h2>
-          <h3 className="mt-12 text-2xl font-semibold text-navy">What you need</h3>
-          <ul className="mt-4 text-lg text-muted-foreground">
-            {WINDOWS.needs.map((n) => (
-              <li key={n} className="border-t border-navy/15 py-3">
+          <div className="lg:col-span-5 lg:col-start-8 lg:pt-4">
+            <p className="text-xl leading-relaxed text-white/85">
+              We&apos;re building it now. Blocking works differently on every system, so it takes a
+              while to get right.
+            </p>
+            <p className="mt-8 text-white/60">It&apos;s planned for</p>
+            <ul className="mt-2 text-lg">
+              {LINUX_TARGETS.map((t) => (
+                <li
+                  key={t.format}
+                  className="flex justify-between gap-6 border-b border-white/15 py-3"
+                >
+                  <span className="text-white/90">{t.name}</span>
+                  <span className="text-mint">{t.format}</span>
+                </li>
+              ))}
+            </ul>
+            <Button asChild size="lg" variant="mint" className="mt-10">
+              <Link to="/waitlist">Write to me when it&apos;s ready</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* The small print people actually ask about, as notes in two loose columns. */}
+      <section className="container-q grid gap-16 py-24 md:py-32 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <p className="text-muted-foreground">New in {WINDOWS.version}</p>
+          <ul className="mt-5 space-y-4 text-lg leading-relaxed text-navy/85">
+            {NEW.map((n) => (
+              <li key={n} className="border-l-2 border-mint pl-4">
                 {n}
               </li>
             ))}
           </ul>
         </div>
-        <ol>
-          {STEPS.map((s, i) => (
-            <li
-              key={i}
-              className="grid grid-cols-[4rem_1fr] gap-4 border-t border-navy/15 py-8 last:border-b"
-            >
-              <span className="font-display text-5xl font-semibold leading-none tracking-[-0.05em] text-ocean">
-                {i + 1}
-              </span>
-              <p className="text-lg leading-relaxed text-navy/85">{s}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="bg-[#07131f] text-white">
-        <div className="container-q grid gap-14 py-24 md:py-32 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <h2 className="text-3xl font-semibold leading-tight md:text-5xl">
-              What setup changes, and how it goes back.
-            </h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-white/75">
-              Quit Nirata, use Restore access in the Start menu, or uninstall it, and each of these
-              is put back. Your own hosts entries and your company&apos;s rules are left alone.
-            </p>
-            <ul className="mt-10 space-y-3">
-              {CHANGES.map((c) => (
-                <li key={c.what} className="glass-dark rounded-2xl p-5">
-                  <p className="text-lg font-medium">{c.what}</p>
-                  <p className="mt-1 text-white/70">{c.why}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="lg:pt-2">
-            <p className="eyebrow text-mint">New in {WINDOWS.version}</p>
-            <h2 className="mt-5 text-3xl font-semibold leading-tight md:text-5xl">
-              What came with this build.
-            </h2>
-            <ul className="mt-10 divide-y divide-white/10 border-y border-white/10">
-              {NEW.map((n) => (
-                <li key={n} className="flex gap-4 py-5 text-lg leading-relaxed text-white/85">
-                  <span className="mt-2.5 size-2 shrink-0 rounded-full bg-mint" />
-                  {n}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[#dff1f1]">
-        <div className="container-q grid gap-12 py-24 md:py-32 lg:grid-cols-[5fr_7fr] lg:gap-20">
-          <div>
-            <h2 className="text-4xl font-semibold leading-[1.02] text-navy md:text-6xl">
-              Questions
-            </h2>
-            <Link
-              to="/products/nirata"
-              className="mt-8 inline-flex items-center gap-2 font-medium text-ocean underline-offset-8 hover:underline"
-            >
-              See how Nirata works <ArrowRight className="size-4" />
-            </Link>
-          </div>
-          <FAQ items={FAQS} />
+        <div className="space-y-8 text-lg leading-relaxed text-muted-foreground lg:col-span-6 lg:col-start-7 lg:pt-10">
+          <p>
+            <span className="font-semibold text-navy">Updating</span> is running the newer setup. It
+            closes Nirata first and keeps your blocks, history and sign-in. The app tells you when
+            one is out.
+          </p>
+          <p>
+            <span className="font-semibold text-navy">Removing it</span> is Windows Settings, Apps,
+            Nirata. Your history stays unless you tick the box to delete it. With tamper protection
+            on, or in parent mode, it asks for the code from the authenticator app that holds the
+            lock.
+          </p>
+          <p>
+            <span className="font-semibold text-navy">To check the file is ours,</span> run
+            Get-FileHash on it in PowerShell and compare the result with the SHA-256 list that comes
+            with every build.
+          </p>
+          <Link
+            to="/products/nirata"
+            className="inline-flex items-center gap-2 font-medium text-ocean underline-offset-8 hover:underline"
+          >
+            Everything Nirata does <ArrowRight className="size-4" />
+          </Link>
         </div>
       </section>
     </>
