@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Linkedin, Mail, Phone, MessageCircle } from "lucide-react";
 import { Wordmark } from "./Logo";
 import { NIRATA_URL } from "@/lib/site-host";
-import { BUSINESS_NAME, LINKEDIN_URL, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, WHATSAPP_URL } from "@/lib/seo";
+import { BUSINESS_NAME, LEGAL_NAME, LINKEDIN_URL, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, WHATSAPP_URL } from "@/lib/seo";
 
 const cols = [
   {
@@ -98,7 +98,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="container-q relative flex flex-col gap-2 border-t border-navy-foreground/10 py-6 text-xs text-navy-foreground/50 md:flex-row md:justify-between">
-        <p>© 2026 {BUSINESS_NAME}. Made in India.</p>
+        <p>© 2026 {BUSINESS_NAME}, a business operated by {LEGAL_NAME}. Made in India.</p>
         <p>Nirata is in development and not on sale yet. Our other projects are proposals and concepts.</p>
       </div>
     </footer>

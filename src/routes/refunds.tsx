@@ -3,6 +3,7 @@ import { PageHero } from "@/components/site/primitives";
 import {
   pageMeta,
   BUSINESS_NAME,
+  LEGAL_NAME,
   BILLING_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_TEL,
@@ -26,7 +27,7 @@ function RefundsPage() {
         crumbs={[{ label: "Legal" }, { label: "Refunds & Cancellations" }]}
         eyebrow="Legal · India"
         title="Refunds & Cancellations"
-        lead={`This policy covers payments made to ${BUSINESS_NAME} for its software plans.`}
+        lead={`This policy covers payments made to ${BUSINESS_NAME}, a business operated by ${LEGAL_NAME}, for its software plans.`}
       />
       <article className="container-q max-w-4xl space-y-10 py-14 leading-relaxed text-charcoal">
         <section className="space-y-4">

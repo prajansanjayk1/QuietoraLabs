@@ -4,7 +4,7 @@ import { Linkedin, MessageSquare, Newspaper, Briefcase, Users, Mail, Phone, Mess
 import { PageHero } from "@/components/site/primitives";
 import { LeadForm } from "@/components/site/LeadForm";
 import { CONTACT_TYPES } from "@/lib/lead-schema";
-import { BUSINESS_NAME, LINKEDIN_URL, CONTACT_EMAIL, SUPPORT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, WHATSAPP_URL, pageMeta } from "@/lib/seo";
+import { BUSINESS_NAME, LEGAL_NAME, LINKEDIN_URL, CONTACT_EMAIL, SUPPORT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, WHATSAPP_URL, pageMeta } from "@/lib/seo";
 
 const search = z.object({ type: z.enum(CONTACT_TYPES).optional().catch(undefined) });
 
@@ -44,6 +44,7 @@ function Contact() {
             <Mail className="h-5 w-5 shrink-0 text-ocean" />
             <div className="min-w-0 text-sm">
               <p className="font-medium text-navy">{BUSINESS_NAME}</p>
+              <p className="text-muted-foreground">A business operated by {LEGAL_NAME}</p>
               <p><a href={`mailto:${CONTACT_EMAIL}`} className="text-ocean hover:underline">{CONTACT_EMAIL}</a> <span className="text-muted-foreground">for general questions</span></p>
               <p><a href={`mailto:${SUPPORT_EMAIL}`} className="text-ocean hover:underline">{SUPPORT_EMAIL}</a> <span className="text-muted-foreground">for product help</span></p>
             </div>

@@ -1,5 +1,7 @@
 export const SITE_NAME = "Quietora Labs";
 export const BUSINESS_NAME = "Quietora Labs";
+/** The name on the Cashfree account. Cashfree looks for it on the homepage and policy pages. */
+export const LEGAL_NAME = "Prajan Sanjay K";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/quietoralabs/";
 export const CONTACT_EMAIL = "hello@quietoralabs.in";
 export const SUPPORT_EMAIL = "support@quietoralabs.in";

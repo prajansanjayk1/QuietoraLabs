@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/primitives";
-import { pageMeta, CONTACT_PHONE, CONTACT_PHONE_TEL, WHATSAPP_URL } from "@/lib/seo";
+import { pageMeta, LEGAL_NAME, CONTACT_PHONE, CONTACT_PHONE_TEL, WHATSAPP_URL } from "@/lib/seo";
 import {
   ShieldCheck,
   Lock,
@@ -48,8 +48,8 @@ function PrivacyPage() {
             </span>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
-            This Privacy Policy explains how <strong className="text-navy">Quietora Labs</strong>{" "}
-            (&ldquo;Quietora Labs&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;)
+            This Privacy Policy explains how <strong className="text-navy">Quietora Labs</strong>, a
+            business operated by <strong className="text-navy">{LEGAL_NAME}</strong> (&ldquo;Quietora Labs&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;)
             collects, uses, protects, and discloses personal information obtained through our
             website (<span className="font-mono text-xs">quietoralabs.in</span>), early-access
             waitlist forms, institutional partnership inquiries, general contact channels, job

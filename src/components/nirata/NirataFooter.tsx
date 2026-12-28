@@ -2,6 +2,7 @@ import { useId } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   BUSINESS_NAME,
+  LEGAL_NAME,
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_TEL,
@@ -110,7 +111,7 @@ export function NirataFooter() {
         </div>
         <div className="mt-14 flex flex-col gap-2 border-t border-white/20 pt-6 text-white/75 md:flex-row md:justify-between">
           <p>
-            © 2026 {BUSINESS_NAME}, India.{" "}
+            © 2026 {BUSINESS_NAME}, a business operated by {LEGAL_NAME}, India.{" "}
             <a href={COMPANY_URL} className={`${link} text-white`}>
               About the company
             </a>

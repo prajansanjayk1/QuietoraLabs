@@ -3,6 +3,7 @@ import { PageHero } from "@/components/site/primitives";
 import {
   pageMeta,
   BUSINESS_NAME,
+  LEGAL_NAME,
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_TEL,
@@ -54,8 +55,8 @@ function TermsPage() {
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
             These Terms of Service (&ldquo;Terms&rdquo;) constitute a legally binding agreement
-            between you and <strong className="text-navy">{BUSINESS_NAME}</strong>{" "}
-            (&ldquo;Company&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;), an
+            between you and <strong className="text-navy">{BUSINESS_NAME}</strong>, a business
+            operated by <strong className="text-navy">{LEGAL_NAME}</strong> (&ldquo;Company&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;), an
             independent software product studio headquartered in India.
           </p>
         </div>
