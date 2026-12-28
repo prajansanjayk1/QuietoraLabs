@@ -193,8 +193,9 @@ export function NirataHome() {
               Two plans. Paid once a year.
             </h2>
             <p className="text-lg leading-relaxed text-muted-foreground">
-              Nirata is at version 0.14. The blocking, sessions, worlds and sound all run. We are
-              testing it on ordinary Windows 10 and 11 laptops next, so it isn&apos;t on sale yet.
+              Nirata is in testing, with a new build every few days. The blocking, sessions, worlds
+              and sound all run. We are testing it on ordinary Windows 10 and 11 laptops next, so it
+              isn&apos;t on sale yet.
             </p>
           </div>
           <Plans className="mt-14" />

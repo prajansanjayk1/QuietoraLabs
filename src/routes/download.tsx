@@ -37,7 +37,7 @@ export function Download() {
       <section className="relative overflow-hidden">
         <div className="container-q grid gap-12 pb-10 pt-16 md:pt-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-0">
           <div className="lg:pr-10 lg:pt-10">
-            <p className="text-lg text-muted-foreground">Nirata {WINDOWS.version}</p>
+            <p className="text-lg text-muted-foreground">Nirata for Windows</p>
             <h1 className="mt-3 text-[3.4rem] font-semibold leading-[0.92] tracking-[-0.045em] text-navy md:text-[clamp(5rem,8.5vw,8.5rem)]">
               Get&nbsp;it.
             </h1>
@@ -65,7 +65,9 @@ export function Download() {
             </div>
             <p className="mt-5 text-sm text-muted-foreground">
               64-bit Windows 10 or 11.{" "}
-              {ready ? WINDOWS.file : "The first builds go to people on the waiting list."}
+              {ready
+                ? "Always the newest build."
+                : "The first builds go to people on the waiting list."}
             </p>
           </div>
           <div className="relative lg:-mr-[12vw] lg:mt-0">
@@ -175,7 +177,7 @@ export function Download() {
       {/* The small print people actually ask about, as notes in two loose columns. */}
       <section className="container-q grid gap-16 py-24 md:py-32 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="text-muted-foreground">New in {WINDOWS.version}</p>
+          <p className="text-muted-foreground">Recently added</p>
           <ul className="mt-5 space-y-4 text-lg leading-relaxed text-navy/85">
             {NEW.map((n) => (
               <li key={n} className="border-l-2 border-mint pl-4">

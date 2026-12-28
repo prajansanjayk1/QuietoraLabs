@@ -17,7 +17,7 @@ export function DownloadBand() {
               Ready when you are.
             </h2>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/80 md:text-xl">
-              Nirata {WINDOWS.version} for Windows 10 and 11. The Linux version is being built, and
+              Nirata for Windows 10 and 11, in testing now. The Linux version is being built, and
               the first builds go to the waiting list.
             </p>
           </div>

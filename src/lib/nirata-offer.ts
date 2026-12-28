@@ -45,12 +45,13 @@ export const PLANS: Plan[] = [
 
 export const DISCOUNT_NOTE = "Have a discount code? You can enter it when you pay.";
 
-/** A build that can be downloaded. `url` stays empty until the file is hosted. */
+/**
+ * The Windows build. It has no version number here, because a new build comes out every few
+ * days. `url` stays empty until the file is hosted; point it at the newest build.
+ */
 export type Build = {
   os: "windows" | "linux";
   name: string;
-  version: string;
-  file: string;
   url: string;
   needs: string[];
 };
@@ -58,8 +59,6 @@ export type Build = {
 export const WINDOWS: Build = {
   os: "windows",
   name: "Windows",
-  version: "0.14.0",
-  file: "Nirata-0.14.0-Setup.exe",
   url: "",
   needs: [
     "64-bit Windows 10 or 11",
