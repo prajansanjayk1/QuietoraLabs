@@ -1,3 +1,4 @@
+import { NIRATA_URL } from "@/lib/site-host";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ShieldCheck, Sparkles, Compass, Lock, Users, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -46,10 +47,10 @@ export function CompanyHome() {
               </p>
             </Reveal>
             <Reveal delay={240} className="mt-9 flex flex-wrap items-center gap-3">
-              <Button asChild size="lg"><Link to="/nirata">Discover Nirata <ArrowRight /></Link></Button>
+              <Button asChild size="lg"><a href={NIRATA_URL}>Discover Nirata <ArrowRight /></a></Button>
               <Button asChild size="lg" variant="outline" className="rounded-full"><Link to="/partners">Partner with us</Link></Button>
               <Link to="/products/nirata" hash="pricing" className="px-2 text-sm font-medium text-ocean underline-offset-4 hover:underline">
-                Nirata, ₹299 per year →
+                Nirata, from ₹299 a year →
               </Link>
             </Reveal>
           </div>

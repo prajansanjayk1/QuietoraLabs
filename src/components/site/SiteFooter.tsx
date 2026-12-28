@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Linkedin, Mail, Phone, MessageCircle } from "lucide-react";
 import { Wordmark } from "./Logo";
+import { NIRATA_URL } from "@/lib/site-host";
 import { BUSINESS_NAME, LINKEDIN_URL, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, WHATSAPP_URL } from "@/lib/seo";
 
 const cols = [
@@ -8,7 +9,7 @@ const cols = [
     title: "Products",
     links: [
       { to: "/products", label: "Overview" },
-      { to: "/products/nirata", label: "Nirata" },
+      { href: NIRATA_URL, label: "Nirata" },
       { to: "/waitlist", label: "Nirata waiting list" },
       { to: "/products/quietora-campus", label: "Quietora Campus" },
     ],
@@ -80,10 +81,16 @@ export function SiteFooter() {
             <p className="eyebrow text-mint">{c.title}</p>
             <ul className="mt-4 space-y-2.5">
               {c.links.map((l) => (
-                <li key={l.to}>
-                  <Link to={l.to} className="text-sm text-navy-foreground/75 hover:text-navy-foreground">
-                    {l.label}
-                  </Link>
+                <li key={l.label}>
+                  {"href" in l ? (
+                    <a href={l.href} className="text-sm text-navy-foreground/75 hover:text-navy-foreground">
+                      {l.label}
+                    </a>
+                  ) : (
+                    <Link to={l.to} className="text-sm text-navy-foreground/75 hover:text-navy-foreground">
+                      {l.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

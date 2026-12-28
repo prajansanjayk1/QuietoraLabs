@@ -10,12 +10,11 @@ import {
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { NirataMark, NirataWord } from "@/components/nirata/NirataMark";
-import { COMPANY_URL } from "@/lib/site-host";
+import { COMPANY_URL, NIRATA_URL } from "@/lib/site-host";
 import { Wordmark } from "./Logo";
 import { cn } from "@/lib/utils";
 
 export const NAV = [
-  { to: "/nirata", label: "Nirata" },
   { to: "/products", label: "Products" },
   { to: "/partners", label: "Partners" },
   { to: "/about", label: "About" },
@@ -89,6 +88,14 @@ export function SiteHeader() {
           {onNirata ? <NirataBrand /> : <Wordmark />}
         </Link>
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+          {!onNirata && (
+            <a
+              href={NIRATA_URL}
+              className="rounded-full px-3.5 py-2 text-sm text-charcoal/80 transition-colors hover:bg-secondary hover:text-navy"
+            >
+              Nirata
+            </a>
+          )}
           {(onNirata ? NIRATA_NAV : NAV).map((n) => (
             <Link
               key={n.label}
@@ -148,6 +155,15 @@ export function SiteHeader() {
             <SheetDescription className="sr-only">Navigate Quietora Labs pages</SheetDescription>
             <div className="mt-2">{onNirata ? <NirataBrand /> : <Wordmark />}</div>
             <nav aria-label="Mobile" className="mt-8 flex flex-col">
+              {!onNirata && (
+                <a
+                  href={NIRATA_URL}
+                  className="flex items-center justify-between border-b border-border py-4 font-display text-xl text-navy"
+                >
+                  Nirata
+                  <ArrowUpRight className="h-4 w-4 opacity-40" />
+                </a>
+              )}
               {[{ to: "/", label: "Home" } as const, ...(onNirata ? NIRATA_NAV : NAV)].map((n) => (
                 <Link
                   key={n.label}
