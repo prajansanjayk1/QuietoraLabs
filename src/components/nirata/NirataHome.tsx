@@ -156,8 +156,7 @@ export function NirataHome() {
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground md:text-xl">
               An app that watches your screen should tell you what it writes down, so here is the
-              whole list. You can switch recording off, leave out single sites, or delete all of
-              it.
+              whole list. You can switch recording off, leave out single sites, or delete all of it.
             </p>
           </div>
           <AppWindow

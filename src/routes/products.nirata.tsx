@@ -101,8 +101,8 @@ const CHAPTERS: Chapter[] = [
         </p>
         <p>
           With tamper protection on, quitting, changing the rules or removing Nirata needs a code
-          from an authenticator app. On your own laptop that is your phone. In parent mode it is
-          the parent&apos;s phone.
+          from an authenticator app. On your own laptop that is your phone. In parent mode it is the
+          parent&apos;s phone.
         </p>
       </>
     ),
@@ -258,8 +258,8 @@ function Nirata() {
           <section id="pricing" className="scroll-mt-24">
             <h2 className="text-3xl font-semibold text-navy md:text-5xl">Plans</h2>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              Everything on this page is in both. The Student plan has no automatic renewal, and
-              you can have all of it back within 7 days, as set out in our{" "}
+              Everything on this page is in both. The Student plan has no automatic renewal, and you
+              can have all of it back within 7 days, as set out in our{" "}
               <Link to="/refunds" className="text-ocean underline underline-offset-4">
                 refund policy
               </Link>

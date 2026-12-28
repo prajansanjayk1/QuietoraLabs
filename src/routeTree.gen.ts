@@ -14,13 +14,13 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DownloadRouteImport } from './routes/download'
 import { Route as NirataRouteImport } from './routes/nirata'
 import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundsRouteImport } from './routes/refunds'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WaitlistRouteImport } from './routes/waitlist'
-import { Route as DownloadRouteImport } from './routes/download'
 import { Route as CareersIndexRouteImport } from './routes/careers.index'
 import { Route as CareersApplyRouteImport } from './routes/careers.apply'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
@@ -55,6 +55,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DownloadRoute = DownloadRouteImport.update({
+  id: '/download',
+  path: '/download',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NirataRoute = NirataRouteImport.update({
   id: '/nirata',
   path: '/nirata',
@@ -83,11 +88,6 @@ const TermsRoute = TermsRouteImport.update({
 const WaitlistRoute = WaitlistRouteImport.update({
   id: '/waitlist',
   path: '/waitlist',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DownloadRoute = DownloadRouteImport.update({
-  id: '/download',
-  path: '/download',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CareersIndexRoute = CareersIndexRouteImport.update({
@@ -137,13 +137,13 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/careers': typeof CareersRouteWithChildren
   '/contact': typeof ContactRoute
+  '/download': typeof DownloadRoute
   '/nirata': typeof NirataRoute
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
   '/terms': typeof TermsRoute
   '/waitlist': typeof WaitlistRoute
-  '/download': typeof DownloadRoute
   '/careers/apply': typeof CareersApplyRoute
   '/products/nirata': typeof ProductsNirataRoute
   '/products/quietora-campus': typeof ProductsQuietoraCampusRoute
@@ -158,13 +158,13 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
+  '/download': typeof DownloadRoute
   '/nirata': typeof NirataRoute
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
   '/terms': typeof TermsRoute
   '/waitlist': typeof WaitlistRoute
-  '/download': typeof DownloadRoute
   '/careers/apply': typeof CareersApplyRoute
   '/products/nirata': typeof ProductsNirataRoute
   '/products/quietora-campus': typeof ProductsQuietoraCampusRoute
@@ -181,13 +181,13 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/careers': typeof CareersRouteWithChildren
   '/contact': typeof ContactRoute
+  '/download': typeof DownloadRoute
   '/nirata': typeof NirataRoute
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
   '/terms': typeof TermsRoute
   '/waitlist': typeof WaitlistRoute
-  '/download': typeof DownloadRoute
   '/careers/apply': typeof CareersApplyRoute
   '/products/nirata': typeof ProductsNirataRoute
   '/products/quietora-campus': typeof ProductsQuietoraCampusRoute
@@ -205,13 +205,13 @@ export interface FileRouteTypes {
     | '/admin'
     | '/careers'
     | '/contact'
+    | '/download'
     | '/nirata'
     | '/partners'
     | '/privacy'
     | '/refunds'
     | '/terms'
     | '/waitlist'
-    | '/download'
     | '/careers/apply'
     | '/products/nirata'
     | '/products/quietora-campus'
@@ -226,13 +226,13 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/contact'
+    | '/download'
     | '/nirata'
     | '/partners'
     | '/privacy'
     | '/refunds'
     | '/terms'
     | '/waitlist'
-    | '/download'
     | '/careers/apply'
     | '/products/nirata'
     | '/products/quietora-campus'
@@ -248,13 +248,13 @@ export interface FileRouteTypes {
     | '/admin'
     | '/careers'
     | '/contact'
+    | '/download'
     | '/nirata'
     | '/partners'
     | '/privacy'
     | '/refunds'
     | '/terms'
     | '/waitlist'
-    | '/download'
     | '/careers/apply'
     | '/products/nirata'
     | '/products/quietora-campus'
@@ -271,13 +271,13 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   CareersRoute: typeof CareersRouteWithChildren
   ContactRoute: typeof ContactRoute
+  DownloadRoute: typeof DownloadRoute
   NirataRoute: typeof NirataRoute
   PartnersRoute: typeof PartnersRoute
   PrivacyRoute: typeof PrivacyRoute
   RefundsRoute: typeof RefundsRoute
   TermsRoute: typeof TermsRoute
   WaitlistRoute: typeof WaitlistRoute
-  DownloadRoute: typeof DownloadRoute
   ProductsNirataRoute: typeof ProductsNirataRoute
   ProductsQuietoraCampusRoute: typeof ProductsQuietoraCampusRoute
   ProductsQuietoraFocusRoute: typeof ProductsQuietoraFocusRoute
@@ -323,6 +323,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/download': {
+      id: '/download'
+      path: '/download'
+      fullPath: '/download'
+      preLoaderRoute: typeof DownloadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nirata': {
       id: '/nirata'
       path: '/nirata'
@@ -363,13 +370,6 @@ declare module '@tanstack/react-router' {
       path: '/waitlist'
       fullPath: '/waitlist'
       preLoaderRoute: typeof WaitlistRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/download': {
-      id: '/download'
-      path: '/download'
-      fullPath: '/download'
-      preLoaderRoute: typeof DownloadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/careers/': {
@@ -450,13 +450,13 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   CareersRoute: CareersRouteWithChildren,
   ContactRoute: ContactRoute,
+  DownloadRoute: DownloadRoute,
   NirataRoute: NirataRoute,
   PartnersRoute: PartnersRoute,
   PrivacyRoute: PrivacyRoute,
   RefundsRoute: RefundsRoute,
   TermsRoute: TermsRoute,
   WaitlistRoute: WaitlistRoute,
-  DownloadRoute: DownloadRoute,
   ProductsNirataRoute: ProductsNirataRoute,
   ProductsQuietoraCampusRoute: ProductsQuietoraCampusRoute,
   ProductsQuietoraFocusRoute: ProductsQuietoraFocusRoute,

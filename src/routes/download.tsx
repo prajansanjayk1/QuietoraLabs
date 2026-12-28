@@ -34,9 +34,9 @@ function PenguinLogo({ className }: { className?: string }) {
 
 const STEPS: ReactNode[] = [
   <>
-    Open <span className="font-mono text-[0.95em] text-navy">{WINDOWS.file}</span>. This
-    development build isn&apos;t signed yet, so Windows says the publisher is unknown. Choose More
-    info, then Run anyway.
+    Open <span className="font-mono text-[0.95em] text-navy">{WINDOWS.file}</span>. This development
+    build isn&apos;t signed yet, so Windows says the publisher is unknown. Choose More info, then
+    Run anyway.
   </>,
   "Allow administrator permission. Setup needs it once. After that the app runs with ordinary rights, and a small Windows service writes the blocking rules.",
   "Choose whether Nirata starts with Windows and whether you want a desktop shortcut. Both stay off unless you tick them.",

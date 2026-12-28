@@ -33,7 +33,12 @@ export function Plans({ className }: { className?: string }) {
                   {dark ? "Family" : "Personal"}
                 </span>
               </div>
-              <p className={cn("relative mt-2 text-lg", dark ? "text-white/80" : "text-muted-foreground")}>
+              <p
+                className={cn(
+                  "relative mt-2 text-lg",
+                  dark ? "text-white/80" : "text-muted-foreground",
+                )}
+              >
                 {p.lead}
               </p>
               <p className="relative mt-8 flex items-baseline gap-2">
