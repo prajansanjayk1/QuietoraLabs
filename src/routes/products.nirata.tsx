@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BuyPlaceholder } from "@/components/nirata/BuyPlaceholder";
-import { JoinWaitlist } from "@/components/nirata/sections";
+import { DownloadBand } from "@/components/nirata/DownloadBand";
+import { ParentMode } from "@/components/nirata/ParentMode";
+import { Plans } from "@/components/nirata/Plans";
 import { AppWindow } from "@/components/site/AppImage";
 import { FAQ } from "@/components/nirata/FAQ";
 import { PageHero } from "@/components/nirata/primitives";
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/products/nirata")({
   head: () =>
     pageMeta(
       "How Nirata works",
-      "A tour of Nirata for Windows: focus sessions, blocking websites, apps and parts of sites, Strict, schedules, worlds, sound, tasks, privacy and the price.",
+      "A tour of Nirata for Windows: focus sessions, blocking websites, apps and parts of sites, Strict, tamper protection, parent mode, schedules, worlds, sound, tasks, privacy and the two plans.",
     ),
   component: Nirata,
 });
@@ -94,9 +95,14 @@ const CHAPTERS: Chapter[] = [
           You can also commit to a single rule for anything from 30 minutes to 30 days.
         </p>
         <p>
-          Two things always work: the emergency exit, which opens everything after one minute of
-          waiting, and uninstalling. If the app itself won&apos;t open, Restore access in the Start
-          menu lifts every block.
+          Without tamper protection, two things always work: the emergency exit, which opens
+          everything after one minute of waiting, and uninstalling. If the app itself won&apos;t
+          open, Restore access in the Start menu lifts every block.
+        </p>
+        <p>
+          With tamper protection on, quitting, changing the rules or removing Nirata needs a code
+          from an authenticator app. On your own laptop that is your phone. In parent mode it is
+          the parent&apos;s phone.
         </p>
       </>
     ),
@@ -163,7 +169,7 @@ const CHAPTERS: Chapter[] = [
         </p>
         <p>
           So far we&apos;ve tested blocking in Chrome, Edge and Firefox. Tests on ordinary Windows
-          10 and 11 laptops are the next step.
+          10 and 11 laptops are the next step. A Linux version is being built.
         </p>
       </>
     ),
@@ -173,7 +179,7 @@ const CHAPTERS: Chapter[] = [
 const faqs = [
   {
     q: "Can I download it now?",
-    a: "Not yet. Nirata is in development. The people on the waiting list get the first builds.",
+    a: "Nirata is in development, and the first builds go to people on the waiting list. The download page has the Windows build and the system it needs.",
   },
   {
     q: "Can I get around it?",
@@ -188,12 +194,20 @@ const faqs = [
     a: "No. It notes which app or website is in front and for how long, on your own computer. It never records keys, screenshots, messages, searches or page contents.",
   },
   {
-    q: "Why Windows only?",
-    a: "Because closing apps and sites properly is different work on every system, and we want to do one well. If you use something else, say so in the waiting list form. It helps us decide what comes next.",
+    q: "Does it work on Linux?",
+    a: "Not yet. A Linux version for Ubuntu, Debian, Fedora, Arch and others is being built. Choose Linux in the waiting list form and we will write to you when it is ready.",
+  },
+  {
+    q: "How does parent mode work?",
+    a: "Choose Parent when you set Nirata up on your child's laptop, then scan the QR code with the parent app on your phone. From then on the limits, requests and weekly report are on your phone, and only you can switch Nirata off or remove it.",
   },
   {
     q: "Does the ₹299 renew by itself?",
     a: "No. You pay once for a year. When the year is over, you decide again.",
+  },
+  {
+    q: "Can I use a discount code?",
+    a: "Yes. Both plans take discount codes, which you can enter when you pay.",
   },
 ];
 
@@ -205,20 +219,20 @@ function Nirata() {
         lead="Everything it does today, part by part. The pictures come from the development version, filled with made-up use."
       >
         <Button asChild size="lg">
-          <Link to="/waitlist">Join the waiting list</Link>
+          <Link to="/download">Download Nirata</Link>
         </Button>
         <a
           href="#pricing"
           className="font-medium text-ocean underline decoration-1 underline-offset-4 hover:decoration-2"
         >
-          ₹299 for a year
+          From ₹299 a year
         </a>
       </PageHero>
 
       <div className="container-q pb-24 md:pb-32 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-20">
         <nav aria-label="On this page" className="hidden lg:block">
           <ul className="sticky top-24 space-y-2.5">
-            {[...CHAPTERS, { id: "pricing", t: "Price" }, { id: "questions", t: "Questions" }].map(
+            {[...CHAPTERS, { id: "pricing", t: "Plans" }, { id: "questions", t: "Questions" }].map(
               (c) => (
                 <li key={c.id}>
                   <a href={`#${c.id}`} className="text-muted-foreground hover:text-navy">
@@ -242,20 +256,16 @@ function Nirata() {
           ))}
 
           <section id="pricing" className="scroll-mt-24">
-            <h2 className="text-3xl font-semibold text-navy md:text-5xl">Price</h2>
-            <p className="mt-6 font-display text-7xl font-semibold tracking-[-0.05em] text-navy md:text-9xl">
-              ₹299
-            </p>
-            <p className="mt-3 text-2xl text-navy">per year, for everything on this page</p>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              There is no automatic renewal. You can have all of it back within 7 days, as set out
-              in our{" "}
+            <h2 className="text-3xl font-semibold text-navy md:text-5xl">Plans</h2>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              Everything on this page is in both. The Student plan has no automatic renewal, and
+              you can have all of it back within 7 days, as set out in our{" "}
               <Link to="/refunds" className="text-ocean underline underline-offset-4">
                 refund policy
               </Link>
               . Nirata is still in development, so it isn&apos;t on sale yet.
             </p>
-            <BuyPlaceholder />
+            <Plans className="mt-10" />
           </section>
 
           <section id="questions" className="scroll-mt-24">
@@ -265,7 +275,8 @@ function Nirata() {
         </div>
       </div>
 
-      <JoinWaitlist />
+      <ParentMode />
+      <DownloadBand />
     </>
   );
 }

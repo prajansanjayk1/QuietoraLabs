@@ -120,7 +120,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 function RootShell({ children }: { children: ReactNode }) {
   const { site } = Route.useRouteContext();
   const nirata = useRouterState({
-    select: (s) => /^\/(nirata|products\/nirata|waitlist)\/?$/.test(s.location.pathname),
+    select: (s) => /^\/(nirata|products\/nirata|waitlist|download)\/?$/.test(s.location.pathname),
   });
   // The admin pages have their own frame.
   const admin = useRouterState({ select: (s) => /^\/admin\/?$/.test(s.location.pathname) });

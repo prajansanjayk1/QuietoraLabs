@@ -3,10 +3,11 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BlockingDemo } from "@/components/nirata/BlockingDemo";
-import { BuyPlaceholder } from "@/components/nirata/BuyPlaceholder";
+import { DownloadBand } from "@/components/nirata/DownloadBand";
+import { ParentMode } from "@/components/nirata/ParentMode";
+import { Plans } from "@/components/nirata/Plans";
 import { NirataJourney } from "@/components/nirata/NirataJourney";
 import { NirataWord } from "@/components/nirata/NirataMark";
-import { JoinWaitlist } from "@/components/nirata/sections";
 import { LiveWorld } from "@/components/nirata/world/LiveWorld";
 import { Session } from "@/components/nirata/world/Session";
 import { WorldsExplorer } from "@/components/nirata/world/WorldsExplorer";
@@ -14,7 +15,7 @@ import { AppWindow } from "@/components/site/AppImage";
 
 export const nirataMeta = [
   "Nirata by Quietora Labs: immerse yourself in what matters",
-  "Nirata is a focus app for Windows, in development at Quietora Labs in India. It blocks distracting sites and apps and helps you stay with one thing.",
+  "Nirata is a focus app for Windows, with Linux on the way, from Quietora Labs in India. It blocks distracting sites and apps, and parent mode lets a parent keep the rules from their phone.",
 ] as const;
 
 const after = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
@@ -59,15 +60,15 @@ export function NirataHome() {
           className="enter mx-auto mt-8 max-w-md text-center text-base leading-relaxed text-muted-foreground md:mx-0 md:mt-10 md:text-left md:text-lg"
           style={after(560)}
         >
-          A focus app for Windows that closes off distracting sites and apps while you work or
-          study. In development at Quietora Labs.
+          A focus app that closes off distracting sites and apps while you work or study. For
+          Windows now, Linux soon, with a parent mode for families.
         </p>
         <div
           className="enter mt-7 flex flex-wrap items-center justify-center gap-3 md:mt-9 md:justify-start"
           style={after(700)}
         >
           <Button asChild size="lg">
-            <Link to="/waitlist">Join the waiting list</Link>
+            <Link to="/download">Download Nirata</Link>
           </Button>
           <Button asChild size="lg" variant="ghost">
             <Link to="/products/nirata">
@@ -77,24 +78,43 @@ export function NirataHome() {
         </div>
       </NirataJourney>
 
+      <TwoWays />
+
       <Session />
       <WorldsExplorer />
 
       <section className="bg-[#07131f] text-white">
-        <div className="container-q grid gap-8 py-20 md:py-28 lg:grid-cols-[5fr_8fr] lg:gap-16">
-          <h2 className="text-3xl font-semibold leading-tight md:text-4xl">
-            Sound, if you want it.
-          </h2>
-          <div>
-            <p className="text-2xl leading-snug text-white/90 md:text-[2rem]">
-              Rainy Library. Midnight Coding. Exam Preparation. Peaceful Reading. Morning Study.
-              Forest Retreat.
-            </p>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
-              Those are the mixes that come with it. Build your own from 17 sounds, play one of 23
-              calm pieces, or add your own music. All of it is made on your computer, so it works
-              without internet.
-            </p>
+        <div className="container-q pb-24 pt-8 md:pb-36">
+          <div className="grid gap-10 border-t border-white/10 pt-16 lg:grid-cols-[5fr_7fr] lg:gap-16">
+            <div>
+              <h2 className="text-3xl font-semibold leading-tight md:text-5xl">
+                Sound, if you want it.
+              </h2>
+              <p className="mt-6 max-w-md text-lg leading-relaxed text-white/75">
+                Six mixes come with it. Build your own from 17 sounds, play one of 23 calm pieces,
+                or add your own music. All of it is made on your computer, so it works without
+                internet.
+              </p>
+            </div>
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {MIXES.map((m, i) => (
+                <li
+                  key={m}
+                  className="glass-dark flex aspect-[4/3] flex-col justify-between rounded-2xl p-4 md:p-5"
+                >
+                  <span className="flex h-6 items-end gap-[3px]" aria-hidden>
+                    {[0.5, 0.9, 0.35, 0.7, 1, 0.45, 0.8].map((h, j) => (
+                      <span
+                        key={j}
+                        className="w-[3px] rounded-full bg-mint"
+                        style={{ height: `${Math.max(0.2, (h + i * 0.13) % 1) * 100}%` }}
+                      />
+                    ))}
+                  </span>
+                  <span className="text-lg font-medium leading-tight md:text-xl">{m}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -106,71 +126,58 @@ export function NirataHome() {
         <div className="absolute inset-x-0 bottom-0 h-4/5 bg-gradient-to-t from-[#020a14] to-transparent" />
         <div className="container-q relative pb-16 pt-60 md:pb-24">
           <h2 className="max-w-5xl text-[2.6rem] font-semibold leading-[1] md:text-[clamp(4rem,7vw,7rem)]">
-            Hard to give in. Never impossible to get out.
+            Hard to give in. Hard to switch off.
           </h2>
-          <div className="mt-8 grid max-w-4xl gap-6 text-lg leading-relaxed text-white/85 md:mt-12 md:grid-cols-2 md:gap-14">
+          <div className="mt-8 grid max-w-5xl gap-6 text-lg leading-relaxed text-white/85 md:mt-12 md:grid-cols-3 md:gap-10">
             <p>
               Turn on Strict and you can add blocks but not remove them until the session ends. Or
-              commit to a single rule, from thirty minutes to thirty days. No short clips until the
-              exams are over, for example.
+              commit to a single rule, from thirty minutes to thirty days.
             </p>
             <p>
-              There is always an emergency exit. It makes you wait one minute, and then everything
-              opens. You can also uninstall Nirata at any time, even while something is locked.
+              Tamper protection goes further. Quitting Nirata, changing its rules or removing it
+              needs a code from an authenticator app. On a student&apos;s own laptop that is their
+              phone. In parent mode it is the parent&apos;s.
+            </p>
+            <p>
+              Without tamper protection there is always an emergency exit. It makes you wait one
+              minute, and then everything opens.
             </p>
           </div>
         </div>
       </section>
 
+      <ParentMode />
+
       <section className="container-q py-28 md:py-40">
-        <h2 className="max-w-4xl text-4xl font-semibold leading-[1.02] text-navy md:text-7xl">
-          You can see your week. We can&apos;t.
-        </h2>
-        <div className="mt-12 grid gap-12 md:mt-20 lg:grid-cols-[8fr_5fr] lg:items-center lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-[5fr_8fr] lg:gap-16">
+          <div>
+            <h2 className="text-4xl font-semibold leading-[1.02] text-navy md:text-6xl">
+              You can see your week. We can&apos;t.
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground md:text-xl">
+              An app that watches your screen should tell you what it writes down, so here is the
+              whole list. You can switch recording off, leave out single sites, or delete all of
+              it.
+            </p>
+          </div>
           <AppWindow
             name="stats"
             alt="The analytics page in Nirata with seven days of screen time and focused time"
           />
-          <p className="text-lg leading-relaxed text-muted-foreground md:text-xl">
-            Screen time and focused time, day by day. An app that watches your screen should tell
-            you what it writes down, so here is the whole list. You can switch recording off, leave
-            out single sites, or delete all of it.
-          </p>
         </div>
-        <div className="mt-16 grid gap-12 md:mt-24 md:grid-cols-3">
-          {[
-            {
-              t: "Kept on your computer",
-              l: [
-                "Which app or site was in front, and for how long",
-                "Your sessions and what you wrote for them",
-                "How often something was blocked",
-                "Your tasks",
-              ],
-            },
-            {
-              t: "Never recorded",
-              l: [
-                "What you type, or your clipboard",
-                "Pictures of your screen",
-                "Messages, searches and page contents",
-                "Passwords",
-              ],
-            },
-            {
-              t: "Sent to us",
-              l: [
-                "Your email address and the times you sign in",
-                "The version of the app you use",
-                "Your settings and blocklists, only if you turn sync on",
-              ],
-            },
-          ].map((c) => (
-            <div key={c.t}>
-              <h3 className="text-2xl font-semibold text-navy">{c.t}</h3>
-              <ul className="mt-4 text-lg text-muted-foreground">
+        <div className="mt-16 divide-y divide-navy/15 border-y border-navy/15 md:mt-24">
+          {PRIVACY.map((c) => (
+            <div key={c.t} className="grid gap-4 py-8 md:grid-cols-[16rem_1fr] md:gap-10">
+              <h3 className="flex items-center gap-3 text-2xl font-semibold text-navy">
+                <span className={`size-2.5 rounded-full ${c.dot}`} />
+                {c.t}
+              </h3>
+              <ul className="flex flex-wrap gap-2.5">
                 {c.l.map((i) => (
-                  <li key={i} className="border-t border-navy/15 py-3">
+                  <li
+                    key={i}
+                    className="rounded-full border border-navy/15 bg-white px-4 py-2 text-[1.05rem] text-navy/85"
+                  >
                     {i}
                   </li>
                 ))}
@@ -180,35 +187,123 @@ export function NirataHome() {
         </div>
       </section>
 
-      <section className="bg-[#dff1f1]">
-        <div className="container-q grid gap-14 py-24 md:py-32 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <p className="font-display text-[6.5rem] font-semibold leading-none tracking-[-0.05em] text-navy md:text-[clamp(9rem,15vw,15rem)]">
-              ₹299
-            </p>
-            <p className="mt-4 text-2xl text-navy">for a year. About 82 paise a day.</p>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
-              One plan with everything in it. It doesn&apos;t renew by itself, and you get all of it
-              back if you ask within 7 days. It isn&apos;t on sale yet.
-            </p>
-            <BuyPlaceholder />
-          </div>
-          <div className="lg:pt-6">
-            <h2 className="text-3xl font-semibold text-navy md:text-4xl">Where it is today</h2>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-              Nirata is at version 0.10. The blocking, sessions, worlds and sound you see here all
-              run. Our automatic tests pass on Windows Server, with Chrome, Edge and Firefox.
-            </p>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-              What we haven&apos;t done is run it on enough ordinary Windows 10 and 11 laptops, with
-              all the odd things real laptops have on them. That comes next, and it&apos;s why we
-              need a waiting list.
+      <section id="pricing" className="scroll-mt-16 bg-[#dff1f1]">
+        <div className="container-q py-24 md:py-32">
+          <div className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:items-end">
+            <h2 className="text-4xl font-semibold leading-[1.02] text-navy md:text-7xl">
+              Two plans. Paid once a year.
+            </h2>
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              Nirata is at version 0.14. The blocking, sessions, worlds and sound all run. We are
+              testing it on ordinary Windows 10 and 11 laptops next, so it isn&apos;t on sale yet.
             </p>
           </div>
+          <Plans className="mt-14" />
         </div>
       </section>
 
-      <JoinWaitlist />
+      <DownloadBand />
     </>
+  );
+}
+
+const MIXES = [
+  "Rainy Library",
+  "Midnight Coding",
+  "Exam Preparation",
+  "Peaceful Reading",
+  "Morning Study",
+  "Forest Retreat",
+];
+
+const PRIVACY = [
+  {
+    t: "Kept on your computer",
+    dot: "bg-mint",
+    l: [
+      "Which app or site was in front, and for how long",
+      "Your sessions and what you wrote for them",
+      "How often something was blocked",
+      "Your tasks",
+    ],
+  },
+  {
+    t: "Never recorded",
+    dot: "bg-destructive",
+    l: [
+      "What you type, or your clipboard",
+      "Pictures of your screen",
+      "Messages, searches and page contents",
+      "Passwords",
+    ],
+  },
+  {
+    t: "Sent to us",
+    dot: "bg-ocean",
+    l: [
+      "Your email address and the times you sign in",
+      "The version of the app you use",
+      "Your settings and blocklists, only if you turn sync on",
+      "In parent mode, the limits, requests and weekly totals your parent app shows",
+    ],
+  },
+];
+
+/** Students set their own rules. Parents set them for a child. */
+function TwoWays() {
+  const ways = [
+    {
+      n: "01",
+      who: "For students",
+      t: "Your rules, kept by you.",
+      d: "Block what pulls you away, start a session, and lock it with your own authenticator app if you don't trust yourself at midnight.",
+      price: "₹299 a year",
+      href: "/products/nirata",
+      cta: "See how it works",
+    },
+    {
+      n: "02",
+      who: "For parents",
+      t: "Their rules, kept from your phone.",
+      d: "Link your child's laptop to the parent app. Set daily limits, answer requests to open apps, and read a report every week.",
+      price: "₹499 a year, 7 days free",
+      href: "#parents",
+      cta: "See parent mode",
+    },
+  ];
+  return (
+    <section className="bg-mist">
+      <div className="container-q py-24 md:py-32">
+        <h2 className="max-w-3xl text-4xl font-semibold leading-[1.02] text-navy md:text-6xl">
+          One app, set up two ways.
+        </h2>
+        <div className="mt-14 grid gap-5 md:grid-cols-2">
+          {ways.map((w) => (
+            <article
+              key={w.n}
+              className="group flex flex-col rounded-3xl border border-navy/10 bg-white p-7 shadow-soft transition-shadow hover:shadow-lift md:p-10"
+            >
+              <div className="flex items-baseline justify-between">
+                <span className="font-mono text-sm text-ocean">{w.n}</span>
+                <span className="eyebrow text-muted-foreground">{w.who}</span>
+              </div>
+              <h3 className="mt-12 text-3xl font-semibold leading-tight text-navy md:text-4xl">
+                {w.t}
+              </h3>
+              <p className="mb-10 mt-4 text-lg leading-relaxed text-muted-foreground">{w.d}</p>
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-navy/10 pt-6">
+                <span className="font-semibold text-navy">{w.price}</span>
+                <a
+                  href={w.href}
+                  className="inline-flex items-center gap-2 font-medium text-ocean underline-offset-8 group-hover:underline"
+                >
+                  {w.cta} <ArrowRight className="size-4" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

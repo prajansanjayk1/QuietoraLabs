@@ -25,7 +25,9 @@ export const NAV = [
 
 const NIRATA_NAV = [
   { to: "/products/nirata", label: "How it works" },
+  { to: "/", hash: "parents", label: "Parents" },
   { to: "/products/nirata", hash: "pricing", label: "Pricing" },
+  { to: "/download", label: "Download" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -116,7 +118,11 @@ export function SiteHeader() {
         </nav>
         <div className="hidden lg:block">
           <Button asChild size="sm" className="rounded-full px-4">
-            <Link to="/waitlist">Join the waiting list</Link>
+            {onNirata ? (
+              <Link to="/download">Download</Link>
+            ) : (
+              <Link to="/waitlist">Join the waiting list</Link>
+            )}
           </Button>
         </div>
         <Sheet open={open} onOpenChange={setOpen}>
@@ -167,9 +173,15 @@ export function SiteHeader() {
               )}
             </nav>
             <Button asChild className="mt-8 w-full rounded-full" size="lg">
-              <Link to="/waitlist" onClick={follow}>
-                Join the waiting list
-              </Link>
+              {onNirata ? (
+                <Link to="/download" onClick={follow}>
+                  Download
+                </Link>
+              ) : (
+                <Link to="/waitlist" onClick={follow}>
+                  Join the waiting list
+                </Link>
+              )}
             </Button>
           </SheetContent>
         </Sheet>
