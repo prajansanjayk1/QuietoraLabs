@@ -22,13 +22,13 @@ export const Route = createFileRoute("/terms")({
   head: () =>
     pageMeta(
       "Terms & Conditions",
-      "Terms and Conditions governing the use of Quietora Labs website, pre-release products, waitlists, and career applications.",
+      "Terms and Conditions governing the use of Quietora Labs website, the Nirata app and its plans, parent mode, waitlists, and career applications.",
     ),
   component: TermsPage,
 });
 
 function TermsPage() {
-  const lastUpdated = "November 2, 2026";
+  const lastUpdated = "December 28, 2026";
 
   return (
     <>
@@ -43,7 +43,7 @@ function TermsPage() {
         <div className="mb-10 rounded-2xl border border-border bg-card p-6 shadow-soft md:p-8">
           <div className="flex items-center gap-3 text-xs text-muted-foreground">
             <span className="flex items-center gap-1 font-mono">
-              <FileText className="h-4 w-4 text-ocean" /> Version 2.1
+              <FileText className="h-4 w-4 text-ocean" /> Version 3.0
             </span>
             <span>•</span>
             <span>Effective: {lastUpdated}</span>
@@ -105,12 +105,13 @@ function TermsPage() {
             </div>
             <ul className="list-disc pl-6 space-y-2 text-sm text-charcoal/90">
               <li>
-                <strong className="text-navy">Nirata</strong> is a Windows-first software
-                application currently <em>in active development</em>. It is planned as a single plan
-                at ₹299 per year with no automatic renewal, and is not on sale yet. Information
-                regarding features, architecture, and roadmaps is directional. Early access
-                registration grants consideration for pre-release testing builds but does not
-                guarantee immediate access or commercial availability.
+                <strong className="text-navy">Nirata</strong> is a focus application for Windows,
+                with a Linux version in development. It is currently <em>in active development</em>.
+                It is planned with two plans, Student at ₹299 per year and Parent at ₹499 per year,
+                described in section 3, and is not on sale yet. Information regarding features,
+                architecture, and roadmaps is directional. Early access registration grants
+                consideration for pre-release testing builds but does not guarantee immediate access
+                or commercial availability.
               </li>
               <li>
                 <strong className="text-navy">Quietora Campus</strong> represents a proposed
@@ -126,10 +127,104 @@ function TermsPage() {
             </ul>
           </section>
 
+          <section className="space-y-4">
+            <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-navy">
+              <span className="text-ocean">3.</span> Nirata Plans, Trials and Discount Codes
+            </h2>
+            <p>
+              Nirata is planned with two yearly plans. Prices are in Indian rupees, and the price
+              shown when you pay is the price that applies.
+            </p>
+            <ul className="list-disc space-y-2 pl-6 text-sm text-charcoal/90">
+              <li>
+                <strong className="text-navy">Student, ₹299 per year:</strong> for one person using
+                Nirata on their own computer.
+              </li>
+              <li>
+                <strong className="text-navy">Parent, ₹499 per year:</strong> for a parent or lawful
+                guardian who manages a child&apos;s computer through the Nirata parent app. The
+                first 7 days are free, counted from the moment the first computer is linked. We do
+                not charge you automatically when the trial ends.
+              </li>
+            </ul>
+            <p>
+              Each payment covers one year and does not renew by itself. When the year ends, the
+              paid features stop until you pay again. Blocking, sessions, schedules, recovery and
+              uninstalling keep working, so you are never locked into a paid feature.
+            </p>
+            <p>
+              Discount codes can be entered when you pay. A code applies only to the plan and period
+              it names, cannot be exchanged for cash, and may be withdrawn after it expires. A
+              refund is always the amount you actually paid.
+            </p>
+            <p>
+              Payments are handled by Cashfree Payments, a payment aggregator regulated by the
+              Reserve Bank of India. We never see or store your card number, UPI PIN or bank login.
+              Refunds follow our{" "}
+              <Link to="/refunds" className="text-ocean underline underline-offset-2">
+                Refunds &amp; Cancellations
+              </Link>{" "}
+              policy.
+            </p>
+          </section>
+
+          <section className="space-y-4">
+            <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-navy">
+              <span className="text-ocean">4.</span> Parent Mode
+            </h2>
+            <p>
+              Parent mode lets a parent or lawful guardian set limits and receive reports for a
+              child&apos;s computer. By turning it on, you confirm that:
+            </p>
+            <ul className="list-disc space-y-2 pl-6 text-sm text-charcoal/90">
+              <li>
+                you are the parent or lawful guardian of the child whose computer you link, or have
+                their written permission;
+              </li>
+              <li>
+                the computer is one you are entitled to manage, and you will not link a computer
+                that belongs to another adult;
+              </li>
+              <li>
+                you give consent, on the child&apos;s behalf, for the data described in our{" "}
+                <Link to="/privacy" className="text-ocean underline underline-offset-2">
+                  Privacy Policy
+                </Link>{" "}
+                to be processed so parent mode can work; and
+              </li>
+              <li>you will tell your child that Nirata is on their computer and what it does.</li>
+            </ul>
+            <p>
+              You may unlink a computer at any time from the parent app. Unlinking stops all
+              reporting from that computer.
+            </p>
+          </section>
+
+          <section className="space-y-4">
+            <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-navy">
+              <span className="text-ocean">5.</span> Tamper Protection and Your Codes
+            </h2>
+            <p>
+              Tamper protection makes Nirata hard to switch off. When it is on, quitting Nirata,
+              changing its rules or removing it needs a code from an authenticator app, or one of
+              the recovery codes shown when you turned it on.
+            </p>
+            <p>
+              Keep your authenticator app and recovery codes safe. We cannot read your codes, and we
+              cannot switch off tamper protection without first confirming that you own the account
+              that set it. Without tamper protection, the emergency exit and uninstalling always
+              work.
+            </p>
+            <p>
+              Do not use Nirata to monitor or control a computer used by someone who has not agreed
+              to it, other than your own child under parent mode.
+            </p>
+          </section>
+
           {/* Section 3 */}
           <section className="space-y-4">
             <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-navy">
-              <span className="text-ocean">3.</span> Interactive Browser Demonstrations
+              <span className="text-ocean">6.</span> Interactive Browser Demonstrations
             </h2>
             <p>
               Interactive components provided on this website operate solely within your web browser
@@ -142,7 +237,7 @@ function TermsPage() {
           {/* Section 4 */}
           <section className="space-y-4">
             <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-navy">
-              <span className="text-ocean">4.</span> Intellectual Property Rights
+              <span className="text-ocean">7.</span> Intellectual Property Rights
             </h2>
             <p>
               All content on this website, including but not limited to text, graphics, logos, the
@@ -161,7 +256,7 @@ function TermsPage() {
           {/* Section 5 */}
           <section className="space-y-4">
             <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-navy">
-              <span className="text-ocean">5.</span> User Submissions & Career Applications
+              <span className="text-ocean">8.</span> User Submissions & Career Applications
             </h2>
             <p>
               When submitting forms through our website (including contact inquiries, early-access
@@ -191,7 +286,7 @@ function TermsPage() {
           {/* Section 6 */}
           <section className="space-y-4">
             <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-navy">
-              <span className="text-ocean">6.</span> Disclaimer of Warranties
+              <span className="text-ocean">9.</span> Disclaimer of Warranties
             </h2>
             <p className="text-sm">
               THIS WEBSITE AND ALL INFORMATION, MATERIALS, AND DEMONSTRATIONS CONTAINED HEREIN ARE
@@ -206,7 +301,7 @@ function TermsPage() {
           {/* Section 7 */}
           <section className="space-y-4">
             <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-navy">
-              <span className="text-ocean">7.</span> Limitation of Liability
+              <span className="text-ocean">10.</span> Limitation of Liability
             </h2>
             <p className="text-sm">
               TO THE MAXIMUM EXTENT PERMITTED UNDER APPLICABLE LAW, IN NO EVENT SHALL QUIETORALABS,
@@ -220,7 +315,7 @@ function TermsPage() {
           {/* Section 8 */}
           <section className="space-y-4">
             <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-navy">
-              <span className="text-ocean">8.</span> Governing Law & Jurisdiction
+              <span className="text-ocean">11.</span> Governing Law & Jurisdiction
             </h2>
             <p>
               These Terms and any dispute or claim arising out of or related to them shall be
@@ -233,7 +328,7 @@ function TermsPage() {
           {/* Section 9 */}
           <section className="space-y-4">
             <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-navy">
-              <span className="text-ocean">9.</span> Contact & Operator Communications
+              <span className="text-ocean">12.</span> Contact & Operator Communications
             </h2>
             <p>
               If you have any questions or legal inquiries regarding these Terms, please contact us

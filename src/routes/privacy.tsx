@@ -16,13 +16,13 @@ export const Route = createFileRoute("/privacy")({
   head: () =>
     pageMeta(
       "Privacy Policy",
-      "Official Privacy Policy of Quietora Labs. How we collect, safeguard, and process contact details, waitlists, and job applications.",
+      "Official Privacy Policy of Quietora Labs. How we collect, safeguard, and process data from the website, the Nirata app, parent mode, payments, waitlists, and job applications.",
     ),
   component: PrivacyPage,
 });
 
 function PrivacyPage() {
-  const lastUpdated = "December 25, 2026";
+  const lastUpdated = "December 28, 2026";
 
   return (
     <>
@@ -52,8 +52,9 @@ function PrivacyPage() {
             (&ldquo;Quietora Labs&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;)
             collects, uses, protects, and discloses personal information obtained through our
             website (<span className="font-mono text-xs">quietoralabs.in</span>), early-access
-            waitlist forms, institutional partnership inquiries, general contact channels, and job
-            application portals.
+            waitlist forms, institutional partnership inquiries, general contact channels, job
+            application portals, and the Nirata app, including parent mode and payments for its
+            plans.
           </p>
         </div>
 
@@ -139,10 +140,124 @@ function PrivacyPage() {
             </div>
           </section>
 
+          <section className="space-y-4">
+            <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-navy">
+              <span className="text-ocean">3.</span> The Nirata App
+            </h2>
+            <p>Nirata does most of its work on your own computer.</p>
+            <ul className="list-disc space-y-2 pl-6 text-sm text-charcoal/90">
+              <li>
+                <strong className="text-navy">Kept only on your computer:</strong> which app or
+                website was in front and for how long, your sessions and what you wrote for them,
+                how often something was blocked, and your tasks. You can switch recording off, leave
+                out single sites, export it or delete it.
+              </li>
+              <li>
+                <strong className="text-navy">Never recorded:</strong> what you type, your
+                clipboard, pictures of your screen, messages, searches, page contents and passwords.
+              </li>
+              <li>
+                <strong className="text-navy">Sent to us:</strong> your account email address, the
+                times you sign in, the version of the app, your plan, and your settings and
+                blocklists only if you turn sync on.
+              </li>
+              <li>
+                <strong className="text-navy">Tamper protection:</strong> the secret for your
+                authenticator app is created and checked on your computer. We do not receive your
+                codes.
+              </li>
+            </ul>
+          </section>
+
+          <section className="space-y-4">
+            <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-navy">
+              <span className="text-ocean">4.</span> Parent Mode and Children&apos;s Data
+            </h2>
+            <p>
+              Parent mode is set up by a parent or lawful guardian, who links a child&apos;s
+              computer to the Nirata parent app. Under section 9 of the Digital Personal Data
+              Protection Act, 2023, we process a child&apos;s data only with the verifiable consent
+              of that parent or guardian. Consent is given by the parent when they create their
+              account and link the computer. Children cannot turn parent mode on for themselves.
+            </p>
+            <p>
+              When a computer is linked, these are sent to our servers so the parent app can show
+              them:
+            </p>
+            <ul className="list-disc space-y-2 pl-6 text-sm text-charcoal/90">
+              <li>
+                the computer&apos;s name, its link to the parent&apos;s account, and whether it is
+                online;
+              </li>
+              <li>the daily and per-app limits the parent sets;</li>
+              <li>
+                daily totals of time on the computer, focused time, and time per app or website;
+              </li>
+              <li>
+                requests from the child to open a blocked app, and the parent&apos;s answer; and
+              </li>
+              <li>the weekly report made from those totals.</li>
+            </ul>
+            <p>
+              We never send the parent what the child types, screenshots, messages, searches or page
+              contents, because Nirata never records them. Children&apos;s data is used only to run
+              parent mode for the linked parent. It is not used for advertising, sold, shared for
+              marketing, or used to build a profile of the child.
+            </p>
+            <p>
+              The parent can unlink the computer or delete the child&apos;s data at any time from
+              the parent app, or by writing to us. When the child turns 18, they can ask us to
+              delete their data.
+            </p>
+          </section>
+
+          <section className="space-y-4">
+            <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-navy">
+              <span className="text-ocean">5.</span> Payments
+            </h2>
+            <p>
+              Payments for Nirata plans are made through Cashfree Payments. Cashfree collects your
+              payment details on its own page, under its own privacy policy. We receive the order
+              reference, the amount, the plan, any discount code used, and whether the payment
+              succeeded. We keep these payment records for as long as Indian tax and accounting law
+              requires.
+            </p>
+          </section>
+
+          <section className="space-y-4">
+            <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-navy">
+              <span className="text-ocean">6.</span> Service Providers
+            </h2>
+            <p>
+              We use a small number of companies to run our services. Each receives only what it
+              needs:
+            </p>
+            <ul className="list-disc space-y-2 pl-6 text-sm text-charcoal/90">
+              <li>
+                <strong className="text-navy">Supabase:</strong> our database and sign-in, which
+                store account, sync, parent mode and form data.
+              </li>
+              <li>
+                <strong className="text-navy">Vercel:</strong> hosting for this website.
+              </li>
+              <li>
+                <strong className="text-navy">Cashfree Payments:</strong> payment processing in
+                India.
+              </li>
+              <li>
+                <strong className="text-navy">Resend:</strong> delivery of our emails.
+              </li>
+            </ul>
+            <p>
+              Some of these companies may store data outside India. We transfer data only as the
+              Digital Personal Data Protection Act, 2023 allows.
+            </p>
+          </section>
+
           {/* Section 3: Purpose & Legal Basis */}
           <section className="space-y-4">
             <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-navy">
-              <span className="text-ocean">3.</span> Purposes and Legal Grounds for Processing
+              <span className="text-ocean">7.</span> Purposes and Legal Grounds for Processing
             </h2>
             <p>We process your personal information on the following legal bases:</p>
             <ul className="list-disc pl-6 space-y-2 text-sm text-charcoal/90">
@@ -174,7 +289,7 @@ function PrivacyPage() {
           {/* Section 4: Data Security */}
           <section className="space-y-4">
             <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-navy">
-              <span className="text-ocean">4.</span> Storage, Security & Access Controls
+              <span className="text-ocean">8.</span> Storage, Security & Access Controls
             </h2>
             <p>
               We implement comprehensive technical and operational security controls to safeguard
@@ -202,7 +317,7 @@ function PrivacyPage() {
           {/* Section 5: Cookies & Local Storage */}
           <section className="space-y-4">
             <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-navy">
-              <span className="text-ocean">5.</span> Cookies & Browser Storage
+              <span className="text-ocean">9.</span> Cookies & Browser Storage
             </h2>
             <p>This website does not use third-party tracking or advertising cookies.</p>
             <p className="text-sm">
@@ -225,7 +340,7 @@ function PrivacyPage() {
           {/* Section 6: User Rights */}
           <section className="space-y-4">
             <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-navy">
-              <span className="text-ocean">6.</span> Your Rights under the Indian DPDP Act & Global
+              <span className="text-ocean">10.</span> Your Rights under the Indian DPDP Act & Global
               Standards
             </h2>
             <p>
@@ -242,7 +357,8 @@ function PrivacyPage() {
               <div className="rounded-xl border border-border bg-card p-3.5">
                 <p className="font-semibold text-navy">Right to Correction & Erasure</p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Request correction of inaccurate information or deletion of your waitlist record.
+                  Request correction of inaccurate information, or deletion of your waitlist record,
+                  your Nirata account and its data. Payment records are kept as the law requires.
                 </p>
               </div>
               <div className="rounded-xl border border-border bg-card p-3.5">
@@ -270,7 +386,7 @@ function PrivacyPage() {
           {/* Section 7: Contact & Grievance */}
           <section className="space-y-4">
             <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-navy">
-              <span className="text-ocean">7.</span> Privacy Grievance & Operator Contact
+              <span className="text-ocean">11.</span> Privacy Grievance & Operator Contact
             </h2>
             <p>
               If you have any questions, concerns, or requests regarding this Privacy Policy, please

@@ -30,11 +30,21 @@ function RefundsPage() {
       />
       <article className="container-q max-w-4xl space-y-10 py-14 leading-relaxed text-charcoal">
         <section className="space-y-4">
+          <h2 className={h2}>Nirata plans</h2>
+          <p>
+            Nirata has two yearly plans: Student at ₹299 a year and Parent at ₹499 a year. The
+            Parent plan starts with 7 free days, counted from when the first computer is linked, and
+            we do not charge you automatically when they end. Everything below applies to both
+            plans.
+          </p>
+        </section>
+        <section className="space-y-4">
           <h2 className={h2}>Refunds</h2>
           <p>
             You can ask for a full refund within 7 days of your payment. After 7 days a payment is
             not refundable, unless you were charged twice, charged by mistake, or the law gives you
-            a further right to a refund.
+            a further right to a refund. If you used a discount code, the refund is the amount you
+            actually paid.
           </p>
         </section>
         <section className="space-y-4">
