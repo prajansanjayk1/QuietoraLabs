@@ -32,7 +32,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, companyCrumbs } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 interface ApplySearchParams {
@@ -49,6 +49,7 @@ export const Route = createFileRoute("/careers/apply")({
     pageMeta(
       "Apply for Role | Careers",
       "Submit your professional application to Quietora Labs. Build calm, focus-forward software with high autonomy.",
+      { data: [companyCrumbs(["Careers", "/careers"], ["Apply", "/careers/apply"])] },
     ),
   component: CareersApplyPage,
 });

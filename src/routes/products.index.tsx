@@ -3,10 +3,10 @@ import { Button } from "@/components/ui/button";
 import { PageHero, Reveal, HonestNote, StatusBadge } from "@/components/site/primitives";
 import { ProductCard } from "@/components/site/ProductCard";
 import { PORTFOLIO } from "@/lib/portfolio";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, companyCrumbs } from "@/lib/seo";
 
 export const Route = createFileRoute("/products/")({
-  head: () => pageMeta("Products", "Quietora Labs products and offerings with their real statuses: Nirata (in development), Quietora Campus (proposed) and Medique (concept)."),
+  head: () => pageMeta("Products", "Quietora Labs products and offerings with their real statuses: Nirata (in development), Quietora Campus (proposed) and Medique (concept).", { data: [companyCrumbs(["Products", "/products"])] }),
   component: Products,
 });
 

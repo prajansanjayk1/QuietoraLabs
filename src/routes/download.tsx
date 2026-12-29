@@ -3,13 +3,14 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { AppWindow } from "@/components/site/AppImage";
 import { Button } from "@/components/ui/button";
 import { LINUX_TARGETS, WINDOWS } from "@/lib/nirata-offer";
-import { SUPPORT_EMAIL, pageMeta } from "@/lib/seo";
+import { SUPPORT_EMAIL, pageMeta, nirataCrumbs } from "@/lib/seo";
 
 export const Route = createFileRoute("/download")({
   head: () =>
     pageMeta(
-      "Download Nirata for Windows and Linux",
+      "Download Nirata for Windows 10 and 11",
       "Get Nirata, the focus app from Quietora Labs, for 64-bit Windows 10 and 11. A Linux version for Ubuntu, Debian, Fedora, Arch and others is on the way.",
+      { brand: "nirata", data: [nirataCrumbs(["Download", "/download"])] },
     ),
   component: Download,
 });

@@ -2,14 +2,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import { NirataHome, nirataMeta } from "@/components/nirata/NirataHome";
 import { CompanyHome, companyMeta } from "@/components/site/CompanyHome";
 import { currentSite } from "@/lib/site-host";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, nirataAppLd } from "@/lib/seo";
 
 /** quietoralabs.in opens the company page. nirata.quietoralabs.in opens Nirata. */
 export const Route = createFileRoute("/")({
   loader: () => ({ site: currentSite() }),
   head: ({ loaderData }) => {
-    const [title, description] = loaderData?.site === "nirata" ? nirataMeta : companyMeta;
-    return pageMeta(title, description);
+    if (loaderData?.site === "nirata") {
+      return pageMeta(...nirataMeta, { brand: "nirata", data: [nirataAppLd] });
+    }
+    return pageMeta(...companyMeta);
   },
   component: Index,
 });

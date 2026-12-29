@@ -7,13 +7,17 @@ import { AppWindow } from "@/components/site/AppImage";
 import { FAQ } from "@/components/nirata/FAQ";
 import { PageHero } from "@/components/nirata/primitives";
 import { Button } from "@/components/ui/button";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, nirataAppLd, faqLd, nirataCrumbs } from "@/lib/seo";
 
 export const Route = createFileRoute("/products/nirata")({
   head: () =>
     pageMeta(
-      "How Nirata works",
-      "A tour of Nirata for Windows: focus sessions, blocking websites, apps and parts of sites, Strict, tamper protection, parent mode, schedules, worlds, sound, tasks, privacy and the two plans.",
+      "How Nirata works: features, parent mode and pricing",
+      "A tour of Nirata for Windows: focus sessions, blocking websites, apps and parts of sites, Strict, tamper protection, parent mode, schedules, worlds, privacy and the two plans.",
+      {
+        brand: "nirata",
+        data: [nirataAppLd, faqLd(faqs), nirataCrumbs(["How it works", "/products/nirata"])],
+      },
     ),
   component: Nirata,
 });

@@ -14,8 +14,8 @@ import { WorldsExplorer } from "@/components/nirata/world/WorldsExplorer";
 import { AppWindow } from "@/components/site/AppImage";
 
 export const nirataMeta = [
-  "Nirata by Quietora Labs: immerse yourself in what matters",
-  "Nirata is a focus app for Windows, with Linux on the way, from Quietora Labs in India. It blocks distracting sites and apps, and parent mode lets a parent keep the rules from their phone.",
+  "Nirata: focus app and website blocker for students",
+  "Nirata blocks distracting websites and apps while you study on a Windows laptop. Parent mode lets a parent set limits from their phone. From ₹299 a year, made in India.",
 ] as const;
 
 const after = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
@@ -25,7 +25,7 @@ export function NirataHome() {
     <>
       <NirataJourney lines={["Put the noise behind you.", "Stay with one thing."]}>
         <h1 className="text-center text-navy md:text-left">
-          <span className="sr-only">Nirata</span>
+          <span className="sr-only">Nirata, the focus app for students</span>
           <NirataWord
             arriving
             className="mx-auto w-[min(68vw,17rem)] md:mx-0 md:w-full md:max-w-[29rem]"

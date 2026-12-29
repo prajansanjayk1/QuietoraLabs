@@ -13,9 +13,13 @@ export const currentSite = createIsomorphicFn()
   .server((): Site => siteOf(getRequestHost({ xForwardedHost: true })))
   .client((): Site => siteOf(window.location.hostname));
 
+/** Pages that belong to the Nirata address, wherever they are opened. */
+export const NIRATA_PATHS = ["/products/nirata", "/download", "/waitlist"];
+
 /** Both addresses can open every page, so search engines are told which address each page belongs to. */
 export function canonicalUrl(pathname: string, site: Site) {
   const path = pathname.replace(/\/+$/, "");
   if (path === "/nirata" || (path === "" && site === "nirata")) return `${NIRATA_URL}/`;
+  if (NIRATA_PATHS.includes(path)) return `${NIRATA_URL}${path}`;
   return `${COMPANY_URL}${path || "/"}`;
 }

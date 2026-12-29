@@ -4,13 +4,24 @@ import { Linkedin, MessageSquare, Newspaper, Briefcase, Users, Mail, Phone, Mess
 import { PageHero } from "@/components/site/primitives";
 import { LeadForm } from "@/components/site/LeadForm";
 import { CONTACT_TYPES } from "@/lib/lead-schema";
-import { BUSINESS_NAME, LEGAL_NAME, LINKEDIN_URL, CONTACT_EMAIL, SUPPORT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, WHATSAPP_URL, pageMeta } from "@/lib/seo";
+import {
+  BUSINESS_NAME,
+  LEGAL_NAME,
+  LINKEDIN_URL,
+  CONTACT_EMAIL,
+  SUPPORT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_PHONE_TEL,
+  WHATSAPP_URL,
+  pageMeta,
+  companyCrumbs,
+} from "@/lib/seo";
 
 const search = z.object({ type: z.enum(CONTACT_TYPES).optional().catch(undefined) });
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (s) => search.parse(s),
-  head: () => pageMeta("Contact Quietora Labs", "Get in touch with Quietora Labs about partnerships, general enquiries, media, careers or collaboration. We read every message personally."),
+  head: () => pageMeta("Contact Quietora Labs", "Get in touch with Quietora Labs about partnerships, general enquiries, media, careers or collaboration. We read every message personally.", { data: [companyCrumbs(["Contact", "/contact"])] }),
   component: Contact,
 });
 

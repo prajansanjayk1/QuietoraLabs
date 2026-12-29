@@ -1,0 +1,26 @@
+# Quietora Labs
+
+> Quietora Labs is an independent software product studio in India. It builds focus, learning and digital wellbeing software. Its main product is Nirata, a focus app for students.
+
+## Nirata
+
+Nirata is a focus app for Windows 10 and 11, with a Linux version being built. It blocks distracting websites, apps and parts of sites during study sessions, with schedules, Strict mode and tamper protection. In parent mode, a parent links the child's laptop to the Nirata parent app on their phone with a QR code, then sets daily screen time and per-app limits, answers requests to open an app and gets a weekly report. It notes only which app or site is in front and for how long, on the computer itself; it never records keys, screenshots, messages or page contents.
+
+Plans, paid once a year in Indian rupees: Student ₹299 a year; Parent ₹499 a year, with the first 7 days free.
+
+- [Nirata home](https://nirata.quietoralabs.in/)
+- [How Nirata works, with pricing and questions](https://nirata.quietoralabs.in/products/nirata)
+- [Download Nirata](https://nirata.quietoralabs.in/download)
+- [Nirata waiting list](https://nirata.quietoralabs.in/waitlist)
+
+## Company
+
+- [Quietora Labs home](https://quietoralabs.in/)
+- [Products](https://quietoralabs.in/products)
+- [Quietora Campus, a proposed offering for institutions](https://quietoralabs.in/products/quietora-campus)
+- [About](https://quietoralabs.in/about)
+- [Partners](https://quietoralabs.in/partners)
+- [Contact](https://quietoralabs.in/contact)
+- [Privacy policy](https://quietoralabs.in/privacy)
+- [Terms](https://quietoralabs.in/terms)
+- [Refunds](https://quietoralabs.in/refunds)

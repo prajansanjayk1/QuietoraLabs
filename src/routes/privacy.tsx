@@ -1,6 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/primitives";
-import { pageMeta, LEGAL_NAME, CONTACT_PHONE, CONTACT_PHONE_TEL, WHATSAPP_URL } from "@/lib/seo";
+import {
+  pageMeta,
+  LEGAL_NAME,
+  CONTACT_PHONE,
+  CONTACT_PHONE_TEL,
+  WHATSAPP_URL,
+  companyCrumbs,
+} from "@/lib/seo";
 import {
   ShieldCheck,
   Lock,
@@ -17,6 +24,7 @@ export const Route = createFileRoute("/privacy")({
     pageMeta(
       "Privacy Policy",
       "Official Privacy Policy of Quietora Labs. How we collect, safeguard, and process data from the website, the Nirata app, parent mode, payments, waitlists, and job applications.",
+      { data: [companyCrumbs(["Privacy policy", "/privacy"])] },
     ),
   component: PrivacyPage,
 });

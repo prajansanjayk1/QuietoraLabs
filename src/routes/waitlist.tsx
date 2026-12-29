@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Loader2 } from "lucide-react";
 import { WORLDS, pictureOf } from "@/components/nirata/world/worlds";
 import { Button } from "@/components/ui/button";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, nirataCrumbs } from "@/lib/seo";
 import { submitLead } from "@/lib/submissions.functions";
 import {
   chosen,
@@ -21,6 +21,7 @@ export const Route = createFileRoute("/waitlist")({
     pageMeta(
       "Join the Nirata waiting list",
       "Tell us about your laptop and what pulls you away, and get Nirata for Windows before everyone else.",
+      { brand: "nirata", data: [nirataCrumbs(["Waiting list", "/waitlist"])] },
     ),
   component: Waitlist,
 });

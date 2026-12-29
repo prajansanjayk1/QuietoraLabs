@@ -4,10 +4,15 @@ import { cn } from "@/lib/utils";
 export function QMark({ className, title = "Quietora Labs" }: { className?: string; title?: string }) {
   return (
     <img
-      src="/assets/quietora-mark.png"
+      src="/assets/quietora-mark.webp"
+      srcSet="/assets/quietora-mark-128.webp 128w, /assets/quietora-mark.webp 440w"
+      sizes="(min-width: 640px) 160px, 128px"
+      width={440}
+      height={410}
       alt={title}
       className={cn("inline-block object-contain", className)}
       loading="eager"
+      decoding="async"
     />
   );
 }

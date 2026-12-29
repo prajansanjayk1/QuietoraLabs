@@ -1,5 +1,7 @@
+# One site serves both quietoralabs.in and nirata.quietoralabs.in.
 User-agent: *
-Disallow: /admin
 Allow: /
+Disallow: /admin
 
 Sitemap: https://quietoralabs.in/sitemap.xml
+Sitemap: https://nirata.quietoralabs.in/sitemap-nirata.xml

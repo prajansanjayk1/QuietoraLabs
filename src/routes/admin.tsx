@@ -44,10 +44,7 @@ export const Route = createFileRoute("/admin")({
     from: z.string().optional().catch(undefined),
     copy: z.string().optional().catch(undefined),
   }),
-  head: () => {
-    const head = pageMeta("Admin", "For the people who run Quietora Labs.");
-    return { meta: [...head.meta, { name: "robots", content: "noindex" }] };
-  },
+  head: () => pageMeta("Admin", "For the people who run Quietora Labs.", { noindex: true }),
   component: AdminPage,
 });
 

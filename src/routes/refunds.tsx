@@ -7,6 +7,7 @@ import {
   BILLING_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_TEL,
+  companyCrumbs,
 } from "@/lib/seo";
 
 export const Route = createFileRoute("/refunds")({
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/refunds")({
     pageMeta(
       "Refunds & Cancellations",
       "How refunds and cancellations work for paid Quietora Labs software plans.",
+      { data: [companyCrumbs(["Refunds and cancellations", "/refunds"])] },
     ),
   component: RefundsPage,
 });

@@ -18,6 +18,7 @@ import { NirataFooter } from "@/components/nirata/NirataFooter";
 import { QMark } from "@/components/site/Logo";
 import { Button } from "@/components/ui/button";
 import { canonicalUrl, currentSite } from "@/lib/site-host";
+import { organizationLd, websiteLd } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -82,35 +83,45 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   beforeLoad: () => ({ site: currentSite() }),
-  head: ({ matches }) => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Quietora Labs" },
-      {
-        name: "description",
-        content:
-          "Quietora Labs is an independent software product studio in India building focus, learning and wellbeing technology.",
-      },
-      { name: "theme-color", content: "#0C2441" },
-      { property: "og:site_name", content: "Quietora Labs" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      { rel: "canonical", href: canonicalUrl(matches.at(-1)?.pathname ?? "/", currentSite()) },
-      { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "apple-touch-icon", href: "/assets/favicon-192.png" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
-      },
-    ],
-  }),
+  head: ({ matches }) => {
+    const site = currentSite();
+    const canonical = canonicalUrl(matches.at(-1)?.pathname ?? "/", site);
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { title: "Quietora Labs" },
+        {
+          name: "description",
+          content:
+            "Quietora Labs is an independent software product studio in India building focus, learning and wellbeing technology.",
+        },
+        { name: "theme-color", content: "#0C2441" },
+        { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+        { name: "author", content: "Quietora Labs" },
+        { property: "og:site_name", content: "Quietora Labs" },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: canonical },
+        { property: "og:locale", content: "en_IN" },
+        { name: "twitter:card", content: "summary_large_image" },
+        organizationLd,
+        websiteLd(canonical.startsWith("https://nirata.") ? "nirata" : "company"),
+      ],
+      links: [
+        { rel: "canonical", href: canonical },
+        { rel: "stylesheet", href: appCss },
+        { rel: "icon", href: "/favicon.png", type: "image/png" },
+        { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+        { rel: "apple-touch-icon", href: "/assets/favicon-192.png" },
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+        },
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,

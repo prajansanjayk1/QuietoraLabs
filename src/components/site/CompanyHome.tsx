@@ -9,7 +9,7 @@ import { PORTFOLIO } from "@/lib/portfolio";
 
 
 export const companyMeta = [
-  "Quietora Labs — Technology that makes room for what matters",
+  "Quietora Labs: software studio in India for focus and learning",
   "An independent software product studio in India building focus, learning and digital wellbeing products. Nirata for Windows is in development.",
 ] as const;
 

@@ -2,10 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Search, Map, PenTool, HelpCircle, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHero, Reveal, SectionHeading, StatusBadge, HonestNote } from "@/components/site/primitives";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, companyCrumbs } from "@/lib/seo";
 
 export const Route = createFileRoute("/projects/medique")({
-  head: () => pageMeta("Medique — healthcare technology concept", "Medique is an early-stage, concept-only Quietora Labs exploration in healthcare technology. Scope is being defined; no clinical claims. Open to collaboration."),
+  head: () => pageMeta("Medique — healthcare technology concept", "Medique is an early-stage, concept-only Quietora Labs exploration in healthcare technology. Scope is being defined; no clinical claims. Open to collaboration.", { data: [companyCrumbs(["Projects", "/projects"], ["Medique", "/projects/medique"])] }),
   component: Medique,
 });
 

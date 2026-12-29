@@ -27,7 +27,7 @@ import { PageHero, SectionHeading, Reveal, Eyebrow } from "@/components/site/pri
 import { listJobPostings, type JobPosting, DEFAULT_JOB_POSTINGS } from "@/lib/jobs.functions";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, companyCrumbs } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/careers/")({
@@ -35,6 +35,7 @@ export const Route = createFileRoute("/careers/")({
     pageMeta(
       "Careers at Quietora Labs",
       "Join our independent software studio in India. We build focus, learning, and digital wellbeing products with high autonomy and calm craft.",
+      { data: [companyCrumbs(["Careers", "/careers"])] },
     ),
   component: CareersPage,
 });

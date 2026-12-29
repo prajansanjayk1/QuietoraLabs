@@ -3,11 +3,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, Reveal } from "@/components/site/primitives";
 import { ProductCard } from "@/components/site/ProductCard";
 import { PORTFOLIO, type Category } from "@/lib/portfolio";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, companyCrumbs } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/projects/")({
-  head: () => pageMeta("Projects", "Browse Quietora Labs work by category — productivity, education and healthcare technology — with every project's real status visible."),
+  head: () => pageMeta("Projects", "Browse Quietora Labs work by category — productivity, education and healthcare technology — with every project's real status visible.", { data: [companyCrumbs(["Projects", "/projects"])] }),
   component: Projects,
 });
 

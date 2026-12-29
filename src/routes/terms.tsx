@@ -8,6 +8,7 @@ import {
   CONTACT_PHONE,
   CONTACT_PHONE_TEL,
   WHATSAPP_URL,
+  companyCrumbs,
 } from "@/lib/seo";
 import {
   ShieldCheck,
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/terms")({
     pageMeta(
       "Terms & Conditions",
       "Terms and Conditions governing the use of Quietora Labs website, the Nirata app and its plans, parent mode, waitlists, and career applications.",
+      { data: [companyCrumbs(["Terms and conditions", "/terms"])] },
     ),
   component: TermsPage,
 });

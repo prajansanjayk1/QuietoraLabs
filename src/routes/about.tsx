@@ -2,10 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { PageHero, Reveal, SectionHeading, Eyebrow } from "@/components/site/primitives";
 import { QMark } from "@/components/site/Logo";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, companyCrumbs } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () => pageMeta("About Quietora Labs", "What we believe, why we started, and the principles — clarity, trust and real-world utility — behind every Quietora Labs product."),
+  head: () => pageMeta("About Quietora Labs", "What we believe, why we started, and the principles — clarity, trust and real-world utility — behind every Quietora Labs product.", { data: [companyCrumbs(["About", "/about"])] }),
   component: About,
 });
 
