@@ -86,6 +86,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: ({ matches }) => {
     const site = currentSite();
     const canonical = canonicalUrl(matches.at(-1)?.pathname ?? "/", site);
+    // A missing page gets no canonical address and stays out of search.
+    const missing =
+      matches.at(-1)?.routeId === "__root__" || matches.some((m) => m.status === "notFound");
     return {
       meta: [
         { charSet: "utf-8" },
@@ -97,18 +100,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             "Quietora Labs is an independent software product studio in India building focus, learning and wellbeing technology.",
         },
         { name: "theme-color", content: "#0C2441" },
-        { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+        {
+          name: "robots",
+          content: missing ? "noindex" : "index, follow, max-image-preview:large, max-snippet:-1",
+        },
         { name: "author", content: "Quietora Labs" },
         { property: "og:site_name", content: "Quietora Labs" },
         { property: "og:type", content: "website" },
-        { property: "og:url", content: canonical },
+        ...(missing ? [] : [{ property: "og:url", content: canonical }]),
         { property: "og:locale", content: "en_IN" },
         { name: "twitter:card", content: "summary_large_image" },
         organizationLd,
         websiteLd(canonical.startsWith("https://nirata.") ? "nirata" : "company"),
       ],
       links: [
-        { rel: "canonical", href: canonical },
+        ...(missing ? [] : [{ rel: "canonical", href: canonical }]),
         { rel: "stylesheet", href: appCss },
         { rel: "icon", href: "/favicon.png", type: "image/png" },
         { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
