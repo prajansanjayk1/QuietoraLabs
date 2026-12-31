@@ -6,6 +6,7 @@ export const BUSINESS_NAME = "Quietora Labs";
 /** The name on the Cashfree account. Cashfree looks for it on the homepage and policy pages. */
 export const LEGAL_NAME = "Prajan Sanjay K";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/quietoralabs/";
+export const INSTAGRAM_URL = "https://www.instagram.com/quietoralabs/";
 export const CONTACT_EMAIL = "hello@quietoralabs.in";
 export const SUPPORT_EMAIL = "support@quietoralabs.in";
 export const BILLING_EMAIL = "billing@quietoralabs.in";
@@ -69,6 +70,7 @@ export const organizationLd = ld({
   "@type": "Organization",
   "@id": ORG_ID,
   name: BUSINESS_NAME,
+  alternateName: ["Quietora", "QuietoraLabs"],
   url: `${COMPANY_URL}/`,
   logo: `${COMPANY_URL}/assets/quietora-logo.png`,
   image: COMPANY_CARD.url,
@@ -78,7 +80,7 @@ export const organizationLd = ld({
   telephone: CONTACT_PHONE,
   address: { "@type": "PostalAddress", addressCountry: "IN" },
   areaServed: "IN",
-  sameAs: [LINKEDIN_URL],
+  sameAs: [LINKEDIN_URL, INSTAGRAM_URL],
   contactPoint: [
     {
       "@type": "ContactPoint",
@@ -98,6 +100,11 @@ export const websiteLd = (site: "company" | "nirata") => {
     "@type": "WebSite",
     "@id": `${url}/#website`,
     name: site === "nirata" ? "Nirata" : BUSINESS_NAME,
+    // Second choices for the site name in Google, best first.
+    alternateName:
+      site === "nirata"
+        ? ["Nirata by Quietora Labs", "nirata.quietoralabs.in"]
+        : ["Quietora", "QuietoraLabs", "quietoralabs.in"],
     url: `${url}/`,
     inLanguage: "en-IN",
     publisher: { "@id": ORG_ID },

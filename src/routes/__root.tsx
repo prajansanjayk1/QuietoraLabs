@@ -17,7 +17,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { NirataFooter } from "@/components/nirata/NirataFooter";
 import { QMark } from "@/components/site/Logo";
 import { Button } from "@/components/ui/button";
-import { canonicalUrl, currentSite } from "@/lib/site-host";
+import { COMPANY_URL, NIRATA_URL, canonicalUrl, currentSite } from "@/lib/site-host";
 import { organizationLd, websiteLd } from "@/lib/seo";
 
 function NotFoundComponent() {
@@ -111,14 +111,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { property: "og:locale", content: "en_IN" },
         { name: "twitter:card", content: "summary_large_image" },
         organizationLd,
-        websiteLd(canonical.startsWith("https://nirata.") ? "nirata" : "company"),
+        // Google reads the site name from the home page of each address only.
+        ...(!missing && canonical === `${COMPANY_URL}/` ? [websiteLd("company")] : []),
+        ...(!missing && canonical === `${NIRATA_URL}/` ? [websiteLd("nirata")] : []),
       ],
       links: [
         ...(missing ? [] : [{ rel: "canonical", href: canonical }]),
         { rel: "stylesheet", href: appCss },
-        { rel: "icon", href: "/favicon.png", type: "image/png" },
-        { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-        { rel: "apple-touch-icon", href: "/assets/favicon-192.png" },
+        // Google shows one icon per address, and does not list SVG as a format it takes.
+        ...(canonical.startsWith(NIRATA_URL)
+          ? [
+              { rel: "icon", href: "/nirata-icon.png", type: "image/png", sizes: "192x192" },
+              { rel: "apple-touch-icon", href: "/nirata-touch-icon.png" },
+            ]
+          : [
+              { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "192x192" },
+              { rel: "apple-touch-icon", href: "/touch-icon.png" },
+            ]),
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
         {
