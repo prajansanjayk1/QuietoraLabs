@@ -26,6 +26,7 @@ const NIRATA_NAV = [
   { to: "/products/nirata", label: "How it works" },
   { to: "/", hash: "parents", label: "Parents" },
   { to: "/products/nirata", hash: "pricing", label: "Pricing" },
+  { to: "/guides", label: "Guides" },
   { to: "/download", label: "Download" },
   { to: "/contact", label: "Contact" },
 ] as const;

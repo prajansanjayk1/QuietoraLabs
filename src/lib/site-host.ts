@@ -20,6 +20,6 @@ export const NIRATA_PATHS = ["/products/nirata", "/download", "/waitlist"];
 export function canonicalUrl(pathname: string, site: Site) {
   const path = pathname.replace(/\/+$/, "");
   if (path === "/nirata" || (path === "" && site === "nirata")) return `${NIRATA_URL}/`;
-  if (NIRATA_PATHS.includes(path)) return `${NIRATA_URL}${path}`;
+  if (NIRATA_PATHS.includes(path) || /^\/guides(\/|$)/.test(path)) return `${NIRATA_URL}${path}`;
   return `${COMPANY_URL}${path || "/"}`;
 }

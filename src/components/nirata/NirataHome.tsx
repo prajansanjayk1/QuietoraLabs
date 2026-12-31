@@ -14,8 +14,8 @@ import { WorldsExplorer } from "@/components/nirata/world/WorldsExplorer";
 import { AppWindow } from "@/components/site/AppImage";
 
 export const nirataMeta = [
-  "Nirata: focus app and website blocker for students",
-  "Nirata blocks distracting websites and apps while you study on a Windows laptop. Parent mode lets a parent set limits from their phone. From ₹299 a year, made in India.",
+  "Nirata: website and app blocker for students on Windows",
+  "Block distracting websites and apps while you study on a Windows laptop. Parents can set limits from their phone. From ₹299 a year, made in India.",
 ] as const;
 
 const after = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;

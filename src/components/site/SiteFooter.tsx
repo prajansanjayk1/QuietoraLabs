@@ -10,6 +10,7 @@ const cols = [
     links: [
       { to: "/products", label: "Overview" },
       { href: NIRATA_URL, label: "Nirata" },
+      { href: `${NIRATA_URL}/guides`, label: "Blocking guides" },
       { to: "/waitlist", label: "Nirata waiting list" },
       { to: "/products/quietora-campus", label: "Quietora Campus" },
     ],

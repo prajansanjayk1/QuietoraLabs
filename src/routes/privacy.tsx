@@ -23,7 +23,7 @@ export const Route = createFileRoute("/privacy")({
   head: () =>
     pageMeta(
       "Privacy Policy",
-      "Official Privacy Policy of Quietora Labs. How we collect, safeguard, and process data from the website, the Nirata app, parent mode, payments, waitlists, and job applications.",
+      "How Quietora Labs collects, uses and protects data from this website, the Nirata app, parent mode, payments, the waiting list and job applications.",
       { data: [companyCrumbs(["Privacy policy", "/privacy"])] },
     ),
   component: PrivacyPage,

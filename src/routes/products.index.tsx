@@ -6,7 +6,7 @@ import { PORTFOLIO } from "@/lib/portfolio";
 import { pageMeta, companyCrumbs } from "@/lib/seo";
 
 export const Route = createFileRoute("/products/")({
-  head: () => pageMeta("Products", "Quietora Labs products and offerings with their real statuses: Nirata (in development), Quietora Campus (proposed) and Medique (concept).", { data: [companyCrumbs(["Products", "/products"])] }),
+  head: () => pageMeta("Products: Nirata and Quietora Campus", "Quietora Labs products and offerings with their real statuses: Nirata (in development), Quietora Campus (proposed) and Medique (concept).", { data: [companyCrumbs(["Products", "/products"])] }),
   component: Products,
 });
 

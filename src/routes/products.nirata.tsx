@@ -13,7 +13,7 @@ export const Route = createFileRoute("/products/nirata")({
   head: () =>
     pageMeta(
       "How Nirata works: features, parent mode and pricing",
-      "A tour of Nirata for Windows: focus sessions, blocking websites, apps and parts of sites, Strict, tamper protection, parent mode, schedules, worlds, privacy and the two plans.",
+      "See how Nirata blocks websites, apps and parts of sites on Windows: study sessions, Strict, schedules, parent mode, privacy and the two yearly plans.",
       {
         brand: "nirata",
         data: [nirataAppLd, faqLd(faqs), nirataCrumbs(["How it works", "/products/nirata"])],

@@ -8,7 +8,7 @@ import { PARTNER_TYPES } from "@/lib/lead-schema";
 import { pageMeta, faqLd, companyCrumbs } from "@/lib/seo";
 
 export const Route = createFileRoute("/products/quietora-campus")({
-  head: () => pageMeta("Quietora Campus: focus support for institutions", "A proposed, privacy-first partnership offering for colleges, coding bootcamps and coaching centres. Opt-in, aggregated insight — not surveillance. Register pilot interest.", { data: [faqLd(faqs), companyCrumbs(["Products", "/products"], ["Quietora Campus", "/products/quietora-campus"])] }),
+  head: () => pageMeta("Quietora Campus: focus support for institutions", "A proposed focus programme for colleges, bootcamps and coaching centres. Opt-in and aggregated, never surveillance. Register your interest in a pilot.", { data: [faqLd(faqs), companyCrumbs(["Products", "/products"], ["Quietora Campus", "/products/quietora-campus"])] }),
   component: Campus,
 });
 

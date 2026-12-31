@@ -23,6 +23,8 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WaitlistRouteImport } from './routes/waitlist'
 import { Route as CareersIndexRouteImport } from './routes/careers.index'
 import { Route as CareersApplyRouteImport } from './routes/careers.apply'
+import { Route as GuidesIndexRouteImport } from './routes/guides.index'
+import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsNirataRouteImport } from './routes/products.nirata'
 import { Route as ProductsQuietoraCampusRouteImport } from './routes/products.quietora-campus'
@@ -100,6 +102,16 @@ const CareersApplyRoute = CareersApplyRouteImport.update({
   path: '/apply',
   getParentRoute: () => CareersRoute,
 } as any)
+const GuidesIndexRoute = GuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesSlugRoute = GuidesSlugRouteImport.update({
+  id: '/guides/$slug',
+  path: '/guides/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsIndexRoute = ProductsIndexRouteImport.update({
   id: '/products/',
   path: '/products/',
@@ -145,11 +157,13 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/waitlist': typeof WaitlistRoute
   '/careers/apply': typeof CareersApplyRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/products/nirata': typeof ProductsNirataRoute
   '/products/quietora-campus': typeof ProductsQuietoraCampusRoute
   '/products/quietora-focus': typeof ProductsQuietoraFocusRoute
   '/projects/medique': typeof ProjectsMediqueRoute
   '/careers/': typeof CareersIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/products/': typeof ProductsIndexRoute
   '/projects/': typeof ProjectsIndexRoute
 }
@@ -166,11 +180,13 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/waitlist': typeof WaitlistRoute
   '/careers/apply': typeof CareersApplyRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/products/nirata': typeof ProductsNirataRoute
   '/products/quietora-campus': typeof ProductsQuietoraCampusRoute
   '/products/quietora-focus': typeof ProductsQuietoraFocusRoute
   '/projects/medique': typeof ProjectsMediqueRoute
   '/careers': typeof CareersIndexRoute
+  '/guides': typeof GuidesIndexRoute
   '/products': typeof ProductsIndexRoute
   '/projects': typeof ProjectsIndexRoute
 }
@@ -189,11 +205,13 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/waitlist': typeof WaitlistRoute
   '/careers/apply': typeof CareersApplyRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/products/nirata': typeof ProductsNirataRoute
   '/products/quietora-campus': typeof ProductsQuietoraCampusRoute
   '/products/quietora-focus': typeof ProductsQuietoraFocusRoute
   '/projects/medique': typeof ProjectsMediqueRoute
   '/careers/': typeof CareersIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/products/': typeof ProductsIndexRoute
   '/projects/': typeof ProjectsIndexRoute
 }
@@ -213,11 +231,13 @@ export interface FileRouteTypes {
     | '/terms'
     | '/waitlist'
     | '/careers/apply'
+    | '/guides/$slug'
     | '/products/nirata'
     | '/products/quietora-campus'
     | '/products/quietora-focus'
     | '/projects/medique'
     | '/careers/'
+    | '/guides/'
     | '/products/'
     | '/projects/'
   fileRoutesByTo: FileRoutesByTo
@@ -234,11 +254,13 @@ export interface FileRouteTypes {
     | '/terms'
     | '/waitlist'
     | '/careers/apply'
+    | '/guides/$slug'
     | '/products/nirata'
     | '/products/quietora-campus'
     | '/products/quietora-focus'
     | '/projects/medique'
     | '/careers'
+    | '/guides'
     | '/products'
     | '/projects'
   id:
@@ -256,11 +278,13 @@ export interface FileRouteTypes {
     | '/terms'
     | '/waitlist'
     | '/careers/apply'
+    | '/guides/$slug'
     | '/products/nirata'
     | '/products/quietora-campus'
     | '/products/quietora-focus'
     | '/projects/medique'
     | '/careers/'
+    | '/guides/'
     | '/products/'
     | '/projects/'
   fileRoutesById: FileRoutesById
@@ -278,10 +302,12 @@ export interface RootRouteChildren {
   RefundsRoute: typeof RefundsRoute
   TermsRoute: typeof TermsRoute
   WaitlistRoute: typeof WaitlistRoute
+  GuidesSlugRoute: typeof GuidesSlugRoute
   ProductsNirataRoute: typeof ProductsNirataRoute
   ProductsQuietoraCampusRoute: typeof ProductsQuietoraCampusRoute
   ProductsQuietoraFocusRoute: typeof ProductsQuietoraFocusRoute
   ProjectsMediqueRoute: typeof ProjectsMediqueRoute
+  GuidesIndexRoute: typeof GuidesIndexRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
 }
@@ -386,6 +412,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CareersApplyRouteImport
       parentRoute: typeof CareersRoute
     }
+    '/guides/': {
+      id: '/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof GuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/$slug': {
+      id: '/guides/$slug'
+      path: '/guides/$slug'
+      fullPath: '/guides/$slug'
+      preLoaderRoute: typeof GuidesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/': {
       id: '/products/'
       path: '/products'
@@ -457,10 +497,12 @@ const rootRouteChildren: RootRouteChildren = {
   RefundsRoute: RefundsRoute,
   TermsRoute: TermsRoute,
   WaitlistRoute: WaitlistRoute,
+  GuidesSlugRoute: GuidesSlugRoute,
   ProductsNirataRoute: ProductsNirataRoute,
   ProductsQuietoraCampusRoute: ProductsQuietoraCampusRoute,
   ProductsQuietoraFocusRoute: ProductsQuietoraFocusRoute,
   ProjectsMediqueRoute: ProjectsMediqueRoute,
+  GuidesIndexRoute: GuidesIndexRoute,
   ProductsIndexRoute: ProductsIndexRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
 }

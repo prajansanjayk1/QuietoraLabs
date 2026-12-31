@@ -7,7 +7,7 @@ import { pageMeta, companyCrumbs } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/projects/")({
-  head: () => pageMeta("Projects", "Browse Quietora Labs work by category — productivity, education and healthcare technology — with every project's real status visible.", { data: [companyCrumbs(["Projects", "/projects"])] }),
+  head: () => pageMeta("Projects", "Quietora Labs projects in productivity, education and healthcare technology, each with its real status.", { data: [companyCrumbs(["Projects", "/projects"])] }),
   component: Projects,
 });
 

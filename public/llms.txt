@@ -13,6 +13,14 @@ Plans, paid once a year in Indian rupees: Student ₹299 a year; Parent ₹499 a
 - [Download Nirata](https://nirata.quietoralabs.in/download)
 - [Nirata waiting list](https://nirata.quietoralabs.in/waitlist)
 
+## Guides
+
+- [How to block YouTube Shorts on a laptop and keep YouTube](https://nirata.quietoralabs.in/guides/block-youtube-shorts-on-laptop)
+- [How to block websites on Windows 10 and 11](https://nirata.quietoralabs.in/guides/block-websites-on-windows)
+- [How to block apps on a Windows laptop while you study](https://nirata.quietoralabs.in/guides/block-apps-while-studying-windows)
+- [Website and app blockers for Windows, compared](https://nirata.quietoralabs.in/guides/website-blockers-for-windows)
+- [How to limit screen time on your child's Windows laptop](https://nirata.quietoralabs.in/guides/limit-screen-time-child-windows-laptop)
+
 ## Company
 
 - [Quietora Labs home](https://quietoralabs.in/)

@@ -1,4 +1,5 @@
 import { COMPANY_URL, NIRATA_URL } from "@/lib/site-host";
+import type { Guide } from "@/lib/guides";
 import { PLANS, WINDOWS } from "@/lib/nirata-offer";
 
 export const SITE_NAME = "Quietora Labs";
@@ -30,16 +31,16 @@ export const ld = (data: Record<string, unknown>): Meta => ({
 
 /**
  * Title, description, social cards and structured data for one page.
- * `brand: "nirata"` ends the title with Nirata and uses the Nirata card.
+ * `brand: "nirata"` ends the title with Nirata and uses the Nirata card. `bare` leaves the name out.
  */
 export function pageMeta(
   title: string,
   description: string,
-  opts: { brand?: "nirata"; data?: Meta[]; noindex?: boolean } = {},
+  opts: { brand?: "nirata"; bare?: boolean; data?: Meta[]; noindex?: boolean } = {},
 ) {
   const nirata = opts.brand === "nirata";
   const brand = nirata ? "Nirata" : "Quietora Labs";
-  const full = title.includes(brand) ? title : `${title} | ${brand}`;
+  const full = opts.bare || title.includes(brand) ? title : `${title} | ${brand}`;
   const card = nirata ? NIRATA_CARD : COMPANY_CARD;
   return {
     meta: [
@@ -140,6 +141,21 @@ export const nirataAppLd = ld({
     eligibleRegion: { "@type": "Country", name: "IN" },
   })),
 });
+
+/** One guide, as an article written by the company. */
+export const guideLd = (g: Guide) =>
+  ld({
+    "@type": "Article",
+    headline: g.h1,
+    description: g.description,
+    image: NIRATA_CARD.url,
+    datePublished: g.published,
+    dateModified: g.checked,
+    inLanguage: "en-IN",
+    mainEntityOfPage: `${NIRATA_URL}/guides/${g.slug}`,
+    author: { "@type": "Organization", "@id": ORG_ID, name: BUSINESS_NAME, url: `${COMPANY_URL}/` },
+    publisher: { "@id": ORG_ID },
+  });
 
 /** Questions and answers that are shown on the page itself. */
 export const faqLd = (items: { q: string; a: string }[]) =>

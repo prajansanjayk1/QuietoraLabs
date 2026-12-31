@@ -5,7 +5,7 @@ import { PageHero, Reveal, SectionHeading, StatusBadge, HonestNote } from "@/com
 import { pageMeta, companyCrumbs } from "@/lib/seo";
 
 export const Route = createFileRoute("/projects/medique")({
-  head: () => pageMeta("Medique — healthcare technology concept", "Medique is an early-stage, concept-only Quietora Labs exploration in healthcare technology. Scope is being defined; no clinical claims. Open to collaboration.", { data: [companyCrumbs(["Projects", "/projects"], ["Medique", "/projects/medique"])] }),
+  head: () => pageMeta("Medique: a healthcare technology concept", "Medique is an early-stage, concept-only Quietora Labs exploration in healthcare technology. Scope is being defined; no clinical claims. Open to collaboration.", { data: [companyCrumbs(["Projects", "/projects"], ["Medique", "/projects/medique"])] }),
   component: Medique,
 });
 

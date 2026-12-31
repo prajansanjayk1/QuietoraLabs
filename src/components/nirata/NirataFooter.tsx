@@ -14,6 +14,7 @@ import { NirataWord } from "./NirataMark";
 
 const LINKS = [
   { to: "/products/nirata", label: "How it works" },
+  { to: "/guides", label: "Guides" },
   { to: "/download", label: "Download" },
   { to: "/waitlist", label: "Waiting list" },
   { to: "/contact", label: "Contact" },
