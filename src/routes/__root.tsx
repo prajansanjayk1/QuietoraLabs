@@ -100,6 +100,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             "Quietora Labs is an independent software product studio in India building focus, learning and wellbeing technology.",
         },
         { name: "theme-color", content: "#0C2441" },
+        // The name under the icon when the site is added to a home screen.
+        {
+          name: "apple-mobile-web-app-title",
+          content: canonical.startsWith(NIRATA_URL) ? "Nirata" : "Quietora Labs",
+        },
         {
           name: "robots",
           content: missing ? "noindex" : "index, follow, max-image-preview:large, max-snippet:-1",
@@ -123,10 +128,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           ? [
               { rel: "icon", href: "/nirata-icon.png", type: "image/png", sizes: "192x192" },
               { rel: "apple-touch-icon", href: "/nirata-touch-icon.png" },
+              { rel: "manifest", href: "/nirata.webmanifest" },
             ]
           : [
               { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "192x192" },
               { rel: "apple-touch-icon", href: "/touch-icon.png" },
+              { rel: "manifest", href: "/site.webmanifest" },
             ]),
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
