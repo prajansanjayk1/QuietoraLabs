@@ -8,17 +8,20 @@ export function Reveal({
   className,
   delay = 0,
   as: Tag = "div",
+  now,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
   as?: "div" | "section" | "li" | "article";
+  /** For what is on screen first: it appears without waiting for scripts. */
+  now?: boolean;
 }) {
   const ref = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || now) return;
     if (typeof IntersectionObserver === "undefined") return setVisible(true);
     const io = new IntersectionObserver(
       ([e]) => {
@@ -31,13 +34,13 @@ export function Reveal({
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [now]);
   return (
     <Tag
       ref={ref as never}
       data-visible={visible}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={cn("reveal", className)}
+      style={now ? { animationDelay: `${delay}ms` } : { transitionDelay: `${delay}ms` }}
+      className={cn(now ? "reveal-now" : "reveal", className)}
     >
       {children}
     </Tag>

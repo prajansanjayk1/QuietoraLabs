@@ -28,8 +28,8 @@ export function CompanyHome() {
         <div className="pointer-events-none absolute inset-0 dot-grid opacity-50 [mask-image:radial-gradient(ellipse_at_70%_30%,black,transparent_70%)]" />
         <div className="container-q relative grid items-center gap-12 pb-16 pt-12 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:pb-24">
           <div>
-            <Reveal><Eyebrow>Independent software studio · India</Eyebrow></Reveal>
-            <Reveal delay={80}>
+            <Reveal now><Eyebrow>Independent software studio · India</Eyebrow></Reveal>
+            <Reveal now delay={80}>
               <h1 className="mt-5 text-[2.7rem] font-semibold leading-[1.02] text-navy sm:text-6xl lg:text-[4.4rem]">
                 Technology that makes room for{" "}
                 <span className="relative whitespace-nowrap">
@@ -40,13 +40,13 @@ export function CompanyHome() {
                 </span>
               </h1>
             </Reveal>
-            <Reveal delay={160}>
+            <Reveal now delay={160}>
               <p className="mt-7 max-w-lg text-lg leading-relaxed text-muted-foreground">
                 Quietora Labs builds calm, honest software for focus, learning and digital wellbeing — starting with
                 Nirata, a Windows-first app for people who want their attention back.
               </p>
             </Reveal>
-            <Reveal delay={240} className="mt-9 flex flex-wrap items-center gap-3">
+            <Reveal now delay={240} className="mt-9 flex flex-wrap items-center gap-3">
               <Button asChild size="lg"><a href={NIRATA_URL}>Discover Nirata <ArrowRight /></a></Button>
               <Button asChild size="lg" variant="outline" className="rounded-full"><Link to="/partners">Partner with us</Link></Button>
               <Link to="/products/nirata" hash="pricing" className="px-2 text-sm font-medium text-ocean underline-offset-4 hover:underline">
@@ -54,7 +54,7 @@ export function CompanyHome() {
               </Link>
             </Reveal>
           </div>
-          <Reveal delay={200}><HeroVisual /></Reveal>
+          <Reveal now delay={200}><HeroVisual /></Reveal>
         </div>
         {/* Insight strip */}
         <div className="relative border-y border-border bg-card/70 backdrop-blur">
