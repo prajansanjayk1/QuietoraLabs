@@ -20,6 +20,8 @@ Plans, paid once a year in Indian rupees: Student ₹299 a year; Parent ₹499 a
 - [How to block apps on a Windows laptop while you study](https://nirata.quietoralabs.in/guides/block-apps-while-studying-windows)
 - [Website and app blockers for Windows, compared](https://nirata.quietoralabs.in/guides/website-blockers-for-windows)
 - [How to limit screen time on your child's Windows laptop](https://nirata.quietoralabs.in/guides/limit-screen-time-child-windows-laptop)
+- [How to block Instagram on a laptop, or only the feed](https://nirata.quietoralabs.in/guides/block-instagram-on-laptop)
+- [How to set up a Windows laptop for exam study](https://nirata.quietoralabs.in/guides/set-up-laptop-for-exam-study)
 
 ## Company
 

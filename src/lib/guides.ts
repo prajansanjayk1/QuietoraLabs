@@ -543,6 +543,196 @@ export const GUIDES: Guide[] = [
       },
     ],
   },
+  {
+    slug: "block-instagram-on-laptop",
+    title: "How to block Instagram on a laptop, or only the feed",
+    description:
+      "Block Instagram on a Windows laptop in the browser and as an app, or keep your messages and hide only the feed and Reels. Free steps first.",
+    h1: "How to block Instagram on a laptop, or only the feed",
+    lead: "Decide first whether you need your messages. If you don't, block instagram.com for the whole laptop with the hosts file and remove the app. If you do, leave the site open and hide the feed and Reels with a browser extension.",
+    published: "2026-12-31",
+    checked: "2026-12-31",
+    sections: [
+      {
+        id: "whole",
+        t: "Block all of Instagram",
+        body: [
+          {
+            steps: [
+              "Open Start, type notepad, and choose Run as administrator.",
+              "Choose File, Open, and go to C:\\Windows\\System32\\drivers\\etc.",
+              "Change the file type to All files and open the file named hosts.",
+              "Add the two lines below at the end, and save.",
+              "Close every browser window and open it again.",
+            ],
+          },
+          { code: "0.0.0.0 instagram.com\n0.0.0.0 www.instagram.com" },
+          {
+            p: "If it still opens, your browser may be using secure DNS, which can skip this file. A rule in Chrome or Edge gets around that. The steps are in our guide to blocking websites on Windows.",
+          },
+          { p: "To undo it, delete the two lines and save." },
+        ],
+      },
+      {
+        id: "app",
+        t: "Don't forget the app",
+        body: [
+          {
+            p: "If you installed Instagram from the Microsoft Store or as an app from your browser, remove it as well: Settings, Apps, Installed apps, Instagram, Uninstall. Otherwise the shortest way back to the feed is still on your taskbar.",
+          },
+        ],
+      },
+      {
+        id: "feed",
+        t: "Keep messages, hide the feed",
+        body: [
+          {
+            p: "The hosts file can't do this, because it only knows whole sites. An extension can, because it changes the page after it loads. Look in your browser's own extension store for one that hides the Instagram feed and Reels.",
+          },
+          {
+            list: [
+              "Choose one that asks for access to instagram.com only.",
+              "Check that it was updated in the last few months.",
+              "Bookmark instagram.com/direct/inbox and open that instead of the home page.",
+            ],
+          },
+          {
+            p: "With the bookmark, you open your messages without passing the feed on the way.",
+          },
+        ],
+      },
+      {
+        id: "phone",
+        t: "Your phone is still there",
+        body: [
+          {
+            p: "A block on the laptop does nothing for the phone beside it. Put the phone in another room while you study, or set a daily limit on it: Digital Wellbeing on Android, Screen Time on an iPhone.",
+          },
+        ],
+      },
+      {
+        id: "nirata",
+        t: "How Nirata does it",
+        body: [
+          {
+            p: "In Nirata you choose between closing Instagram completely and hiding only its feed. It can happen during study sessions, at certain hours, or after a daily limit, and it goes away by itself afterwards.",
+          },
+          {
+            image: "blockpage",
+            alt: "The page Nirata shows for a blocked site, with the goal of the session and the time left",
+          },
+          { p: `Hiding part of a site needs our browser extension. ${NOT_YET}` },
+        ],
+      },
+    ],
+    sources: [
+      {
+        label: "How-To Geek: editing the hosts file",
+        url: "https://www.howtogeek.com/784196/how-to-edit-the-hosts-file-on-windows-10-or-11/",
+      },
+    ],
+  },
+  {
+    slug: "set-up-laptop-for-exam-study",
+    title: "How to set up a Windows laptop for exam study",
+    description:
+      "Preparing for JEE, NEET, boards or semester exams on a laptop? Set up Windows in half an hour so lectures stay open and everything else stays shut.",
+    h1: "How to set up a Windows laptop for exam study",
+    lead: "Make a second Windows account that has only your study things in it. Then silence notifications, block the sites that pull you away, and plan sessions you can keep. It takes about half an hour, once.",
+    published: "2026-12-31",
+    checked: "2026-12-31",
+    sections: [
+      {
+        id: "account",
+        t: "Make an account only for studying",
+        body: [
+          {
+            steps: [
+              "Open Settings, Accounts, Other user, and choose Add account.",
+              "Sign in to it. Its desktop and browser start empty, with none of your logins.",
+              "Sign in only to what you need: your coaching or college site, email and notes.",
+              "Pin those to the taskbar. Leave games, social sites and chat signed out.",
+            ],
+          },
+          {
+            p: "This costs nothing. Saved passwords and open tabs keep a distraction one click away, and here you have neither.",
+          },
+        ],
+      },
+      {
+        id: "quiet",
+        t: "Silence it",
+        body: [
+          {
+            steps: [
+              "Press Windows and N together, choose a length, and select Focus. Notifications stop until it ends.",
+              "In Settings, Apps, Startup, switch off everything that opens by itself.",
+              "In your browser's settings, turn off notifications from websites.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "youtube",
+        t: "Keep the lectures, lose the rest",
+        body: [
+          {
+            p: "If your lectures are on YouTube, you can't block all of it. Make playlists of the lectures you need while you are fresh, and open the playlist, never the home page. Then hide Shorts and suggestions with an extension. Our guide to blocking Shorts explains how to choose one.",
+          },
+          {
+            p: "If your lectures can be downloaded in your course's own app, do that and switch off the Wi-Fi for the session. Nothing blocks better.",
+          },
+        ],
+      },
+      {
+        id: "sessions",
+        t: "Plan sessions you can keep",
+        body: [
+          {
+            list: [
+              "Start with 25 or 50 minutes and a real break away from the screen. Make them longer only when they feel easy.",
+              "Write one line before you begin: the chapter, or the number of problems. A vague plan is easy to leave.",
+              "Do past papers at the hour of the real exam, with everything closed.",
+              "Count sessions finished, not hours sat at the desk.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "parents",
+        t: "If you're a parent setting this up",
+        body: [
+          {
+            p: "Do it together, and let your child choose what gets blocked. For younger children, Microsoft Family Safety is free and sets daily limits. We wrote a separate guide with the steps.",
+          },
+        ],
+      },
+      {
+        id: "nirata",
+        t: "What Nirata adds",
+        body: [
+          {
+            p: "Nirata has an Exam profile. You write what you'll work on, choose how long, and hold the button. The sites and apps on your list close until the session ends, and with Strict on you can't take a block away in the middle. Sessions can also start by themselves on the days and hours you choose.",
+          },
+          {
+            image: "exam",
+            alt: "The focus page in Nirata with the Exam profile, a goal typed in and Strict on",
+          },
+          { p: NOT_YET },
+        ],
+      },
+    ],
+    sources: [
+      {
+        label: "Microsoft: Focus in Windows",
+        url: "https://support.microsoft.com/windows/how-to-use-focus-in-windows-11-cbcc9ddb-8164-43fa-8919-b9a2af072382",
+      },
+      {
+        label: "Microsoft: user accounts in Windows",
+        url: "https://support.microsoft.com/en-us/windows/security/identity-signin/manage-user-accounts-in-windows",
+      },
+    ],
+  },
 ];
 
 export const guideBySlug = (slug: string) => GUIDES.find((g) => g.slug === slug);
