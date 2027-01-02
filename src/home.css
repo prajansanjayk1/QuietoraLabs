@@ -50,6 +50,7 @@ html[data-site="nirata"] { --edge: clamp(1.25rem, 4.2vw, 5rem); }
 .nx-scene { opacity: 0; }
 .is-drawn .nx-scene { opacity: 1; }
 .nx-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(240 238 246 / 0.42), rgb(240 238 246 / 0) 46%); }
+.nx-haze { position: absolute; inset: 0; visibility: hidden; background: #fbeff0; }
 
 .nx-balloon { position: absolute; left: 56vw; top: 11vh; height: 76vh; aspect-ratio: 691 / 960; will-change: transform; }
 .nx-sway { position: absolute; inset: 0; transform-origin: 50% 20%; animation: nx-sway 9s ease-in-out infinite alternate; }

@@ -158,6 +158,8 @@ export function Climb() {
 
     const parts = {
       balloon: $(".nx-balloon"),
+      shade: $(".nx-shade"),
+      haze: $(".nx-haze"),
       hero: $(".nx-hero"),
       one: $(".nx-line-1"),
       two: $(".nx-line-2"),
@@ -198,6 +200,9 @@ export function Climb() {
 
       // The balloon: beside the words, then up through the cloud, then off to a corner.
       const inCloud = ramp(0.29, 0.35, p) * (1 - ramp(0.395, 0.455, p));
+      put(parts.shade, 1 - ramp(0.24, 0.32, p), "none");
+      // Light comes through the cloud from above.
+      put(parts.haze, inCloud * mix(0.3, 0.62, ramp(0.33, 0.41, p)), "none");
       const away = ramp(0.6, 0.78, p);
       const bx = tall
         ? mix(mix(0, -0.02, ramp(0, 0.3, p)), 0.3, away)
@@ -317,6 +322,7 @@ export function Climb() {
         </picture>
         <canvas className="nx-scene" aria-hidden />
         <div className="nx-shade" aria-hidden />
+        <div className="nx-haze" aria-hidden />
 
         <p className="nx-quiet">Quiet.</p>
 
