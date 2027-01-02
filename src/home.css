@@ -257,18 +257,17 @@ html[data-site="nirata"] body { background: linear-gradient(var(--background) ca
 
 /* Taller than wide: the words under the balloon. */
 @media (max-aspect-ratio: 4/5) {
-  .nx-climb { height: 620vh; }
+  .nx-climb { height: 540vh; }
   .nx-shade { background: linear-gradient(0deg, rgb(238 245 249 / 0.72), rgb(238 245 249 / 0) 55%); }
   .nx-balloon { left: 50%; top: 8.5vh; height: 46vh; margin-left: calc(46vh * 0.36 * -1); }
   .nx-hero { left: 1.25rem; right: 1.25rem; width: auto; top: auto; margin: 0; bottom: calc(3.5vh + 100lvh - 100svh); }
   .nx-hero h1 { font-size: clamp(3.1rem, 15.5vw, 7rem); }
   .nx-hero p { margin: 0.9rem 0 1.2rem; max-width: 34rem; font-size: 1.08rem; }
-  .nx-noise:nth-child(1) { left: 3% !important; top: 12% !important; }
-  .nx-noise:nth-child(2) { left: 36% !important; top: 49% !important; }
-  .nx-noise:nth-child(3) { left: 2% !important; top: 42% !important; }
-  .nx-noise:nth-child(4) { left: 47% !important; top: 20% !important; }
-  .nx-noise:nth-child(6) { left: 52% !important; top: 35% !important; }
-  .nx-noise:nth-child(5), .nx-noise:nth-child(7) { display: none; }
+  .nx-noise:nth-child(1) { left: 3% !important; top: 11svh !important; }
+  .nx-noise:nth-child(3) { left: 2% !important; top: 37svh !important; }
+  .nx-noise:nth-child(4) { left: 46% !important; top: 18svh !important; }
+  .nx-noise:nth-child(6) { left: 47% !important; top: 30svh !important; }
+  .nx-noise:nth-child(2), .nx-noise:nth-child(5), .nx-noise:nth-child(7) { display: none; }
   .nx-bob { font-size: 0.78rem !important; }
   .nx-pass { font-size: 0.85rem !important; max-width: 90vw; }
   .nx-pass:nth-child(odd) { left: 8% !important; }
@@ -276,8 +275,10 @@ html[data-site="nirata"] body { background: linear-gradient(var(--background) ca
   .nx-line { left: 1.25rem; right: 1.25rem; width: auto; top: 58%; font-size: clamp(3rem, 14vw, 6rem); }
   .nx-line-2 { top: 36%; }
   .nx-quiet { font-size: 31vw; }
-  .nx-app { top: 32%; width: 94vw; margin-left: -47vw; }
-  .nx-say { bottom: auto; top: 62%; }
+  /* The part of the app that matters, with the words under it. Both measured from the middle. */
+  .nx-app { --w: min(86vw, 50svh); top: calc(44svh - var(--w) * 0.53); width: var(--w); margin-left: calc(var(--w) / -2); }
+  .nx-app img { border-radius: 18px; }
+  .nx-say { bottom: auto; top: calc(44svh + min(86vw, 50svh) * 0.53 + 1.6rem); font-size: 1.15rem; }
   .nx-night-balloon { right: -4vw; top: 7%; height: 40%; }
   .nx-night-text { justify-content: flex-end; padding-bottom: 15vh; }
   .nx-night.is-short .nx-night-text { padding-bottom: 4rem; }
@@ -303,12 +304,30 @@ html[data-site="nirata"] body { background: linear-gradient(var(--background) ca
   .nx-half li button { padding: 0.5rem 0; min-height: 2.9rem; font-size: 0.9rem; }
   .nx-half li b { font-size: 1.1rem; }
   .nx-half .nx-small { font-size: 0.85rem; }
-  .nx-tube { height: 42vh; }
+  .nx-tube { height: auto; max-height: 44svh; }
   .nx-row { height: 68svh; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0.5rem; padding: 0 1.25rem; scrollbar-width: none; }
   .nx-place, .nx-place.is-open { flex: 0 0 84vw; scroll-snap-align: center; border-radius: 12px; }
   .nx-worlds { padding-bottom: 5rem; }
   .nx-place img, .nx-place video { left: 0; width: 100%; transform: none; }
   .nx-place-name { left: 1.4rem; right: 1rem; bottom: 1.3rem; white-space: normal; opacity: 1; font-size: 1.05rem; }
+}
+
+/* Phones: fewer moving layers, lighter shadows, and edges that are easy to hit. */
+@media (max-width: 699px) {
+  .nx h2 { font-size: clamp(2.5rem, 11.5vw, 3.4rem); }
+  .nx-hold, .nx-slip, .nx-week, .nx-price { padding-top: 5rem; }
+  .nx-hold { padding-bottom: 4.5rem; }
+  .nx-hold-foot { margin-top: 1.25rem; flex-direction: column; gap: 0.25rem; }
+  .nx-hold-foot p { text-align: center; }
+  .nx-holdbtn { width: 100%; }
+  .nx-actions { gap: 0.25rem 1.5rem; }
+  .nx-actions .nx-btn { flex: 1 1 100%; justify-content: center; }
+  .nx-notice { box-shadow: 0 0.5em 1em -0.3em rgb(12 35 63 / 0.4); }
+  .nx-win { will-change: auto; box-shadow: 0 0 0 1px rgb(12 35 63 / 0.14), 0 0.5rem 1rem -0.4rem rgb(12 35 63 / 0.5); }
+  .nx-shot { border-radius: 16px; box-shadow: 0 0 0 1px rgb(12 35 63 / 0.1), 0 1.2rem 2rem -1.2rem rgb(12 35 63 / 0.5); }
+  .nx-shot, .nx-desk { animation: none; }
+  .nx-row { height: min(68svh, 125vw); }
+  .nx-price h2 span { font-size: 31vw; }
 }
 
 /* A phone on its side. */

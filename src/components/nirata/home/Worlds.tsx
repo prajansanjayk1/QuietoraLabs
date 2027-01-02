@@ -15,6 +15,8 @@ const PLACES: { id: WorldId; film: string; x: string }[] = [
   { id: "flow", film: "flow", x: "50%" },
 ];
 
+const isPhone = () => innerWidth < 900;
+
 /** Eight places side by side. The one you stand in front of opens and starts to move. */
 export function Worlds() {
   const [at, setAt] = useState(0);
@@ -53,6 +55,22 @@ export function Worlds() {
     setAt(i);
     if (sound) player.current?.play(PLACES[i]!.id);
   };
+  // On a phone the row is swiped, and the place in the middle is the open one.
+  const swiped = useRef(0);
+  const swipe = () => {
+    clearTimeout(swiped.current);
+    swiped.current = window.setTimeout(() => {
+      const el = row.current;
+      if (!el || !isPhone()) return;
+      const r = el.getBoundingClientRect();
+      const gaps = [...el.children].map((c) => {
+        const k = c.getBoundingClientRect();
+        return Math.abs(k.left + k.width / 2 - r.left - r.width / 2);
+      });
+      const i = gaps.indexOf(Math.min(...gaps));
+      if (i !== at) go(i);
+    }, 90);
+  };
   const toggle = async () => {
     if (sound) {
       player.current?.stop();
@@ -78,7 +96,7 @@ export function Worlds() {
           </button>
         </div>
       </div>
-      <div ref={row} className="nx-row">
+      <div ref={row} className="nx-row" onScroll={swipe}>
         {PLACES.map((p, i) => (
           <button
             key={p.id}
@@ -99,7 +117,7 @@ export function Worlds() {
               loading="lazy"
               style={{ objectPosition: `${p.x} 50%` }}
             />
-            {(i === at || Math.abs(i - at) === 1) && seen && (
+            {seen && (i === at || (Math.abs(i - at) === 1 && !isPhone())) && (
               <video
                 data-i={i}
                 src={`/assets/home/world/${p.film}.mp4`}

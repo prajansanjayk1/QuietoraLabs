@@ -2,18 +2,29 @@ import { Link } from "@tanstack/react-router";
 import { BuyPlaceholder } from "../BuyPlaceholder";
 import { PLANS, WINDOWS } from "@/lib/nirata-offer";
 
-const Shot = ({ name, alt, w, h }: { name: string; alt: string; w: number; h: number }) => (
-  <img
-    className="nx-shot"
-    src={`/assets/home/app/${name}.webp`}
-    srcSet={`/assets/home/app/${name}-s.webp 900w, /assets/home/app/${name}.webp 2000w`}
-    sizes="(min-width: 1024px) 62vw, 94vw"
-    width={w}
-    height={h}
-    alt={alt}
-    loading="lazy"
-    decoding="async"
-  />
+type ShotProps = { name: string; alt: string; w: number; h: number; phone: [number, number] };
+
+/** A screen of the app. Phones get the part that matters, large enough to read. */
+const Shot = ({ name, alt, w, h, phone }: ShotProps) => (
+  <picture>
+    <source
+      media="(max-width: 699px)"
+      srcSet={`/assets/home/app/${name}-p.webp`}
+      width={phone[0]}
+      height={phone[1]}
+    />
+    <img
+      className="nx-shot"
+      src={`/assets/home/app/${name}.webp`}
+      srcSet={`/assets/home/app/${name}-s.webp 900w, /assets/home/app/${name}.webp 2000w`}
+      sizes="(min-width: 1024px) 62vw, 94vw"
+      width={w}
+      height={h}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+    />
+  </picture>
 );
 
 export function WhenYouSlip() {
@@ -26,6 +37,7 @@ export function WhenYouSlip() {
             name="blocked"
             w={2000}
             h={1125}
+            phone={[1260, 1000]}
             alt="The page Nirata shows in place of instagram.com: it is blocked, what you are working on, and the time left"
           />
           <div>
@@ -88,6 +100,7 @@ export function YourWeek() {
           name="history"
           w={2000}
           h={1237}
+          phone={[810, 960]}
           alt="The History page in Nirata with screen time and focused time, filled with made-up use"
         />
         <dl className="nx-kept">

@@ -140,19 +140,21 @@ export function Climb() {
     const scene = $<HTMLCanvasElement>(".nx-scene");
     const ball = $<HTMLCanvasElement>(".nx-balloon canvas");
     const count = tall ? 90 : 150;
+    const turns = tall ? 36 : 72;
     const film = createFilm(scene, {
       count,
       url: (i) => `${DIR}/${tall ? "t" : "w"}/${pad(i, 3)}.webp`,
-      keep: tall ? 14 : 20,
-      maxWidth: tall ? 1080 : 1920,
+      keep: tall ? 10 : 20,
+      // No sharper than the pictures are. The phone's graphics chip does the stretching for free.
+      maxWidth: tall ? 720 : 1920,
       onFirst: () => el.classList.add("is-drawn"),
     });
     const balloon = createFilm(ball, {
-      count: 72,
-      url: (i) => `${DIR}/b/${pad(i, 2)}.webp`,
-      keep: 16,
+      count: turns,
+      url: (i) => `${DIR}/${tall ? "c" : "b"}/${pad(i, 2)}.webp`,
+      keep: tall ? 8 : 16,
       clear: true,
-      maxWidth: 691,
+      maxWidth: tall ? 432 : 691,
       onFirst: () => el.classList.add("has-balloon"),
     });
 
@@ -170,13 +172,20 @@ export function Climb() {
       noise: [...el.querySelectorAll<HTMLElement>(".nx-noise")],
       passing: [...el.querySelectorAll<HTMLElement>(".nx-pass")],
     };
+    // Only what has changed is written, so that a still part costs nothing.
+    const was = new Map<HTMLElement, { o: string; t: string }>();
     const put = (e: HTMLElement, opacity: number, transform: string) => {
-      const o = opacity < 0.004 ? 0 : opacity;
-      e.style.visibility = o ? "visible" : "hidden";
-      if (!o) return;
-      e.style.opacity = o.toFixed(3);
-      e.style.transform = transform;
+      const old = was.get(e);
+      const o = opacity < 0.004 ? "0" : opacity.toFixed(3);
+      if (old?.o !== o) {
+        e.style.visibility = o === "0" ? "hidden" : "visible";
+        e.style.opacity = o;
+      }
+      const t = o === "0" ? (old?.t ?? "") : transform;
+      if (t && old?.t !== t) e.style.transform = t;
+      was.set(e, { o, t });
     };
+    let idle = "";
 
     let top = 0;
     let span = 1;
@@ -196,7 +205,7 @@ export function Climb() {
     const show = (p: number) => {
       // The film is spent on the climb. Above the clouds it slows down for the app.
       film.draw(mix(0, count - 1, p < 0.62 ? (p / 0.62) * 0.66 : mix(0.66, 1, (p - 0.62) / 0.38)));
-      balloon.draw(p * 71);
+      balloon.draw(p * (turns - 1));
 
       // The balloon: beside the words, then up through the cloud, then off to a corner.
       const inCloud = ramp(0.29, 0.35, p) * (1 - ramp(0.395, 0.455, p));
@@ -215,11 +224,10 @@ export function Climb() {
         `translate3d(${(bx * W).toFixed(1)}px,${(by * H).toFixed(1)}px,0) scale(${bs.toFixed(4)})`,
       );
 
-      put(
-        parts.hero,
-        1 - ramp(0.05, 0.12, p),
-        `translate3d(0,${(ramp(0, 0.12, p) * H * 0.34).toFixed(1)}px,0)`,
-      );
+      // On a phone the words leave upwards with the page: below them is where the noise falls.
+      const fade = tall ? ramp(0.02, 0.075, p) : ramp(0.05, 0.12, p);
+      const shift = tall ? p * -1.6 : ramp(0, 0.12, p) * 0.34;
+      put(parts.hero, 1 - fade, `translate3d(0,${(shift * H).toFixed(1)}px,0)`);
       parts.hero.inert = p > 0.1;
       parts.noise.forEach((n, i) => {
         const k = NOISE[i]!;
@@ -261,13 +269,14 @@ export function Climb() {
         ramp(0.63, 0.66, p),
         `perspective(1400px) translate3d(0,${((1 - a) * 0.95 * H).toFixed(1)}px,0) rotateX(${((1 - a) * 26).toFixed(2)}deg) scale(${mix(0.82, 1, a).toFixed(4)})`,
       );
-      put(parts.mist, ramp(0.86, 1, p), "none");
+      put(parts.mist, tall ? ramp(0.74, 0.88, p) : ramp(0.86, 1, p), "none");
       put(
         parts.say,
         ramp(0.8, 0.88, p),
         `translate3d(0,${((1 - ramp(0.8, 0.88, p)) * 30).toFixed(1)}px,0)`,
       );
-      el.style.setProperty("--idle", p < 0.3 ? "running" : "paused");
+      const now = p < 0.3 ? "running" : "paused";
+      if (now !== idle) el.style.setProperty("--idle", (idle = now));
     };
 
     let at = 0;
@@ -386,14 +395,22 @@ export function Climb() {
 
         <div className="nx-mist" aria-hidden />
         <div className="nx-app">
-          <img
-            src="/assets/home/app/session.webp"
-            srcSet="/assets/home/app/session-s.webp 900w, /assets/home/app/session.webp 2000w"
-            sizes="(min-width: 1024px) 72vw, 92vw"
-            width={2000}
-            height={951}
-            alt="A focus session running in Nirata: 49:59 left, the physics worksheet, 8 sites and apps kept out"
-          />
+          <picture>
+            <source
+              media="(max-width: 699px)"
+              srcSet="/assets/home/app/session-p.webp"
+              width={900}
+              height={951}
+            />
+            <img
+              src="/assets/home/app/session.webp"
+              srcSet="/assets/home/app/session-s.webp 900w, /assets/home/app/session.webp 2000w"
+              sizes="(min-width: 1024px) 72vw, 92vw"
+              width={2000}
+              height={951}
+              alt="A focus session running in Nirata: 49:59 left, the physics worksheet, 8 sites and apps kept out"
+            />
+          </picture>
         </div>
         <p className="nx-say">
           This is a session. Say what you&apos;re working on, hold to begin, and everything you
