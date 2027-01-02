@@ -30,7 +30,7 @@ export const Route = createFileRoute("/privacy")({
 });
 
 function PrivacyPage() {
-  const lastUpdated = "December 28, 2026";
+  const lastUpdated = "January 2, 2027";
 
   return (
     <>
@@ -175,6 +175,16 @@ function PrivacyPage() {
                 <strong className="text-navy">Read to block a website:</strong> while your browser
                 is in front, Nirata reads the address bar to see whether the website is on your
                 blocklist. It keeps only the name of the website, never the full address.
+              </li>
+              <li>
+                <strong className="text-navy">The Nirata browser extension:</strong> if you add it,
+                it reads the addresses of the pages you open, to close websites you blocked and to
+                count the time spent on each. On YouTube it also reads the title, channel, category,
+                keywords and description of a video when you allow only study videos. It passes
+                website names and times to the Nirata app on the same computer, and the name of a
+                channel whose video it kept closed, so that you can allow it. It sends nothing to us
+                or to anyone else, and it has no advertising and no tracking. Removing the extension
+                ends this.
               </li>
               <li>
                 <strong className="text-navy">Logos of websites:</strong> for a website you used or
