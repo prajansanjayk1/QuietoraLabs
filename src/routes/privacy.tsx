@@ -57,7 +57,8 @@ function PrivacyPage() {
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
             This Privacy Policy explains how <strong className="text-navy">Quietora Labs</strong>, a
-            business operated by <strong className="text-navy">{LEGAL_NAME}</strong> (&ldquo;Quietora Labs&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;)
+            business operated by <strong className="text-navy">{LEGAL_NAME}</strong>{" "}
+            (&ldquo;Quietora Labs&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;)
             collects, uses, protects, and discloses personal information obtained through our
             website (<span className="font-mono text-xs">quietoralabs.in</span>), early-access
             waitlist forms, institutional partnership inquiries, general contact channels, job
@@ -165,9 +166,33 @@ function PrivacyPage() {
                 clipboard, pictures of your screen, messages, searches, page contents and passwords.
               </li>
               <li>
-                <strong className="text-navy">Sent to us:</strong> your account email address, the
-                times you sign in, the version of the app, your plan, and your settings and
-                blocklists only if you turn sync on.
+                <strong className="text-navy">Sent to us:</strong> your account email address, with
+                Google sign-in also the name and picture Google passes on, the times you sign in,
+                the version of the app, your plan, and your settings and blocklists only if you turn
+                sync on.
+              </li>
+              <li>
+                <strong className="text-navy">Read to block a website:</strong> while your browser
+                is in front, Nirata reads the address bar to see whether the website is on your
+                blocklist. It keeps only the name of the website, never the full address.
+              </li>
+              <li>
+                <strong className="text-navy">Logos of websites:</strong> for a website you used or
+                blocked, Nirata may ask that website for its logo. The website then sees your
+                internet address, as when you open it. You can switch this off under Settings,
+                Privacy.
+              </li>
+              <li>
+                <strong className="text-navy">If your school or college uses Nirata:</strong> it can
+                ask that your class teacher is told when the app stops an adult website. This is off
+                until you agree, and you can stop it at any time. We then receive the day and how
+                many times it happened, never which website. Only you and your class teacher can see
+                it, for 90 days.
+              </li>
+              <li>
+                <strong className="text-navy">Microsoft Store:</strong> if you install Nirata from
+                there, Microsoft handles the download and the updates under its own privacy
+                statement.
               </li>
               <li>
                 <strong className="text-navy">Tamper protection:</strong> the secret for your
