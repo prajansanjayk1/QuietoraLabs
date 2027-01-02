@@ -16,7 +16,9 @@
   unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF;
 }
 
-html[data-site="nirata"] { --edge: clamp(1.25rem, 4.2vw, 5rem); }
+html[data-site="nirata"] { --edge: clamp(1.25rem, 4.2vw, 5rem); background: #0c2441; overscroll-behavior-y: none; }
+/* Whatever ends up under the footer, a pulled page or something an extension adds, is night as well. */
+html[data-site="nirata"] body { background: linear-gradient(var(--background) calc(100% - 50vh), #0c2441 0) no-repeat; }
 .nx, .nx-night {
   --ink: #0c233f;
   --soft: #43596f;

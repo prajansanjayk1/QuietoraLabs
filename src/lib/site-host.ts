@@ -7,7 +7,14 @@ export const NIRATA_URL = "https://nirata.quietoralabs.in";
 /** One deployment serves both addresses. The host name decides which home page to show. */
 export type Site = "company" | "nirata";
 
-const siteOf = (host: string): Site => (host.startsWith("nirata.") ? "nirata" : "company");
+/**
+ * A preview has no nirata address: a phone opens the laptop by number (built with VITE_SITE=nirata),
+ * and Vercel names a branch preview after the branch.
+ */
+const siteOf = (host: string): Site =>
+  import.meta.env["VITE_SITE"] === "nirata" || /^nirata\.|-git-[a-z0-9-]*nirata/.test(host)
+    ? "nirata"
+    : "company";
 
 export const currentSite = createIsomorphicFn()
   .server((): Site => siteOf(getRequestHost({ xForwardedHost: true })))
