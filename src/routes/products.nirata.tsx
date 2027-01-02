@@ -183,7 +183,7 @@ const CHAPTERS: Chapter[] = [
 const faqs = [
   {
     q: "Can I download it now?",
-    a: "Nirata is in development, and the first builds go to people on the waiting list. The download page has the Windows build and the system it needs.",
+    a: "Nirata is in development, and the download page has the newest Windows build and the system it needs. It is a test build, so expect rough edges.",
   },
   {
     q: "Can I get around it?",

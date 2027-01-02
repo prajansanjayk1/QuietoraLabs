@@ -16,6 +16,7 @@ export const Route = createFileRoute("/download")({
 });
 
 const NEW = [
+  "Cups, medals, stars and shields on your You page, for the hours you focus.",
   "A bell at the top right for new versions and notes from us. It keeps quiet while you focus.",
   "You can change your password without signing out.",
   "Blocklists now say what is blocked right now, not only what you set.",
@@ -201,8 +202,14 @@ export function Download() {
           </p>
           <p>
             <span className="font-semibold text-navy">To check the file is ours,</span> run
-            Get-FileHash on it in PowerShell and compare the result with the SHA-256 list that comes
-            with every build.
+            Get-FileHash on it in PowerShell and compare the result with the{" "}
+            <a
+              href="/downloads/Nirata-0.35.1-SHA256.txt"
+              className="text-ocean underline underline-offset-4"
+            >
+              SHA-256 of this build
+            </a>
+            .
           </p>
           <Link
             to="/products/nirata"

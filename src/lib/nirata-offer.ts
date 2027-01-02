@@ -59,7 +59,7 @@ export type Build = {
 export const WINDOWS: Build = {
   os: "windows",
   name: "Windows",
-  url: "",
+  url: "/downloads/Nirata-0.35.1-Setup.exe",
   needs: [
     "64-bit Windows 10 or 11",
     ".NET Framework 4.8, already part of Windows 10 from version 1903",
