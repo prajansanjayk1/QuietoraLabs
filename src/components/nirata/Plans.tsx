@@ -30,7 +30,7 @@ export function Plans({ className }: { className?: string }) {
               <div className="relative flex items-baseline justify-between gap-4">
                 <h3 className="text-2xl font-semibold">{p.name}</h3>
                 <span className={cn("eyebrow", dark ? "text-mint" : "text-ocean")}>
-                  {dark ? "Family" : "Personal"}
+                  {p.later ? "Coming later" : "Personal"}
                 </span>
               </div>
               <p
@@ -55,7 +55,7 @@ export function Plans({ className }: { className?: string }) {
                   dark ? "text-mint" : "text-muted-foreground",
                 )}
               >
-                {p.trial ?? `About ${Math.round((p.price / 365) * 100)} paise a day.`}
+                {p.later ?? p.trial ?? `About ${Math.round((p.price / 365) * 100)} paise a day.`}
               </p>
               <ul className="relative mt-6 flex-1 space-y-3">
                 {p.points.map((pt) => (
@@ -74,7 +74,7 @@ export function Plans({ className }: { className?: string }) {
                 disabled
                 className="relative mt-9 w-full"
               >
-                Online payment opens soon
+                {p.later ? "Not available yet" : "Online payment opens soon"}
               </Button>
             </article>
           );

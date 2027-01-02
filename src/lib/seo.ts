@@ -112,14 +112,14 @@ export const websiteLd = (site: "company" | "nirata") => {
   });
 };
 
-/** Nirata as software, with the two yearly plans in rupees. No ratings: there are none to show yet. */
+/** Nirata as software, with the yearly plan in rupees. No ratings: there are none to show yet. */
 export const nirataAppLd = ld({
   "@type": "SoftwareApplication",
   "@id": `${NIRATA_URL}/#app`,
   name: "Nirata",
   url: `${NIRATA_URL}/`,
   description:
-    "A focus app for students that blocks distracting websites and apps during study sessions, with schedules, Strict mode, tamper protection and a parent mode run from the parent's phone.",
+    "A focus app for students that blocks distracting websites and apps during study sessions, with schedules, Strict mode and an emergency exit that always works.",
   applicationCategory: "EducationalApplication",
   applicationSubCategory: "Focus app and website blocker",
   operatingSystem: "Windows 10, Windows 11",
@@ -132,7 +132,7 @@ export const nirataAppLd = ld({
   ],
   inLanguage: "en-IN",
   publisher: { "@id": ORG_ID },
-  offers: PLANS.map((p) => ({
+  offers: PLANS.filter((p) => !p.later).map((p) => ({
     "@type": "Offer",
     name: `${p.name} plan, one year`,
     price: String(p.price),

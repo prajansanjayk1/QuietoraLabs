@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { DownloadBand } from "@/components/nirata/DownloadBand";
-import { ParentMode } from "@/components/nirata/ParentMode";
 import { Plans } from "@/components/nirata/Plans";
 import { AppWindow } from "@/components/site/AppImage";
 import { FAQ } from "@/components/nirata/FAQ";
@@ -12,8 +10,8 @@ import { pageMeta, nirataAppLd, faqLd, nirataCrumbs } from "@/lib/seo";
 export const Route = createFileRoute("/products/nirata")({
   head: () =>
     pageMeta(
-      "How Nirata works: features, parent mode and pricing",
-      "See how Nirata blocks websites, apps and parts of sites on Windows: study sessions, Strict, schedules, parent mode, privacy and the two yearly plans.",
+      "How Nirata works: features, privacy and price",
+      "See how Nirata blocks websites, apps and parts of sites on Windows: study sessions, Strict, schedules, worlds, privacy and the yearly price.",
       {
         brand: "nirata",
         data: [nirataAppLd, faqLd(faqs), nirataCrumbs(["How it works", "/products/nirata"])],
@@ -99,14 +97,13 @@ const CHAPTERS: Chapter[] = [
           You can also commit to a single rule for anything from 30 minutes to 30 days.
         </p>
         <p>
-          Without tamper protection, two things always work: the emergency exit, which opens
-          everything after one minute of waiting, and uninstalling. If the app itself won&apos;t
-          open, Restore access in the Start menu lifts every block.
+          Two things always work: the emergency exit, which opens everything after one minute of
+          waiting, and uninstalling. If the app itself won&apos;t open, Restore access in the Start
+          menu lifts every block.
         </p>
         <p>
-          With tamper protection on, quitting, changing the rules or removing Nirata needs a code
-          from an authenticator app. On your own laptop that is your phone. In parent mode it is the
-          parent&apos;s phone.
+          A lock with a code from an authenticator app is planned. It isn&apos;t in the version you
+          can download today.
         </p>
       </>
     ),
@@ -202,8 +199,8 @@ const faqs = [
     a: "Not yet. A Linux version for Ubuntu, Debian, Fedora, Arch and others is being built. Choose Linux in the waiting list form and we will write to you when it is ready.",
   },
   {
-    q: "How does parent mode work?",
-    a: "Choose Parent when you set Nirata up on your child's laptop, then scan the QR code with the parent app on your phone. From then on the limits, requests and weekly report are on your phone, and only you can switch Nirata off or remove it.",
+    q: "Is there a parent mode?",
+    a: "It isn't in the app yet. The plan is that a parent links the laptop to their own phone, sets limits there, answers requests to open an app, and gets a report every week. Join the waiting list and we will write to you when it is ready.",
   },
   {
     q: "Does the ₹299 renew by itself?",
@@ -211,7 +208,7 @@ const faqs = [
   },
   {
     q: "Can I use a discount code?",
-    a: "Yes. Both plans take discount codes, which you can enter when you pay.",
+    a: "Yes. You can enter it when you pay.",
   },
 ];
 
@@ -262,8 +259,8 @@ function Nirata() {
           <section id="pricing" className="scroll-mt-24">
             <h2 className="text-3xl font-semibold text-navy md:text-5xl">Plans</h2>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              Everything on this page is in both. The Student plan has no automatic renewal, and you
-              can have all of it back within 7 days, as set out in our{" "}
+              The Student plan has no automatic renewal, and you can have all of it back within 7
+              days, as set out in our{" "}
               <Link to="/refunds" className="text-ocean underline underline-offset-4">
                 refund policy
               </Link>
@@ -278,9 +275,6 @@ function Nirata() {
           </section>
         </div>
       </div>
-
-      <ParentMode />
-      <DownloadBand />
     </>
   );
 }

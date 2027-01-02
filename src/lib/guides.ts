@@ -416,7 +416,7 @@ export const GUIDES: Guide[] = [
         t: "Nirata",
         body: [
           {
-            p: "Ours. It is built around study sessions for students on Windows. It blocks websites, apps and parts of sites, such as Shorts without the rest of YouTube, and a parent can set limits from their phone. It costs ₹299 a year for a student and ₹499 a year for a parent, with no automatic renewal on the student plan.",
+            p: "Ours. It is built around study sessions for students on Windows. It blocks websites, apps and parts of sites, such as Shorts without the rest of YouTube. It costs ₹299 a year, with no automatic renewal. Limits set by a parent from their phone are planned, and not in the app yet.",
           },
           {
             p: "It is also the newest here. It is still in development, it isn't on sale yet, and it has far less use behind it than the others. If you need something today, choose one of the four above.",
@@ -514,10 +514,10 @@ export const GUIDES: Guide[] = [
       },
       {
         id: "nirata",
-        t: "How parent mode in Nirata is different",
+        t: "What we are planning for parents in Nirata",
         body: [
           {
-            p: "Parent mode is made for a student's laptop. You link it to your phone with a QR code. Then you set daily screen time and a limit for each app, answer when your child asks to open something, and get a report each week. Your child can start study sessions in the same app. It can close Shorts and leave the lectures.",
+            p: "Parent mode is not in the app you can download today. The plan is made for a student's laptop: you link it to your phone with a QR code, set daily screen time and a limit for each app, answer when your child asks to open something, and get a report each week. Your child can start study sessions in the same app, and it can close Shorts and leave the lectures. That part works already.",
           },
           {
             p: "The laptop notes which app or site is in front, and for how long. It never records what is typed, messages or pictures of the screen.",

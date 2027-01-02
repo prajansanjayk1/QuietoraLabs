@@ -1,5 +1,4 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { DownloadBand } from "@/components/nirata/DownloadBand";
 import { PageHero } from "@/components/nirata/primitives";
 import { AppWindow } from "@/components/site/AppImage";
 import { GUIDES, guideBySlug, type Block } from "@/lib/guides";
@@ -164,7 +163,6 @@ function GuidePage() {
           ))}
         </ul>
       </section>
-      <DownloadBand />
     </>
   );
 }

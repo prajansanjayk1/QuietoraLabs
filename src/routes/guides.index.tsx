@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { DownloadBand } from "@/components/nirata/DownloadBand";
 import { PageHero } from "@/components/nirata/primitives";
 import { GUIDES } from "@/lib/guides";
 import { nirataCrumbs, pageMeta } from "@/lib/seo";
@@ -37,7 +36,6 @@ function Guides() {
           </li>
         ))}
       </ul>
-      <DownloadBand />
     </>
   );
 }

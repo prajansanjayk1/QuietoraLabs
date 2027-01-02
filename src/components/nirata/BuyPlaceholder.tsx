@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 export function BuyPlaceholder() {
   return (
     <div className="mt-8">
-      <Button size="lg" disabled>
+      <Button size="lg" disabled className="rounded-lg">
         Online payment opens soon
       </Button>
       <p className="mt-3 text-base text-muted-foreground">

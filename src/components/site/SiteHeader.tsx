@@ -43,6 +43,8 @@ function NirataBrand() {
 export function SiteHeader() {
   const onNirata = useRouteContext({ from: "__root__", select: (c) => c.site === "nirata" });
   const [scrolled, setScrolled] = useState(false);
+  // Over the film of the Nirata home page the bar has no ground of its own.
+  const [clear, setClear] = useState(false);
   const [tucked, setTucked] = useState(false);
   const [open, setOpen] = useState(false);
   const followed = useRef(false);
@@ -55,6 +57,8 @@ export function SiteHeader() {
     const on = () => {
       const now = window.scrollY;
       setScrolled(now > 8);
+      const film = document.querySelector('[data-header="light"]');
+      setClear(!!film && film.getBoundingClientRect().bottom > 64);
       // Steps aside on the way down and returns on the way up.
       if (Math.abs(now - before) > 6 || now < 96) {
         setTucked(now > before && now > 96);
@@ -70,7 +74,9 @@ export function SiteHeader() {
     <header
       className={cn(
         "sticky top-0 z-50 border-b transition-[translate,background-color,border-color] duration-300 ease-out focus-within:translate-y-0",
-        scrolled ? "border-border/70 bg-background/95" : "border-transparent bg-transparent",
+        scrolled && !clear
+          ? "border-border/70 bg-background/95"
+          : "border-transparent bg-transparent",
         tucked && !open && "-translate-y-full",
       )}
     >
@@ -80,7 +86,13 @@ export function SiteHeader() {
       >
         Skip to content
       </a>
-      <div className="container-q flex h-16 items-center justify-between gap-6">
+      <div
+        className={cn(
+          onNirata ? "nx-wrap" : "container-q",
+          "flex h-16 items-center justify-between gap-6",
+          clear && "[&_nav_a]:text-navy",
+        )}
+      >
         <Link
           to="/"
           aria-label={onNirata ? "Nirata home" : "Quietora Labs home"}
@@ -125,7 +137,7 @@ export function SiteHeader() {
           )}
         </nav>
         <div className="hidden lg:block">
-          <Button asChild size="sm" className="rounded-full px-4">
+          <Button asChild size="sm" className={onNirata ? "rounded-md px-4" : "rounded-full px-4"}>
             {onNirata ? (
               <Link to="/download">Download</Link>
             ) : (

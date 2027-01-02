@@ -7,6 +7,8 @@ export type Plan = {
   per: string;
   lead: string;
   trial?: string;
+  /** Set while the plan is not part of the app people can download. */
+  later?: string;
   points: string[];
 };
 
@@ -22,7 +24,7 @@ export const PLANS: Plan[] = [
       "Blocking for sites, apps and parts of sites",
       "Strict and commitments up to 30 days",
       "Worlds, sound and your own music",
-      "Tamper protection you lock with your own authenticator app",
+      "An emergency exit that is always there",
     ],
   },
   {
@@ -31,6 +33,7 @@ export const PLANS: Plan[] = [
     price: 499,
     per: "a year",
     lead: "For a parent who looks after a child's laptop from their phone.",
+    later: "Coming later. It is not in the app you can download today.",
     trial: "The first 7 days are free. They start when you link the first laptop.",
     points: [
       "Everything in Student, on your child's laptop",
