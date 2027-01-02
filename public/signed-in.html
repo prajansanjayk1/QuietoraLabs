@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Signing in to Nirata</title>
+<link rel="icon" href="/nirata-icon.png">
+<style>
+body{margin:0;background:#fafcfd;color:#0c233f;font:18px/1.5 "Hanken Grotesk","Segoe UI",system-ui,sans-serif;padding:15vh 8vw}
+img{width:56px;height:56px}h1{font-size:30px;line-height:1.2;margin:20px 0 8px}p{margin:0;max-width:34em}
+</style>
+</head>
+<body>
+<img src="/nirata-icon.png" alt="">
+<h1 id="title">One moment</h1>
+<p id="text" role="status">Taking you back to Nirata.</p>
+<noscript><p>This page needs JavaScript to take you back to Nirata.</p></noscript>
+<script>
+// Google sends the browser here after a sign-in to the Windows app. The part of the address after # never reaches our
+// server. It is handed to the app on this computer, and only there. The app alone holds the secret that makes the token usable.
+(function () {
+  var back = new URLSearchParams(location.hash.slice(1)), token = back.get('id_token'), to = /^(\d{4,5})\.([\w-]{20,64})$/.exec(back.get('state') || '');
+  history.replaceState(null, '', location.pathname);
+  if (token && to && +to[1] < 65536) return location.replace('http://127.0.0.1:' + to[1] + '/signed-in/' + to[2] + '?id_token=' + encodeURIComponent(token));
+  document.getElementById('title').textContent = back.get('error') === 'access_denied' ? 'You did not sign in' : 'That did not work';
+  document.getElementById('text').textContent = 'Close this tab, go back to Nirata and try again.';
+})();
+</script>
+</body>
+</html>
